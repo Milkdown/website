@@ -1,4 +1,4 @@
-# Getting Started with Milkdown
+# Markdown based wysiwyg editor with MathML support
 
 Milkdown is a powerful WYSIWYG markdown editor that combines the simplicity of markdown with the flexibility of a modern editor. It's designed to be lightweight yet extensible, making it perfect for both simple and complex editing needs.
 
