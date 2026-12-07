@@ -7,8 +7,8 @@ Macros are helper functions that provide a convenient way to interact with the e
 There are two main ways to use macros:
 
 ```typescript
-import { insert } from '@milkdown/kit/utils'
 import { listenerCtx } from '@milkdown/kit/plugin/listener'
+import { insert } from '@milkdown/kit/utils'
 
 // Method 1: Using editor.action()
 editor.action(insert('# Hello Macro'))
@@ -239,8 +239,8 @@ Calls a registered command with optional payload. The macro has two overloads:
 Examples:
 
 ```typescript
-import { callCommand } from '@milkdown/kit/utils'
 import { wrapInHeadingCommand } from '@milkdown/kit/preset/commonmark'
+import { callCommand } from '@milkdown/kit/utils'
 
 // Using command key
 editor.action(callCommand(wrapInHeadingCommand.key, 1))
@@ -280,8 +280,8 @@ const slice = editor.action(markdownToSlice('# Hello Slice'))
 ### Adding Content
 
 ```typescript
-import { insert } from '@milkdown/kit/utils'
 import { listenerCtx } from '@milkdown/kit/plugin/listener'
+import { insert } from '@milkdown/kit/utils'
 
 editor.config((ctx) => {
   ctx.get(listenerCtx).mounted(insert('# Welcome\nStart editing...'))

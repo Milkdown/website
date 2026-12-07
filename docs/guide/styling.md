@@ -26,7 +26,6 @@ To use the Crepe theme in your project:
 ```ts
 // Import base styles first
 import '@milkdown/crepe/theme/common/style.css'
-
 // Choose the theme you want to use
 import '@milkdown/crepe/theme/crepe.css'
 ```

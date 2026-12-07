@@ -150,8 +150,8 @@ The `useInstance()` hook can only be used within components that are children of
 </template>
 
 <script>
-import { useInstance } from '@milkdown/vue'
 import { getMarkdown } from '@milkdown/kit/utils'
+import { useInstance } from '@milkdown/vue'
 import { defineComponent } from 'vue'
 
 export default defineComponent({
@@ -223,8 +223,8 @@ export default defineComponent({
 </template>
 
 <script>
-import { useInstance } from '@milkdown/vue'
 import { getMarkdown } from '@milkdown/kit/utils'
+import { useInstance } from '@milkdown/vue'
 import { defineComponent } from 'vue'
 
 export default defineComponent({
@@ -260,8 +260,8 @@ export default defineComponent({
 
 <script>
 import { Editor, rootCtx } from '@milkdown/kit/core'
-import { commonmark } from '@milkdown/kit/preset/commonmark'
 import { listener, listenerCtx } from '@milkdown/kit/plugin/listener'
+import { commonmark } from '@milkdown/kit/preset/commonmark'
 import { Milkdown, useEditor } from '@milkdown/vue'
 import { defineComponent } from 'vue'
 

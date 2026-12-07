@@ -183,8 +183,8 @@ const FormWithEditor: React.FC = () => {
 
 ```tsx
 import { Editor, rootCtx } from '@milkdown/kit/core'
-import { commonmark } from '@milkdown/kit/preset/commonmark'
 import { listener, listenerCtx } from '@milkdown/kit/plugin/listener'
+import { commonmark } from '@milkdown/kit/preset/commonmark'
 import { Milkdown, useEditor } from '@milkdown/react'
 
 const AutoSaveEditor: React.FC = () => {

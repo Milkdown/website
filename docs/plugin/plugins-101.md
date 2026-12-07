@@ -35,8 +35,9 @@ Timer can be used to decide when to load the current plugin and how current plug
 You can use `ctx.wait` to wait a timer to finish.
 
 ```typescript
-import { EditorViewReady } from '@milkdown/kit/core'
 import type { MilkdownPlugin } from '@milkdown/kit/ctx'
+
+import { EditorViewReady } from '@milkdown/kit/core'
 
 const myPlugin: MilkdownPlugin = (ctx) => {
   return async () => {

@@ -25,11 +25,9 @@ export async function getStaticProps({ params }: Params) {
 }
 
 export async function getStaticPaths() {
-  const paths = blogConfig.map(
-    ({ id }): Params => ({
-      params: { id },
-    })
-  )
+  const paths = blogConfig.map(({ id }): Params => ({
+    params: { id },
+  }))
   return {
     paths,
     fallback: false,
