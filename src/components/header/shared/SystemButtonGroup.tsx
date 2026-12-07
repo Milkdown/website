@@ -1,4 +1,4 @@
-import docsearch from '@docsearch/js'
+import docsearch from '@docsearch/js/docsearch'
 import clsx from 'clsx'
 import { FC, ReactNode, useEffect, useRef } from 'react'
 
@@ -32,13 +32,17 @@ export const SystemButtonGroup = () => {
   const docSearchConfig = useDocSearch()
 
   useEffect(() => {
-    if (docsearch && typeof docsearch === 'function' && container.current) {
-      docsearch({
-        ...docSearchConfig,
+    if (!container.current) return
 
-        container: container.current,
-      })
-    }
+    const { appId, apiKey, indexName } = docSearchConfig
+    const instance = docsearch({
+      appId,
+      apiKey,
+      indices: [indexName],
+      container: container.current,
+    })
+
+    return () => instance.destroy()
   }, [docSearchConfig])
 
   return (

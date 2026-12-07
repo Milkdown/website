@@ -1,5 +1,69 @@
 @reference "./globals.css";
 
+/* Restore DocSearch v4 look on top of the v5 defaults */
+:root {
+  --docsearch-font-family: inherit;
+  --docsearch-text-color: #36395a;
+  --docsearch-spacing: 12px;
+  --docsearch-modal-radius: 4px;
+  --docsearch-modal-background: #f5f6f7;
+}
+
+:root[data-theme='dark'] {
+  --docsearch-hit-background: #090a11;
+}
+
+.DocSearch-MagnifierLabel {
+  width: auto;
+  height: auto;
+  margin-left: 0;
+}
+.DocSearch-MagnifierLabel svg {
+  width: 24px;
+  height: 24px;
+}
+.DocSearch-Input {
+  font-size: 1.2em;
+  font-weight: 300;
+}
+@media (max-width: 768px) {
+  .DocSearch-Input {
+    font-size: 1rem;
+  }
+}
+.DocSearch-Dropdown {
+  scrollbar-gutter: auto;
+}
+.DocSearch-Dropdown-Container .DocSearch-Hits-padded {
+  padding-inline-start: 0;
+}
+.DocSearch-Hit-source {
+  font-weight: 600;
+}
+.DocSearch-Hit a {
+  padding-inline-start: var(--docsearch-spacing);
+}
+.DocSearch-Hit-Container {
+  padding-inline-end: var(--docsearch-spacing);
+}
+.DocSearch-Hit-icon {
+  width: 20px;
+  height: 20px;
+}
+/* v5 lets `.DocSearch-Hit-action svg` override the hidden select icon */
+.DocSearch-Hit-action svg.DocSearch-Hit-Select-Icon {
+  display: none;
+}
+.DocSearch-Hit[aria-selected='true']
+  .DocSearch-Hit-action
+  svg.DocSearch-Hit-Select-Icon {
+  display: block;
+}
+.DocSearch-Hit[aria-selected='true'] .DocSearch-Hit-icon,
+.DocSearch-Hit[aria-selected='true'] .DocSearch-Hit-action {
+  color: var(--docsearch-highlight-color);
+}
+
 #docsearch {
   @apply flex items-end justify-center;
 }
