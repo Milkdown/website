@@ -105,6 +105,35 @@ import { replaceRange } from '@milkdown/kit/utils'
 editor.action(replaceRange('Hello', { from: 0, to: 5 }))
 ```
 
+#### `setMarkdown`
+
+Sets the markdown content of the editor. Unlike `replaceAll`, it only changes the parts of the document that differ, in a single transaction, so the selection, node views and undo history are kept.
+
+```typescript
+import { setMarkdown } from '@milkdown/kit/utils'
+
+editor.action(setMarkdown('# Hello', { origin: 'agent' }))
+```
+
+Options:
+
+- `origin`: where the change comes from, such as `'agent'` or `'remote'`. Listeners receive it in `info.origins`.
+- `addToHistory`: whether the change can be undone. Default `true`. With `false`, listeners are not called for this change.
+- `ignoreAttrs`: attributes to leave out when comparing the documents, as a map of node type names to attribute names.
+- `deferWhileComposing`: wait for an IME composition to end before changing the document. Default `true`.
+
+It returns `true` when the markdown was applied, and `false` when it waits for a composition to end or could not be parsed.
+
+#### `setMarkdownSource`
+
+Tells the editor which markdown its document stands for, without changing the document. It only has an effect when `preserveSourceCtx` is on, see [Preserving the Original Markdown](/docs/guide/interacting-with-editor#preserving-the-original-markdown).
+
+```typescript
+import { setMarkdownSource } from '@milkdown/kit/utils'
+
+editor.action(setMarkdownSource(markdown))
+```
+
 ### Content Retrieval
 
 #### `getMarkdown`
@@ -119,6 +148,16 @@ const markdown = editor.action(getMarkdown())
 
 // Get markdown for a specific range
 const selectionMarkdown = editor.action(getMarkdown({ from: 0, to: 5 }))
+```
+
+#### `parseMarkdown`
+
+Parses a markdown string with the schema of the editor, without touching the editor. Next to the document, it returns the markdown tree and the position of each top-level node in the string.
+
+```typescript
+import { parseMarkdown } from '@milkdown/kit/utils'
+
+const { doc, ast, blocks } = editor.action(parseMarkdown(markdown))
 ```
 
 #### `getHTML`

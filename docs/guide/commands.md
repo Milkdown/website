@@ -194,6 +194,54 @@ editor.action(
    - Define clear interfaces for command payloads
    - Use generics for type-safe command keys
 
+## Building a Custom Toolbar
+
+---
+
+The presets come with a headless format state and toggle commands, so you can build your own toolbar, link form or block menu without any UI from Milkdown.
+Read the format at the selection with `getCommonmarkFormat` (or `getGfmFormat` with the GFM preset), and refresh it with the `stateUpdated` listener:
+
+```typescript
+import { listenerCtx } from '@milkdown/kit/plugin/listener'
+import {
+  getCommonmarkFormat,
+  setLinkCommand,
+  toggleBulletListCommand,
+  toggleStrongCommand,
+} from '@milkdown/kit/preset/commonmark'
+import { callCommand } from '@milkdown/kit/utils'
+
+editor.action((ctx) => {
+  ctx.get(listenerCtx).stateUpdated((ctx, state) => {
+    const format = getCommonmarkFormat(ctx, state)
+    boldButton.classList.toggle('active', format.strong)
+    bulletListButton.classList.toggle('active', format.list === 'bullet')
+    linkInput.value = format.link?.href ?? ''
+  })
+})
+
+boldButton.onclick = () => editor.action(callCommand(toggleStrongCommand.key))
+bulletListButton.onclick = () =>
+  editor.action(callCommand(toggleBulletListCommand.key))
+linkForm.onsubmit = () =>
+  editor.action(callCommand(setLinkCommand.key, { href: linkInput.value }))
+```
+
+Commands such as `toggleBlockquoteCommand`, `toggleBulletListCommand`, `toggleOrderedListCommand`, `setLinkCommand` and `removeLinkCommand` are available in the commonmark preset, and `toggleTaskListCommand` and `toggleTaskCheckedCommand` in the GFM preset.
+See the [format state reference](/docs/api/preset-commonmark#format-state) for the full table of formats and commands.
+
+To check a single mark yourself, use `isMarkActive` from `@milkdown/kit/prose`:
+
+```typescript
+import { editorViewCtx } from '@milkdown/kit/core'
+import { isMarkActive } from '@milkdown/kit/prose'
+import { strongSchema } from '@milkdown/kit/preset/commonmark'
+
+const active = editor.action((ctx) =>
+  isMarkActive(ctx.get(editorViewCtx).state, strongSchema.type(ctx))
+)
+```
+
 ## Common Patterns
 
 ---

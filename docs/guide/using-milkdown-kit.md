@@ -35,3 +35,50 @@ Thus, you don't need to install the common dependencies manually like `@milkdown
 | @milkdown/component/link-tooltip                           | `@milkdown/kit/component/link-tooltip`    | Component |
 | @milkdown/component/list-item-block                        | `@milkdown/kit/component/list-item-block` | Component |
 | @milkdown/component/table-block                            | `@milkdown/kit/component/table-block`     | Component |
+
+## Taking Parts of a Preset
+
+A preset is a list of plugins, and each part of it is exported on its own: `schema`, `remarkPlugins`, `prosePlugins`, `plugins`, `inputRules`, `markInputRules`, `commands` and `keymap` (and `pasteRules` in GFM).
+Use them to take only what you need. For example, a server that only reads and writes markdown needs no input rule, no command and no keymap:
+
+```typescript
+import { Editor } from '@milkdown/kit/core'
+import { remarkPlugins, schema } from '@milkdown/kit/preset/commonmark'
+
+Editor.make().enableView(false).use(schema).use(remarkPlugins).create()
+```
+
+## Leaving a Node Out
+
+Every plugin of a node or mark has the same group, so `withoutGroups` takes a node out of a preset together with its input rules, commands and keymap.
+Add `remarkUnsupportedPlugin` to keep the markdown of the removed nodes as text instead of dropping it:
+
+```typescript
+import { Editor } from '@milkdown/kit/core'
+import {
+  commonmark,
+  remarkUnsupportedPlugin,
+} from '@milkdown/kit/preset/commonmark'
+import { withoutGroups } from '@milkdown/kit/utils'
+
+Editor.make()
+  .use(withoutGroups(commonmark, 'Image', 'Hr'))
+  .use(remarkUnsupportedPlugin)
+  .create()
+```
+
+In the commonmark preset, these groups can be left out: `Heading`, `Hardbreak`, `Blockquote`, `CodeBlock`, `Hr`, `Image`, `Html`, `Emphasis`, `Strong`, `InlineCode` and `Link`.
+In the GFM preset: `Table`, `Footnote` and `Strikethrough`.
+
+## Task Checkboxes
+
+The GFM list item only renders `data-item-type="task"` and `data-checked`, and leaves the checkbox to you.
+If you don't use the list item block component, add `taskCheckboxPlugin` to get a native, accessible checkbox for each task:
+
+```typescript
+import { gfm, taskCheckboxPlugin } from '@milkdown/kit/preset/gfm'
+
+Editor.make().use(commonmark).use(gfm).use(taskCheckboxPlugin).create()
+```
+
+Use `toggleTaskListCommand` to turn a list into a task list, and `toggleTaskCheckedCommand` to check or uncheck a task.
