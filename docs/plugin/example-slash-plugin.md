@@ -37,9 +37,9 @@ Just like the tooltip factory:
 Below we create a small menu that suggests two commands whenever the user types `/`.
 
 ```ts
-import { SlashProvider, slashFactory } from '@milkdown/plugin-slash'
 import { Editor } from '@milkdown/kit/core'
 import { commonmark } from '@milkdown/kit/preset/commonmark'
+import { SlashProvider, slashFactory } from '@milkdown/plugin-slash'
 
 // DOM content of the menu – plain HTML for the demo
 const menu = document.createElement('div')

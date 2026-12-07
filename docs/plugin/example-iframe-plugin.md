@@ -35,8 +35,8 @@ Let's implement each component:
 First, we use the `remark-directive` plugin to support our custom syntax. This plugin allows us to define custom directives in markdown.
 
 ```typescript
-import directive from 'remark-directive'
 import { $remark } from '@milkdown/kit/utils'
+import directive from 'remark-directive'
 
 const remarkDirective = $remark('remarkDirective', () => directive)
 ```
@@ -48,8 +48,8 @@ const remarkDirective = $remark('remarkDirective', () => directive)
 Next, we define the schema for our iframe node. The schema specifies how the node behaves and appears in the editor.
 
 ```typescript
-import { $node } from '@milkdown/kit/utils'
 import { Node } from '@milkdown/kit/prose/model'
+import { $node } from '@milkdown/kit/utils'
 
 const iframeNode = $node('iframe', () => ({
   group: 'block', // Block-level node

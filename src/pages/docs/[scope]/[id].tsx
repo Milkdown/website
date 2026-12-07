@@ -28,14 +28,12 @@ export async function getStaticProps({ params }: Params) {
 
 export async function getStaticPaths() {
   const paths = docConfig.flatMap(({ items, scope, dir }) =>
-    items.map(
-      (id): Params => ({
-        params: {
-          id,
-          scope,
-        },
-      })
-    )
+    items.map((id): Params => ({
+      params: {
+        id,
+        scope,
+      },
+    }))
   )
   return {
     paths,

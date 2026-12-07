@@ -41,10 +41,10 @@ Key APIs:
 Below we build a small **drag handle** that appears on hover and lets you drag-n-drop any block.
 
 ```ts
-import { block, blockPlugin } from '@milkdown/plugin-block'
-import { BlockProvider } from '@milkdown/plugin-block/block-provider' // path depending on bundler
 import { Editor } from '@milkdown/kit/core'
 import { commonmark } from '@milkdown/kit/preset/commonmark'
+import { block, blockPlugin } from '@milkdown/plugin-block'
+import { BlockProvider } from '@milkdown/plugin-block/block-provider' // path depending on bundler
 
 // 1️⃣ Create DOM element for the handle
 const handle = document.createElement('div')

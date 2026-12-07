@@ -8,12 +8,12 @@ To access the ProseMirror API, import from `@milkdown/kit/prose/*`. This ensures
 To access a certain API in the `prosemirror-x` package, import it from `@milkdown/kit/prose/x`.
 
 ```ts
+// Originally in prosemirror-model
+import { Schema, Node } from '@milkdown/kit/prose/model'
 // Originally in prosemirror-state
 import { EditorState } from '@milkdown/kit/prose/state'
 // Originally in prosemirror-view
 import { EditorView } from '@milkdown/kit/prose/view'
-// Originally in prosemirror-model
-import { Schema, Node } from '@milkdown/kit/prose/model'
 ```
 
 > **Important**: Always import ProseMirror modules from `@milkdown/kit/prose/*` rather than directly from `prosemirror-*` packages. Using separate ProseMirror installations can cause subtle bugs due to duplicate instances of the same module.

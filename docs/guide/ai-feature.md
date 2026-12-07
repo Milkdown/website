@@ -264,8 +264,8 @@ Set `diffReviewOnEnd: false` if you want streamed output to be committed without
 You can also drive the feature programmatically:
 
 ```typescript
-import { callCommand } from '@milkdown/kit/utils'
 import { runAICmd, abortAICmd } from '@milkdown/crepe/feature/ai'
+import { callCommand } from '@milkdown/kit/utils'
 
 // Start a session.
 crepe.editor.action(

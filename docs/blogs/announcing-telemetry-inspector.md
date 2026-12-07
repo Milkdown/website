@@ -70,9 +70,7 @@ For example:
       group: 'System',
     },
     injectedSlices: [],
-    consumedSlices: [
-      /* ... */
-    ],
+    consumedSlices: [/* ... */],
     recordedTimers: [
       {
         name: 'ConfigReady',
@@ -89,9 +87,7 @@ For example:
       group: 'System',
     },
     injectedSlices: [],
-    consumedSlices: [
-      /* ... */
-    ],
+    consumedSlices: [/* ... */],
     recordedTimers: [
       {
         name: 'InitReady',

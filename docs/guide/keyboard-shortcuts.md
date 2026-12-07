@@ -93,8 +93,8 @@ Keymaps in Milkdown are defined using the `$useKeymap` utility. Here's how to de
 ### Heading Keymap Example
 
 ```typescript
-import { $useKeymap } from '@milkdown/utils'
 import { commandsCtx } from '@milkdown/core'
+import { $useKeymap } from '@milkdown/utils'
 
 export const headingKeymap = $useKeymap('headingKeymap', {
   TurnIntoH1: {
@@ -125,8 +125,8 @@ export const headingKeymap = $useKeymap('headingKeymap', {
 ### Strong (Bold) Keymap Example
 
 ```typescript
-import { $useKeymap } from '@milkdown/utils'
 import { commandsCtx } from '@milkdown/core'
+import { $useKeymap } from '@milkdown/utils'
 
 export const strongKeymap = $useKeymap('strongKeymap', {
   ToggleBold: {
@@ -163,8 +163,8 @@ $useKeymap('keymapName', {
 If you need to add custom shortcuts, you can create a keymap plugin:
 
 ```typescript
-import { $useKeymap } from '@milkdown/utils'
 import { commandsCtx } from '@milkdown/core'
+import { $useKeymap } from '@milkdown/utils'
 
 const customKeymap = $useKeymap('customKeymap', {
   CustomCommand: {
@@ -183,8 +183,8 @@ Editor.make().use(customKeymap).use(commonmark)
 ### Example: Custom Command with Shortcut
 
 ```typescript
-import { $command, $useKeymap } from '@milkdown/utils'
 import { commandsCtx } from '@milkdown/core'
+import { $command, $useKeymap } from '@milkdown/utils'
 
 // Create a custom command
 const customCommand = $command('CustomCommand', (ctx) => () => {
@@ -222,8 +222,8 @@ When multiple shortcuts are registered for the same key, they are executed in or
 #### Example: Using Priority
 
 ```typescript
-import { $useKeymap } from '@milkdown/utils'
 import { commandsCtx } from '@milkdown/core'
+import { $useKeymap } from '@milkdown/utils'
 
 export const customKeymap = $useKeymap('customKeymap', {
   CustomBold: {

@@ -14,9 +14,9 @@ The highlight plugin requires a parser to be configured. Here's a basic example 
 
 ```typescript
 import { Editor } from '@milkdown/core'
-import { commonmark } from '@milkdown/preset-commonmark'
 import { highlight, highlightPluginConfig } from '@milkdown/plugin-highlight'
 import { createParser } from '@milkdown/plugin-highlight/shiki'
+import { commonmark } from '@milkdown/preset-commonmark'
 
 const editor = Editor.make()
   .config(async (ctx) => {
@@ -126,9 +126,9 @@ Here's a complete example with Shiki:
 
 ```typescript
 import { Editor } from '@milkdown/core'
-import { commonmark } from '@milkdown/preset-commonmark'
 import { highlight, highlightPluginConfig } from '@milkdown/plugin-highlight'
 import { createParser } from '@milkdown/plugin-highlight/shiki'
+import { commonmark } from '@milkdown/preset-commonmark'
 
 async function createHighlightedEditor() {
   const parser = await createParser({

@@ -234,8 +234,8 @@ To check a single mark yourself, use `isMarkActive` from `@milkdown/kit/prose`:
 
 ```typescript
 import { editorViewCtx } from '@milkdown/kit/core'
-import { isMarkActive } from '@milkdown/kit/prose'
 import { strongSchema } from '@milkdown/kit/preset/commonmark'
+import { isMarkActive } from '@milkdown/kit/prose'
 
 const active = editor.action((ctx) =>
   isMarkActive(ctx.get(editorViewCtx).state, strongSchema.type(ctx))
