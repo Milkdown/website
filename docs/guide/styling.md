@@ -77,6 +77,17 @@ Crepe theme uses CSS variables for consistent styling. Here are all the availabl
   --crepe-font-default: 'Open Sans', Arial, Helvetica, sans-serif;
   --crepe-font-code:
     Fira Code, Menlo, Monaco, 'Courier New', Courier, monospace;
+
+  /* Base font size, the other sizes of the editor scale with it */
+  --crepe-base-font-size: 16px;
+}
+```
+
+For example, to make the whole editor smaller:
+
+```css
+.milkdown {
+  --crepe-base-font-size: 14px;
 }
 ```
 

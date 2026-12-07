@@ -26,6 +26,9 @@ await editor.create()
 // Get markdown content
 const markdown = editor.getMarkdown()
 
+// Set markdown content, only the parts that differ are changed
+editor.setMarkdown('# Hello again!')
+
 // Set readonly mode
 editor.setReadonly(true)
 
@@ -165,6 +168,51 @@ Editor.make().config((ctx) => {
 })
 ```
 
+## Updating Content
+
+---
+
+Use the `setMarkdown` macro to replace the content of a running editor.
+Unlike `replaceAll`, it compares the current document with the new one and only changes the parts that differ, in a single transaction.
+The selection is kept, unchanged nodes keep their node views, and the change can be undone.
+
+```typescript
+import { setMarkdown } from '@milkdown/kit/utils'
+
+editor.action(setMarkdown('# New content', { origin: 'remote' }))
+```
+
+The `origin` is attached to the transaction as `transactionOriginMeta` and is reported to the listeners, see [Telling Changes Apart](#telling-changes-apart).
+If the user is in the middle of an IME composition, the change waits until the composition ends.
+
+## Preserving the Original Markdown
+
+---
+
+By default, the serializer writes the whole document in a normalized form, so `getMarkdown` can return a different text than the one you loaded even if nothing was edited.
+Turn on `preserveSourceCtx` to keep the original markdown:
+
+```typescript
+import { preserveSourceCtx } from '@milkdown/kit/core'
+
+Editor.make().config((ctx) => {
+  ctx.set(preserveSourceCtx, true)
+})
+```
+
+With this option on, `getMarkdown` and the `markdownUpdated` listener give back the original markdown as long as the content is the same.
+After an edit, only the blocks that changed are written again, and every other block keeps the text it had.
+
+If the document comes from somewhere other than a markdown `defaultValue`, for example from JSON or a collaboration provider, tell the editor which markdown it stands for with `setMarkdownSource`:
+
+```typescript
+import { setMarkdownSource } from '@milkdown/kit/utils'
+
+editor.action(setMarkdownSource(markdownFromServer))
+```
+
+> In Crepe, use the `preserveSource` option instead.
+
 ## Inspecting Editor Status
 
 ---
@@ -291,6 +339,59 @@ Editor.make()
 The selection listener will be triggered when the selection is changed.
 So you don't need to compare them manually.
 
+### State Listener
+
+The `stateUpdated` event fires synchronously, right after the view has taken a new state, for every change: the document, the selection and the stored marks.
+It is the event to refresh a custom toolbar from:
+
+```typescript
+import { listenerCtx } from '@milkdown/kit/plugin/listener'
+import { getCommonmarkFormat } from '@milkdown/kit/preset/commonmark'
+
+Editor.make()
+  .config((ctx) => {
+    ctx.get(listenerCtx).stateUpdated((ctx, state, prevState) => {
+      const format = getCommonmarkFormat(ctx, state)
+      boldButton.classList.toggle('active', format.strong)
+    })
+  })
+  .use(listener)
+```
+
+See [Building a Custom Toolbar](/docs/guide/commands#building-a-custom-toolbar) for more.
+
+### Telling Changes Apart
+
+The `updated` and `markdownUpdated` listeners receive a fourth argument, `info`.
+`info.origins` lists the origins of the reported transactions, so you can skip the changes you made yourself:
+
+```typescript
+ctx.get(listenerCtx).markdownUpdated((ctx, markdown, prevMarkdown, info) => {
+  // Skip changes made by `setMarkdown(markdown, { origin: 'host' })`
+  if (info.origins.every((origin) => origin === 'host')) return
+  save(markdown)
+})
+```
+
+A transaction with `addToHistory` set to `false` is not reported.
+
+### Debounce and Flush
+
+`updated` and `markdownUpdated` are called 200ms after the last change.
+Use `listenerConfigCtx` to change the delay, or set it to `0` to call them right after each change.
+Call `flush` to report the pending changes immediately, for example before saving or closing the page:
+
+```typescript
+import { listenerConfigCtx, listenerCtx } from '@milkdown/kit/plugin/listener'
+
+Editor.make().config((ctx) => {
+  ctx.set(listenerConfigCtx, { debounce: 500 })
+})
+
+// Later:
+editor.action((ctx) => ctx.get(listenerCtx).flush())
+```
+
 For more details about listeners, please check [Using Listeners](/docs/api/plugin-listener).
 
 ## Readonly Mode
@@ -368,6 +469,33 @@ editor.action(insert('# Hello milkdown'))
 - Execute commands
 
 For more details about macros, please check [macros](/docs/guide/macros).
+
+## Editor Without a View
+
+---
+
+Call `enableView(false)` to create an editor without a view and without touching the DOM, for example on a server that only reads and writes markdown:
+
+```typescript
+import { Editor, defaultValueCtx } from '@milkdown/kit/core'
+import { commonmark } from '@milkdown/kit/preset/commonmark'
+import { getMarkdown } from '@milkdown/kit/utils'
+
+const editor = await Editor.make()
+  .enableView(false)
+  .config((ctx) => {
+    ctx.set(defaultValueCtx, '# Hello')
+  })
+  .use(commonmark)
+  .create()
+
+const markdown = editor.action(getMarkdown())
+```
+
+Without a view, `editorStateCtx`, `schemaCtx`, `parserCtx` and `serializerCtx` are available, and macros such as `getMarkdown` and `outline` read the document from the editor state.
+`editorViewCtx` and `rootDOMCtx` are not injected, so plugins that need a view are not supported. Commands are registered but cannot be run.
+
+If you only need parsing and serialization, you can [take only some parts of a preset](/docs/guide/using-milkdown-kit#taking-parts-of-a-preset), for example `.use(schema).use(remarkPlugins)`.
 
 ## Destroying
 

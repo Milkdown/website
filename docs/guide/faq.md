@@ -7,10 +7,10 @@ This page lists answers to frequently asked questions.
 ### How can I change contents programmatically?
 
 You should use `editor.action` to change the contents.
-We provide two macros that allow you to change content in Milkdown, `insert` and `replaceAll`.
+We provide macros that allow you to change content in Milkdown, such as `insert`, `setMarkdown` and `replaceAll`.
 
 ```typescript
-import { insert, replaceAll } from '@milkdown/kit/utils'
+import { insert, replaceAll, setMarkdown } from '@milkdown/kit/utils'
 
 const editor = await Editor.make()
   // .use(<All Your Plugins>)
@@ -18,8 +18,14 @@ const editor = await Editor.make()
 
 editor.action(insert('# New Heading'))
 
+// Only changes the parts that differ, keeps the selection and the undo history
+editor.action(setMarkdown('# New Document'))
+
+// Replaces the whole document
 editor.action(replaceAll('# New Document'))
 ```
+
+If you are using Crepe, call `crepe.setMarkdown('# New Document')`.
 
 ---
 
@@ -51,15 +57,16 @@ const markdown = editor.getMarkdown()
 If you are using the Kit API:
 
 ```typescript
-import { editorViewCtx, serializerCtx } from '@milkdown/kit/core'
+import { getMarkdown } from '@milkdown/kit/utils'
 
-const getMarkdown = (editor) =>
-  editor.action((ctx) => {
-    const serializer = ctx.get(serializerCtx)
-    const view = ctx.get(editorViewCtx)
-    return serializer(view.state.doc)
-  })
+const markdown = editor.action(getMarkdown())
 ```
+
+---
+
+### Why is the Markdown I get different from the one I loaded?
+
+By default, Milkdown serializes the whole document in a normalized form. To get the original text back for the parts that were not edited, turn on `preserveSource` in Crepe, or `preserveSourceCtx` in the Kit API. See [Preserving the Original Markdown](/docs/guide/interacting-with-editor#preserving-the-original-markdown).
 
 ---
 
@@ -128,15 +135,32 @@ editor.action((ctx) => {
 
 ---
 
+### How to make bold and italic work next to Chinese, Japanese or Korean text?
+
+In CommonMark, a marker with punctuation on one side and a letter on the other does not open or close a mark, which is common in CJK text. Add `remarkCjkFriendlyPlugin` to follow the [markdown-cjk-friendly](https://github.com/tats-u/markdown-cjk-friendly) rules:
+
+```typescript
+import {
+  commonmark,
+  remarkCjkFriendlyPlugin,
+} from '@milkdown/kit/preset/commonmark'
+
+Editor.make().use(commonmark).use(remarkCjkFriendlyPlugin).create()
+```
+
+---
+
 ### Why is ProseMirror imported from `@milkdown/kit/prose/*`?
 
-Milkdown re-exports ProseMirror to ensure you use the same version as Milkdown internally. If you install `prosemirror-*` packages separately, you may end up with duplicate module instances, which can cause subtle and hard-to-debug issues. Always import from `@milkdown/kit/prose/*`. See [ProseMirror API](/guide/prosemirror-api) for the full list of available packages.
+Milkdown re-exports ProseMirror to ensure you use the same version as Milkdown internally. If you install `prosemirror-*` packages separately, you may end up with duplicate module instances, which can cause subtle and hard-to-debug issues. Always import from `@milkdown/kit/prose/*`. See [ProseMirror API](/docs/guide/prosemirror-api) for the full list of available packages.
 
 ---
 
 ### How to use Milkdown with SSR frameworks (Next.js, Nuxt, etc.)?
 
-Milkdown relies on DOM APIs and cannot run on the server. You need to ensure the editor is only initialized on the client side.
+The editor UI relies on DOM APIs and cannot run on the server. You need to ensure the editor is only initialized on the client side.
+
+> If you only need to read or write markdown on the server, you can create an editor without a view with `Editor.make().enableView(false)`. See [Editor Without a View](/docs/guide/interacting-with-editor#editor-without-a-view).
 
 For Next.js (App Router):
 
