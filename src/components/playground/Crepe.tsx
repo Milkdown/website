@@ -1,8 +1,8 @@
 import { Crepe } from '@milkdown/crepe'
-import { editorViewCtx, parserCtx } from '@milkdown/kit/core'
+import { editorViewCtx, parserCtx, schemaCtx } from '@milkdown/kit/core'
 import { listener, listenerCtx } from '@milkdown/kit/plugin/listener'
 import { Slice } from '@milkdown/kit/prose/model'
-import { Selection } from '@milkdown/kit/prose/state'
+import { EditorState, Selection } from '@milkdown/kit/prose/state'
 import { getMarkdown } from '@milkdown/kit/utils'
 import { eclipse } from '@uiw/codemirror-theme-eclipse'
 import { useAtomValue, useSetAtom } from 'jotai'
@@ -13,7 +13,18 @@ import { useToast } from '@/components/toast'
 import { useDarkMode } from '@/providers'
 import { encode } from '@/utils/share'
 
-import { crepeAPI, markdown } from './atom'
+import { crepeAPI, editorSignal, inspectorSource, markdown } from './atom'
+
+let editorCount = 0
+
+const readCursor = (state: EditorState) => {
+  const { $from } = state.selection
+  const path: string[] = []
+  for (let depth = 0; depth <= $from.depth; depth++)
+    path.push($from.node(depth).type.name)
+  const marks = (state.storedMarks ?? $from.marks()).map((m) => m.type.name)
+  return { path, marks }
+}
 
 interface MilkdownProps {
   onChange: (markdown: string) => void
@@ -27,6 +38,8 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
   const toast = useToast()
   const content = useAtomValue(markdown)
   const setCrepeAPI = useSetAtom(crepeAPI)
+  const setInspectorSource = useSetAtom(inspectorSource)
+  const setEditorSignal = useSetAtom(editorSignal)
 
   useLayoutEffect(() => {
     if (!divRef.current || loading.current) return
@@ -47,19 +60,52 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
       },
     })
 
+    const editorId = ++editorCount
+    let destroyed = false
+    let docTick = 0
+    let docChanged = false
+    let latestState: EditorState | null = null
+    const publishSignal = throttle(
+      () => {
+        if (!latestState) return
+        if (docChanged) docTick++
+        docChanged = false
+        setEditorSignal({ editorId, docTick, ...readCursor(latestState) })
+      },
+      120,
+      { leading: true, trailing: true }
+    )
+
     crepe.editor
+      .enableInspector()
       .config((ctx) => {
-        ctx.get(listenerCtx).markdownUpdated(
+        const listeners = ctx.get(listenerCtx)
+        listeners.markdownUpdated(
           throttle((_, markdown) => {
             onChange(markdown)
           }, 200)
         )
+        listeners.stateUpdated((_, state, prevState) => {
+          latestState = state
+          if (state.doc !== prevState.doc) docChanged = true
+          publishSignal()
+        })
       })
       .use(listener)
 
     crepe.create().then(() => {
       ;(crepeRef as MutableRefObject<Crepe>).current = crepe
       loading.current = false
+
+      const schema = crepe.editor.action((ctx) => ctx.get(schemaCtx))
+      setInspectorSource({
+        id: editorId,
+        read: () => (destroyed ? [] : crepe.editor.inspect()),
+        nodeTypes: Object.keys(schema.nodes),
+        markTypes: Object.keys(schema.marks),
+      })
+      const view = crepe.editor.action((ctx) => ctx.get(editorViewCtx))
+      setEditorSignal({ editorId, docTick, ...readCursor(view.state) })
     })
 
     setCrepeAPI({
@@ -103,6 +149,10 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
 
     return () => {
       if (loading.current) return
+      destroyed = true
+      publishSignal.cancel()
+      latestState = null
+      setInspectorSource(null)
       crepe.destroy()
       setCrepeAPI({
         loaded: false,
@@ -110,7 +160,15 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
         update: () => {},
       })
     }
-  }, [content, darkMode, onChange, setCrepeAPI, toast])
+  }, [
+    content,
+    darkMode,
+    onChange,
+    setCrepeAPI,
+    setEditorSignal,
+    setInspectorSource,
+    toast,
+  ])
 
   return <div className="crepe flex h-full flex-1 flex-col" ref={divRef} />
 }

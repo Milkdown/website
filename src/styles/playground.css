@@ -19,3 +19,508 @@
     caret-color: #000 !important;
   }
 }
+
+/* Playground inspector: radial diagram of editor.inspect() telemetry. */
+
+.insp {
+  /* Kind colours. Nord hues, stepped so each passes 3:1 against the panel and
+     stays apart under colour-vision deficiency (checked with a validator). */
+  --k-schema: #4a78b8;
+  --k-command: #d9703f;
+  --k-keymap: #2a9d8f;
+  --k-rule: #b88400;
+  --k-prose: #c8689a;
+  --k-remark: #4f9a3a;
+  --k-config: #7461c9;
+  --k-other: #7b8394;
+
+  --i-bg: #fdfcff;
+  --i-ink: #2e3440;
+  --i-ink-2: #4c566a;
+  --i-ink-3: #7b8394;
+  --i-line: #5e81ac;
+  --i-track: #d8dee9;
+  --i-core: #eceff4;
+  --i-core-stroke: #5e81ac;
+  --i-accent: #5e81ac;
+  --i-active: #d08770;
+  --i-ghost: #6b7385;
+  --i-sheet: rgb(255 255 255 / 0.94);
+  --i-link-rest: 0.13;
+  --i-pkg-1: #88c0d0;
+  --i-pkg-2: #b48ead;
+
+  color: var(--i-ink);
+  background: var(--i-bg);
+}
+
+.dark .insp {
+  --k-schema: #5b8ad6;
+  --k-command: #d96e42;
+  --k-keymap: #2fa595;
+  --k-rule: #b8840c;
+  --k-prose: #c66a95;
+  --k-remark: #62a84e;
+  --k-config: #8c7de6;
+  --k-other: #8a93a6;
+
+  --i-bg: #1b1c1d;
+  --i-ink: #eceff4;
+  --i-ink-2: #d8dee9;
+  --i-ink-3: #8a93a6;
+  --i-line: #88c0d0;
+  --i-track: #3b4252;
+  --i-core: #2e3440;
+  --i-core-stroke: #88c0d0;
+  --i-accent: #88c0d0;
+  --i-active: #ebcb8b;
+  --i-ghost: #c0c8d6;
+  --i-sheet: rgb(37 41 50 / 0.95);
+  --i-link-rest: 0.16;
+  --i-pkg-1: #5e81ac;
+  --i-pkg-2: #b48ead;
+}
+
+.insp-svg {
+  display: block;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+
+  text {
+    font-family: inherit;
+  }
+}
+
+/* ---------- Families ---------- */
+.insp .k-schema {
+  --k: var(--k-schema);
+}
+.insp .k-command {
+  --k: var(--k-command);
+}
+.insp .k-keymap {
+  --k: var(--k-keymap);
+}
+.insp .k-rule {
+  --k: var(--k-rule);
+}
+.insp .k-prose {
+  --k: var(--k-prose);
+}
+.insp .k-remark {
+  --k: var(--k-remark);
+}
+.insp .k-config {
+  --k: var(--k-config);
+}
+.insp .k-other {
+  --k: var(--k-other);
+}
+
+/* ---------- Rim ---------- */
+.insp-dot {
+  fill: var(--k);
+  stroke: var(--k);
+  stroke-width: 0;
+  stroke-opacity: 0.45;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease,
+    stroke-width 140ms ease;
+}
+
+.insp-track {
+  fill: none;
+  stroke: var(--i-track);
+  stroke-linecap: round;
+  stroke-width: 2;
+  transition:
+    stroke 150ms ease,
+    stroke-width 150ms ease,
+    opacity 140ms ease;
+}
+
+.insp-ripple {
+  fill: none;
+  stroke: var(--i-active);
+  stroke-linecap: round;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.insp-label {
+  fill: var(--i-ink-2);
+  dominant-baseline: central;
+  transition:
+    opacity 140ms ease,
+    fill 140ms ease;
+}
+
+.insp-label.is-ungrouped {
+  fill: var(--i-ink-3);
+  font-style: italic;
+}
+
+.insp-label.is-hidden {
+  opacity: 0;
+}
+
+.insp-pkg {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.55;
+  transition: opacity 140ms ease;
+}
+
+.insp-pkg-text {
+  fill: var(--i-ink-3);
+  letter-spacing: 0.04em;
+  transition: opacity 140ms ease;
+}
+
+.insp-hit {
+  fill: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.insp-group:focus-visible .insp-track,
+.insp-core:focus-visible .insp-core-ring {
+  stroke: var(--i-accent);
+  stroke-width: 3;
+}
+
+.insp-group,
+.insp-core {
+  outline: none;
+}
+
+/* ---------- Core ---------- */
+.insp-core-ring {
+  fill: var(--i-core);
+  stroke: var(--i-core-stroke);
+  stroke-width: 1.5;
+  transition:
+    stroke-width 140ms ease,
+    fill 140ms ease;
+}
+
+.insp-core.is-ghost .insp-core-ring {
+  fill: var(--i-bg);
+  stroke-dasharray: 3 2.2;
+  stroke-width: 1.6;
+  stroke: var(--i-ghost);
+}
+
+.insp-core-dot {
+  fill: var(--i-core-stroke);
+}
+
+.insp-core.is-ghost .insp-core-dot {
+  fill: none;
+}
+
+.insp-core-label {
+  fill: var(--i-ink);
+  font-weight: 600;
+  transition: opacity 140ms ease;
+}
+
+.insp-core.is-ghost .insp-core-label {
+  fill: var(--i-ink-2);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.insp-core-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 140ms ease;
+}
+
+.insp-core-wave {
+  fill: none;
+  stroke: var(--i-core-stroke);
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.insp-core-edge {
+  fill: none;
+  stroke: var(--i-ink-3);
+  stroke-width: 1;
+  opacity: 0.45;
+  transition: opacity 140ms ease;
+}
+
+/* ---------- Links ---------- */
+.insp-link {
+  fill: none;
+  stroke: var(--i-line);
+  stroke-width: 0.8;
+  stroke-opacity: var(--i-link-rest);
+  pointer-events: none;
+  transition:
+    opacity 140ms ease,
+    stroke-width 140ms ease;
+}
+
+.insp-chord {
+  fill: none;
+  stroke: var(--k, var(--i-line));
+  stroke-width: 1.2;
+  stroke-opacity: 0.75;
+  stroke-dasharray: 3 2.5;
+  pointer-events: none;
+  animation: insp-fade-in 160ms ease both;
+}
+
+/* ---------- Focus: hover / pin / filter / search ---------- */
+.insp-svg.has-focus {
+  .insp-dot,
+  .insp-label,
+  .insp-pkg-text,
+  .insp-core-label,
+  .insp-core-edge {
+    opacity: 0.18;
+  }
+  .insp-link {
+    opacity: 0.25;
+  }
+  .insp-track {
+    opacity: 0.4;
+  }
+  .insp-core-pop {
+    opacity: 0.45;
+  }
+  .is-lit,
+  .is-lit .insp-core-label {
+    opacity: 1;
+  }
+  .insp-core-pop.is-lit {
+    opacity: 1;
+  }
+  .insp-link.is-lit {
+    opacity: 1;
+    stroke-opacity: 0.7;
+    stroke-width: 1.3;
+  }
+  .insp-track.is-lit {
+    stroke: var(--i-accent);
+    stroke-width: 3;
+  }
+  .insp-dot.is-lit {
+    stroke-width: 2;
+  }
+  .insp-dot.is-focus {
+    transform: scale(1.8);
+    stroke-width: 3;
+  }
+  .insp-label.is-lit {
+    fill: var(--i-ink);
+    font-weight: 700;
+  }
+}
+
+.insp-svg.has-filter:not(.has-focus) {
+  .insp-dot.is-out {
+    opacity: 0.12;
+  }
+  .insp-link.is-out {
+    opacity: 0.2;
+  }
+  .insp-label.is-out {
+    opacity: 0.3;
+  }
+  .insp-dot:not(.is-out) {
+    stroke-width: 1.5;
+  }
+}
+
+/* ---------- Live cursor ---------- */
+.insp-track.is-active {
+  stroke: var(--i-active);
+  stroke-width: 3.5;
+}
+
+.insp-dot.is-active {
+  stroke-width: 1.6;
+  stroke-opacity: 0.6;
+}
+
+.insp-label.is-active {
+  fill: var(--i-ink);
+  font-weight: 700;
+}
+
+.insp-svg:not(.has-focus) .insp-link.is-active {
+  stroke-opacity: 0.42;
+  stroke: var(--i-active);
+}
+
+/* ---------- Boot replay ----------
+   Every animation is a CSS animation with its own delay (--d). The replay
+   controller drives them all through getAnimations(), which also gives the
+   scrubber. Only opacity, stroke-dashoffset and transform are animated. */
+.insp-svg.is-booting {
+  pointer-events: none;
+
+  .insp-dot {
+    animation: insp-dot-in 520ms cubic-bezier(0.2, 0.7, 0.3, 1.3) var(--d) both;
+  }
+  .insp-link {
+    stroke-dasharray: 1;
+    animation: insp-link-flash 760ms ease-out var(--d) both;
+  }
+  .insp-core-pop {
+    animation: insp-pop 460ms cubic-bezier(0.2, 0.8, 0.3, 1.4) var(--d) both;
+  }
+  .insp-core-wave {
+    animation: insp-wave 900ms ease-out var(--d) both;
+  }
+  .insp-core-label {
+    animation: insp-fade-in 300ms ease var(--d) both;
+  }
+  .insp-core-edge {
+    stroke-dasharray: 1;
+    animation: insp-edge-draw 360ms ease-out var(--d) both;
+  }
+  .insp-track {
+    animation: insp-track-in 420ms ease var(--d) both;
+  }
+  .insp-label:not(.is-hidden) {
+    animation: insp-fade-in 360ms ease var(--d) both;
+  }
+}
+
+@keyframes insp-dot-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(2.3);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes insp-link-flash {
+  0% {
+    stroke-dashoffset: 1;
+    stroke-opacity: 0.9;
+    stroke-width: 1.6;
+  }
+  45% {
+    stroke-dashoffset: 0;
+    stroke-opacity: 0.8;
+    stroke-width: 1.4;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    stroke-opacity: var(--i-link-rest);
+    stroke-width: 0.8;
+  }
+}
+
+@keyframes insp-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes insp-wave {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  1% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(4.5);
+  }
+}
+
+@keyframes insp-edge-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes insp-track-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes insp-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Detail sheet / list ---------- */
+.insp-sheet {
+  background: var(--i-sheet);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    transform 200ms cubic-bezier(0.2, 0.8, 0.3, 1),
+    opacity 160ms ease;
+}
+
+.insp-swatch {
+  background: var(--k);
+}
+
+.insp-stage {
+  transform-origin: 0 0;
+  transition: transform 280ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.insp-playhead {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .insp-dot,
+  .insp-track,
+  .insp-label,
+  .insp-link,
+  .insp-core-pop,
+  .insp-stage,
+  .insp-sheet {
+    transition: none;
+  }
+}
