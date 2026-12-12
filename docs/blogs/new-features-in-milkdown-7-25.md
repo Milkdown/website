@@ -196,7 +196,7 @@ A marker with punctuation on one side and a letter on the other side does not op
 For example, CommonMark does not read this text as bold:
 
 ```markdown
-这是**「重点」**内容
+これは**「重要」**です
 ```
 
 Add `remarkCjkFriendlyPlugin` to make it work.
