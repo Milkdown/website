@@ -9,6 +9,10 @@ They want AI to change the text that is already in the document.
 They also want to see each change before they accept it.
 
 From Milkdown@7.21, Crepe has an AI feature that does this work for you.
+Here is the result.
+
+![Improve writing with AI](/blogs/ai-editing-in-milkdown/improve-writing.gif)
+
 I will show you how to use it and how it works.
 
 ## TL;DR
@@ -67,6 +71,10 @@ The palette has a list of suggestions:
 
 You can also type your own instruction and send it as a prompt.
 
+Some suggestions open a submenu. For example, **Translate** shows a list of languages.
+
+![Translate with AI](/blogs/ai-editing-in-milkdown/translate.gif)
+
 If you use Anthropic, you only change the provider.
 
 ```ts
@@ -122,7 +130,9 @@ During the stream, a small label shows what the AI does. For example: **Improvin
 The user can push `Esc` to cancel.
 If the provider throws an error, the editor removes the partial output.
 
-In the diff review, a panel at the bottom of the editor has three buttons:
+In the diff review, the editor shows the old text in red and the new text in green.
+Each changed block has an **Accept** button and a **Reject** button.
+A panel at the bottom of the editor has three more buttons:
 
 - **Retry** sends the same instruction again.
 - **Reject all** removes all the changes.
