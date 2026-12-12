@@ -131,6 +131,20 @@ crepe.editor.action(setCodeMirrorTheme(isDark ? oneDark : []))
 
 Support for bullet lists, ordered lists, and todo lists with customizable icons and formatting.
 
+Nested ordered lists are numbered by level: `1.` at the top level, `a.` one level down, `i.` two levels down, then `1.` again. Use `orderedListMarkers` to set the styles, they repeat for deeper levels. The available styles are `decimal`, `lower-alpha`, `upper-alpha`, `lower-roman` and `upper-roman`. Pass `['decimal']` to number every level with digits:
+
+```typescript
+const crepe = new Crepe({
+  featureConfigs: {
+    [Crepe.Feature.ListItem]: {
+      orderedListMarkers: ['decimal', 'upper-alpha', 'lower-roman'],
+    },
+  },
+})
+```
+
+This only changes the display, the markdown output keeps decimal numbers.
+
 #### 3. Link Management (`LinkTooltip`)
 
 Enhanced link editing and preview with customizable tooltips, edit/remove actions, and copy functionality.
@@ -148,6 +162,16 @@ The block handle and the slash menu are created the first time they are needed. 
 #### 6. Table Support (`Table`)
 
 Full-featured table editing with row/column management, alignment options, and drag-and-drop functionality.
+
+By default, the first click in a table cell selects the cell, and a click in the selected cell puts the caret in it. Set `selectCellOnClick` to `false` to put the caret at the click point on the first click:
+
+```typescript
+const crepe = new Crepe({
+  featureConfigs: {
+    [Crepe.Feature.Table]: { selectCellOnClick: false },
+  },
+})
+```
 
 #### 7. Toolbar (`Toolbar`)
 
