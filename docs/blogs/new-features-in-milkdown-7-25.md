@@ -214,6 +214,7 @@ Editor.make().use(commonmark).use(remarkCjkFriendlyPlugin).create()
 ## New in Crepe
 
 Crepe also has some new things.
+The [Crepe guide](/docs/guide/using-crepe) tells you about each option.
 
 ### Ordered Lists
 
