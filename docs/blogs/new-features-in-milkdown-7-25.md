@@ -100,6 +100,9 @@ You draw the buttons. Milkdown tells you their state.
 The toolbar in this picture is plain HTML. This is the code behind it:
 
 ```ts
+import type { Ctx } from '@milkdown/kit/ctx'
+import type { EditorState } from '@milkdown/kit/prose/state'
+
 import { listenerCtx } from '@milkdown/kit/plugin/listener'
 import {
   getCommonmarkFormat,
@@ -108,13 +111,17 @@ import {
 } from '@milkdown/kit/preset/commonmark'
 import { callCommand } from '@milkdown/kit/utils'
 
+function refresh(ctx: Ctx, state?: EditorState) {
+  const format = getCommonmarkFormat(ctx, state)
+  boldButton.classList.toggle('active', format.strong)
+  bulletListButton.classList.toggle('active', format.list === 'bullet')
+}
+
 editor.action((ctx) => {
+  // The listener does not run for the initial state. Thus, call the function one time.
+  refresh(ctx)
   // The listener runs after each change of the document or the selection.
-  ctx.get(listenerCtx).stateUpdated((ctx, state) => {
-    const format = getCommonmarkFormat(ctx, state)
-    boldButton.classList.toggle('active', format.strong)
-    bulletListButton.classList.toggle('active', format.list === 'bullet')
-  })
+  ctx.get(listenerCtx).stateUpdated(refresh)
 })
 
 boldButton.onclick = () => editor.action(callCommand(toggleStrongCommand.key))
@@ -122,7 +129,7 @@ bulletListButton.onclick = () =>
   editor.action(callCommand(toggleBulletListCommand.key))
 ```
 
-1. The new `stateUpdated` listener runs after each change of the editor state.
+1. The new `stateUpdated` listener runs after each change of the editor state. It does not run for the initial state.
 2. `getCommonmarkFormat` reads the format at the selection. It tells you about the marks, the link, the heading level, the list and the blockquote.
 3. The toggle commands change the format when the user clicks a button.
 
