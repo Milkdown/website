@@ -17,6 +17,12 @@ const getDate = (year: number, month: number, day: number) => {
 /// Put the latest blogs on the top please.
 export const blogConfig: BlogConfigItem[] = [
   {
+    id: 'ai-editing-in-milkdown',
+    author: ['Mirone'],
+    desc: 'Crepe has an AI feature now. Stream the output of a model into the editor and review each change.',
+    date: getDate(2026, 12, 12),
+  },
+  {
     id: 'understanding-headless-slash-plugin',
     author: ['Mirone'],
     desc: 'Why we built slash plugin as a headless plugin?',
