@@ -161,12 +161,18 @@ const Inspector: FC = () => {
   const taken = sheetOpen ? sheetSize(box.width, box.height, !wide) : 0
   const freeW = wide ? box.width - taken : box.width
   const freeH = wide ? box.height : box.height - taken
-  const fullSize = Math.floor(Math.min(box.width, box.height) - 8)
-  const size = Math.floor(Math.min(freeW, freeH) - 8)
+  // On a narrow screen the panel is much wider than it is tall, so a square
+  // that fits the height would be too small to draw. There the diagram takes
+  // the full width and the area scrolls vertically.
+  const scroll = !wide
+  const fullSize = Math.floor(
+    (scroll ? box.width : Math.min(box.width, box.height)) - 8
+  )
+  const size = Math.floor((scroll ? freeW : Math.min(freeW, freeH)) - 8)
   const layoutSize = Math.max(size, Math.min(480, fullSize))
   const stageScale = size / layoutSize
   const stageLeft = Math.round((freeW - size) / 2)
-  const stageTop = Math.round((freeH - size) / 2)
+  const stageTop = scroll ? 4 : Math.round((freeH - size) / 2)
   const stageTransform = stageScale === 1 ? '' : `scale(${stageScale})`
   const stageRef = useRef<HTMLDivElement>(null)
   const lastStage = useRef<{ x: number; y: number; size: number } | null>(null)
@@ -237,7 +243,18 @@ const Inspector: FC = () => {
       />
       <div className="relative min-h-0 flex-1">
         {view === 'diagram' ? (
-          <div ref={boxRef} className="absolute inset-0">
+          <div
+            ref={boxRef}
+            className={clsx(
+              'absolute inset-0',
+              scroll && 'overflow-x-hidden overflow-y-auto'
+            )}
+          >
+            {!layout && box.width > 0 && (
+              <div className="flex h-full items-center justify-center px-4 text-center text-sm text-gray-500">
+                Not enough room for the diagram here. Try the list view.
+              </div>
+            )}
             {layout && (
               <div
                 ref={stageRef}
