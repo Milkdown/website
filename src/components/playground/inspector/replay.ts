@@ -36,8 +36,13 @@ export function useReplay({
   const onTimeRef = useRef(onTime)
   onTimeRef.current = onTime
 
+  // Boot animations are CSS animations. Document ripples are started from
+  // script and keep their own clock.
   const animations = useCallback(
-    () => svgRef.current?.getAnimations({ subtree: true }) ?? [],
+    () =>
+      (svgRef.current?.getAnimations({ subtree: true }) ?? []).filter(
+        (animation) => animation instanceof CSSAnimation
+      ),
     [svgRef]
   )
 
@@ -91,7 +96,9 @@ export function useReplay({
     }
     raf.current = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf.current)
-  }, [mode, total, seek, animations])
+    // `ready` is here so a remounted diagram (list view and back) picks up
+    // the saved position and paused state.
+  }, [mode, total, seek, animations, ready])
 
   const play = useCallback(() => {
     startAt.current = time.current >= total - 1 ? 0 : time.current

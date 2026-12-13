@@ -7,11 +7,13 @@ import { getMarkdown } from '@milkdown/kit/utils'
 import { eclipse } from '@uiw/codemirror-theme-eclipse'
 import { useAtomValue, useSetAtom } from 'jotai'
 import throttle from 'lodash.throttle'
-import { FC, MutableRefObject, useLayoutEffect, useRef } from 'react'
+import { FC, MutableRefObject, useEffect, useLayoutEffect, useRef } from 'react'
 
 import { useToast } from '@/components/toast'
 import { useDarkMode } from '@/providers'
 import { encode } from '@/utils/share'
+
+import type { EditorSignal } from './atom'
 
 import { crepeAPI, editorSignal, inspectorSource, markdown } from './atom'
 
@@ -35,11 +37,19 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
   const darkMode = useDarkMode()
   const divRef = useRef<HTMLDivElement>(null)
   const loading = useRef(false)
+  const mounted = useRef(true)
   const toast = useToast()
   const content = useAtomValue(markdown)
   const setCrepeAPI = useSetAtom(crepeAPI)
   const setInspectorSource = useSetAtom(inspectorSource)
   const setEditorSignal = useSetAtom(editorSignal)
+
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+    }
+  }, [])
 
   useLayoutEffect(() => {
     if (!divRef.current || loading.current) return
@@ -65,12 +75,18 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
     let docTick = 0
     let docChanged = false
     let latestState: EditorState | null = null
+    let edit: EditorSignal['edit'] = { path: [], marks: [] }
     const publishSignal = throttle(
       () => {
         if (!latestState) return
         if (docChanged) docTick++
         docChanged = false
-        setEditorSignal({ editorId, docTick, ...readCursor(latestState) })
+        setEditorSignal({
+          editorId,
+          docTick,
+          ...readCursor(latestState),
+          edit,
+        })
       },
       120,
       { leading: true, trailing: true }
@@ -87,15 +103,27 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
         )
         listeners.stateUpdated((_, state, prevState) => {
           latestState = state
-          if (state.doc !== prevState.doc) docChanged = true
+          if (state.doc !== prevState.doc) {
+            docChanged = true
+            edit = readCursor(state)
+          }
           publishSignal()
         })
       })
       .use(listener)
 
     crepe.create().then(() => {
-      ;(crepeRef as MutableRefObject<Crepe>).current = crepe
       loading.current = false
+      // Unmounted while the editor was still being created: the cleanup
+      // below had nothing to destroy yet, so do it now and publish nothing.
+      if (!mounted.current) {
+        destroyed = true
+        publishSignal.cancel()
+        latestState = null
+        crepe.destroy()
+        return
+      }
+      ;(crepeRef as MutableRefObject<Crepe>).current = crepe
 
       const schema = crepe.editor.action((ctx) => ctx.get(schemaCtx))
       setInspectorSource({
@@ -105,7 +133,7 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
         markTypes: Object.keys(schema.marks),
       })
       const view = crepe.editor.action((ctx) => ctx.get(editorViewCtx))
-      setEditorSignal({ editorId, docTick, ...readCursor(view.state) })
+      setEditorSignal({ editorId, docTick, ...readCursor(view.state), edit })
     })
 
     setCrepeAPI({

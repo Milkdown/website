@@ -339,6 +339,9 @@
   .insp-label.is-out {
     opacity: 0.3;
   }
+  .insp-core.is-out {
+    opacity: 0.3;
+  }
   .insp-dot:not(.is-out) {
     stroke-width: 1.5;
   }
@@ -511,6 +514,13 @@
 
 .insp-playhead {
   will-change: transform;
+}
+
+/* The range input is invisible, so the strip shows its keyboard focus. */
+.insp-timeline:has(.insp-range:focus-visible) {
+  outline: 2px solid var(--i-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {

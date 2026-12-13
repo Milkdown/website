@@ -19,8 +19,9 @@ export interface Lit {
   groups: Set<string>
   /// Links (plugin -> core) that light up, as `${plugin}|${core}`.
   links: Set<string>
-  /// Rim-to-rim links to draw, as [from, to] plugin ids.
-  chords: [number, number][]
+  /// Rim-to-rim links to draw, as [from, to, consumer] plugin ids. The
+  /// consumer is the end that reads the other end's slice.
+  chords: [number, number, number][]
   focusPlugin: number | null
 }
 
@@ -31,13 +32,13 @@ export function computeLit(model: Model, target: Target): Lit {
   const cores = new Set<string>()
   const groups = new Set<string>()
   const links = new Set<string>()
-  const chords: [number, number][] = []
+  const chords: [number, number, number][] = []
   const chordSeen = new Set<string>()
-  const addChord = (a: number, b: number) => {
+  const addChord = (a: number, b: number, consumer: number) => {
     const key = a < b ? `${a}-${b}` : `${b}-${a}`
     if (chordSeen.has(key)) return
     chordSeen.add(key)
-    chords.push([a, b])
+    chords.push([a, b, consumer])
   }
   const addPlugin = (id: number, withNeighbours: boolean) => {
     const p = model.plugins[id]
@@ -48,9 +49,13 @@ export function computeLit(model: Model, target: Target): Lit {
       links.add(linkKey(id, c))
     }
     if (!withNeighbours) return
-    for (const other of [...p.uses, ...p.usedBy]) {
+    for (const other of p.uses) {
       plugins.add(other)
-      addChord(id, other)
+      addChord(id, other, id)
+    }
+    for (const other of p.usedBy) {
+      plugins.add(other)
+      addChord(id, other, other)
     }
   }
 

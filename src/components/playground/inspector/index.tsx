@@ -147,6 +147,17 @@ const Inspector: FC = () => {
     [model, activeKey]
   )
 
+  // Ripples follow the place of the edit, as of the last document change.
+  const rippleGroups = useMemo(
+    () =>
+      model && live
+        ? activeGroupKeys(model, signal.edit.path, signal.edit.marks)
+        : new Set<string>(),
+    // The edit place only changes together with docTick.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [model, live, signal.docTick]
+  )
+
   const select = useCallback((target: Target | null) => {
     setPinned((current) =>
       target && sameTarget(current, target) ? null : target
@@ -273,6 +284,7 @@ const Inspector: FC = () => {
                   focus={focus}
                   matches={matches}
                   active={active}
+                  ripple={rippleGroups}
                   docTick={live ? signal.docTick : 0}
                   booting={replay.booting}
                   reducedMotion={reducedMotion}
@@ -298,6 +310,7 @@ const Inspector: FC = () => {
             active={active}
             selected={pinned}
             onSelect={select}
+            sheetBelow={!wide && sheetOpen}
           />
         )}
         <DetailSheet

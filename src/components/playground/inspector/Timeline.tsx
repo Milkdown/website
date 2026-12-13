@@ -85,7 +85,7 @@ export const Timeline: FC<TimelineProps> = ({
                 : 'play_arrow'}
           </span>
         </button>
-        <div className="@container relative h-11 flex-1">
+        <div className="insp-timeline @container relative h-11 flex-1">
           <div className="absolute top-[9px] right-0 left-0 h-[2px] rounded bg-gray-300 dark:bg-gray-600" />
           {ticks.map((tick, i) => {
             const left = (tick.at / total) * 100

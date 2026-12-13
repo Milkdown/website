@@ -13,6 +13,9 @@ interface ListViewProps {
   active: Set<string>
   selected: Target | null
   onSelect: (target: Target) => void
+  /// A bottom sheet covers the lower part of the list: leave scroll room
+  /// for it, so the last rows can still be reached.
+  sheetBelow?: boolean
 }
 
 const rowClass = (on: boolean) =>
@@ -29,6 +32,7 @@ export const ListView: FC<ListViewProps> = ({
   active,
   selected,
   onSelect,
+  sheetBelow = false,
 }) => {
   const visible = (id: number) => !matches || matches.has(id)
   const coreVisible = model.core.filter(
@@ -138,6 +142,8 @@ export const ListView: FC<ListViewProps> = ({
           </section>
         )
       })}
+      {/* Same height as the sheet, see `sheetSize`. */}
+      {sheetBelow && <div aria-hidden className="h-[55%]" />}
     </div>
   )
 }

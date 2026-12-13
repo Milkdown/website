@@ -49,6 +49,9 @@ export interface EditorSignal {
   marks: string[]
   /// Increases on every transaction that changes the document.
   docTick: number
+  /// Where the last document change happened, which can differ from the
+  /// cursor by the time the signal is published.
+  edit: { path: string[]; marks: string[] }
 }
 
 export const editorSignal = atom<EditorSignal>({
@@ -56,4 +59,5 @@ export const editorSignal = atom<EditorSignal>({
   path: [],
   marks: [],
   docTick: 0,
+  edit: { path: [], marks: [] },
 })

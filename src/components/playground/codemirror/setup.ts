@@ -19,7 +19,6 @@ import { highlightSelectionMatches, searchKeymap } from '@codemirror/search'
 import { EditorState } from '@codemirror/state'
 import {
   EditorView,
-  ViewUpdate,
   crosshairCursor,
   dropCursor,
   highlightActiveLine,
@@ -82,19 +81,21 @@ export const createCodeMirrorState = ({
         if (viewUpdate.focusChanged)
           setFocus(viewUpdate.view.hasFocus ? 'cm' : null)
 
-        onCodeMirrorUpdate(onChange, viewUpdate)
+        // Only edits made in CodeMirror are sent. The state is captured
+        // here, so an edit still arrives when focus leaves before the
+        // debounce fires (e.g. on switching to the Inspector tab).
+        if (viewUpdate.docChanged && viewUpdate.view.hasFocus)
+          onCodeMirrorUpdate(onChange, viewUpdate.state)
+        if (viewUpdate.focusChanged && !viewUpdate.view.hasFocus)
+          onCodeMirrorUpdate.flush()
       }),
     ],
   })
 }
 
 const onCodeMirrorUpdate = debounce(
-  (onChange: (getString: () => string) => void, viewUpdate: ViewUpdate) => {
-    if (!viewUpdate.view.hasFocus) {
-      return
-    }
-    const getString = () => viewUpdate.state.doc.toString()
-    onChange(getString)
+  (onChange: (getString: () => string) => void, state: EditorState) => {
+    onChange(() => state.doc.toString())
   },
   200
 )

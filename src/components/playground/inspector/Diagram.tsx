@@ -19,6 +19,8 @@ interface DiagramProps {
   /// Plugins that pass the kind filter / search, or null for no filter.
   matches: Set<number> | null
   active: Set<string>
+  /// Groups that ripple on a document change: where the edit happened.
+  ripple: Set<string>
   docTick: number
   booting: boolean
   reducedMotion: boolean
@@ -42,6 +44,7 @@ export const Diagram: FC<DiagramProps> = ({
   focus,
   matches,
   active,
+  ripple,
   docTick,
   booting,
   reducedMotion,
@@ -62,7 +65,7 @@ export const Diagram: FC<DiagramProps> = ({
     return set
   }, [model, active])
 
-  // One ripple per document change, on the groups the cursor is in.
+  // One ripple per document change, on the groups the edit was in.
   const rippleRefs = useRef(new Map<string, SVGPathElement>())
   const lastTick = useRef(docTick)
   useEffect(() => {
@@ -70,7 +73,7 @@ export const Diagram: FC<DiagramProps> = ({
     lastTick.current = docTick
     if (reducedMotion || booting) return
     const svg = svgRef.current
-    for (const key of active) {
+    for (const key of ripple) {
       rippleRefs.current.get(key)?.animate(
         [
           { opacity: 0.9, strokeWidth: 3 },
@@ -92,7 +95,7 @@ export const Diagram: FC<DiagramProps> = ({
           )
         })
     }
-  }, [docTick, active, booting, reducedMotion, layout, model, svgRef])
+  }, [docTick, ripple, booting, reducedMotion, layout, model, svgRef])
 
   const groupIndex = useMemo(
     () => new Map(model.groups.map((g, i) => [g.key, i])),
@@ -175,18 +178,17 @@ export const Diagram: FC<DiagramProps> = ({
       {/* Rim-to-rim links, only for what is in focus */}
       {lit && lit.chords.length > 0 && (
         <g>
-          {lit.chords.map(([a, b]) => {
+          {lit.chords.map(([a, b, consumer]) => {
             const pa = layout.dotById.get(a)
             const pb = layout.dotById.get(b)
             if (!pa || !pb) return null
-            const user = lit.focusPlugin === b ? a : b
             return (
               <path
                 key={`${a}-${b}`}
                 d={chordPath(c, pa, pb)}
                 className={clsx(
                   'insp-chord',
-                  `k-${model.plugins[user].family}`
+                  `k-${model.plugins[consumer].family}`
                 )}
               />
             )
@@ -353,10 +355,17 @@ export const Diagram: FC<DiagramProps> = ({
           const info = model.coreById.get(node.id)!
           const target: Target = { type: 'core', id: node.id }
           const isLit = lit?.cores.has(node.id) ?? false
+          const isOut =
+            matches !== null &&
+            (info.plugin === null || !matches.has(info.plugin))
           return (
             <g
               key={node.id}
-              className={clsx('insp-core', info.ghost && 'is-ghost')}
+              className={clsx(
+                'insp-core',
+                info.ghost && 'is-ghost',
+                isOut && 'is-out'
+              )}
               tabIndex={0}
               // SVG has no <button>; this group acts as one.
               // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role

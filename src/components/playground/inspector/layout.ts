@@ -100,7 +100,10 @@ export const LEVEL_MS = 330
 export const LEVEL_DOT_SPREAD = 200
 
 export const levelStart = (level: number) => SWEEP_MS + level * LEVEL_MS
-export const replayLength = (levels: number) => levelStart(levels) + 260
+/// Ends when the last animation of the last level does: its links start up
+/// to 230 ms after the level and run for 760 ms, its core wave for 900 ms.
+export const replayLength = (levels: number) =>
+  levelStart(Math.max(0, levels - 1)) + 1000
 
 const TAU = Math.PI * 2
 const MAX_ROWS = 3
@@ -165,7 +168,7 @@ export function buildLayout(model: Model, size: number): Layout {
   const packageR = radius - 3
   const pkgFont = labelFont - 1
   // Room for the longest label, then the package name, outside the dots.
-  const longest = Math.max(...model.groups.map((g) => g.name.length))
+  const longest = Math.max(0, ...model.groups.map((g) => g.name.length))
   // Too small for text on the rim: dots and core only, the readout and the
   // list view carry the names.
   const compact = size < 340
@@ -238,7 +241,7 @@ export function buildLayout(model: Model, size: number): Layout {
   const levels = model.levels.length
   let angle = unit * (pkgGap / 2)
   const groupIndex = new Map(groups.map((g, i) => [g.key, i]))
-  const maxRows = Math.max(...rows)
+  const maxRows = Math.max(1, ...rows)
   const dotInnerR = dotOuterR - (maxRows - 1) * rowGap
   const trackR = dotInnerR - rowGap * 0.9
   const maxChars = Math.floor(labelSpace / (labelFont * 0.56))
