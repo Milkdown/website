@@ -87,11 +87,13 @@ export const createCodeMirrorState = ({
         // (search and replace from the panel) stays unsent until focus
         // returns. Focus alone sends nothing, so it cannot overwrite a newer
         // edit made in the other editor.
+        // The flush runs first: it clears `unsent`, and a change that comes
+        // in the same update as the focus loss must stay marked.
+        if (viewUpdate.focusChanged && !viewUpdate.view.hasFocus)
+          onCodeMirrorUpdate.flush()
         if (viewUpdate.docChanged) unsent = true
         if (unsent && viewUpdate.view.hasFocus)
           onCodeMirrorUpdate(onChange, viewUpdate.state)
-        if (viewUpdate.focusChanged && !viewUpdate.view.hasFocus)
-          onCodeMirrorUpdate.flush()
       }),
     ],
   })

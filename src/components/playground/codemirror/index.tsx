@@ -33,6 +33,9 @@ export const Codemirror: FC<CodemirrorProps> = ({ onChange }) => {
     setCmAPI({
       loaded: true,
       update: (markdown: string) => {
+        // The same text coming back is only an echo of our own change.
+        // Replacing the state for it would reset the undo history.
+        if (editor.state.doc.toString() === markdown) return
         cancelPendingChange()
         const state = createCodeMirrorState({
           onChange,
