@@ -19,7 +19,6 @@ import { highlightSelectionMatches, searchKeymap } from '@codemirror/search'
 import { EditorState } from '@codemirror/state'
 import {
   EditorView,
-  ViewUpdate,
   crosshairCursor,
   dropCursor,
   highlightActiveLine,
@@ -82,22 +81,42 @@ export const createCodeMirrorState = ({
         if (viewUpdate.focusChanged)
           setFocus(viewUpdate.view.hasFocus ? 'cm' : null)
 
-        onCodeMirrorUpdate(onChange, viewUpdate)
+        // The state is captured here, so an edit still arrives when focus
+        // leaves before the debounce fires (e.g. on switching to the
+        // Inspector tab). A change made while the content was not focused
+        // (search and replace from the panel) stays unsent until focus
+        // returns. Focus alone sends nothing, so it cannot overwrite a newer
+        // edit made in the other editor.
+        // The flush runs first: it clears `unsent`, and a change that comes
+        // in the same update as the focus loss must stay marked.
+        if (viewUpdate.focusChanged && !viewUpdate.view.hasFocus)
+          onCodeMirrorUpdate.flush()
+        if (viewUpdate.docChanged) unsent = true
+        if (unsent && viewUpdate.view.hasFocus)
+          onCodeMirrorUpdate(onChange, viewUpdate.state)
       }),
     ],
   })
 }
 
+/// Whether CodeMirror has a local change that was not sent yet.
+let unsent = false
+
 const onCodeMirrorUpdate = debounce(
-  (onChange: (getString: () => string) => void, viewUpdate: ViewUpdate) => {
-    if (!viewUpdate.view.hasFocus) {
-      return
-    }
-    const getString = () => viewUpdate.state.doc.toString()
-    onChange(getString)
+  (onChange: (getString: () => string) => void, state: EditorState) => {
+    unsent = false
+    onChange(() => state.doc.toString())
   },
   200
 )
+
+/// Drop a change that is still waiting to be sent. Called when the view is
+/// destroyed or its content is replaced from outside, so an old snapshot
+/// never reaches the other editor.
+export const cancelPendingChange = () => {
+  unsent = false
+  onCodeMirrorUpdate.cancel()
+}
 
 interface ViewOptions extends StateOptions {
   root: HTMLElement

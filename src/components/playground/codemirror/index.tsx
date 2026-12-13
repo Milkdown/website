@@ -4,7 +4,11 @@ import { FC, useLayoutEffect, useRef } from 'react'
 import { useDarkMode } from '@/providers'
 
 import { cmAPI, markdown, focus } from '../atom'
-import { createCodeMirrorState, createCodeMirrorView } from './setup'
+import {
+  cancelPendingChange,
+  createCodeMirrorState,
+  createCodeMirrorView,
+} from './setup'
 
 export interface CodemirrorProps {
   onChange: (getString: () => string) => void
@@ -29,6 +33,10 @@ export const Codemirror: FC<CodemirrorProps> = ({ onChange }) => {
     setCmAPI({
       loaded: true,
       update: (markdown: string) => {
+        // The same text coming back is only an echo of our own change.
+        // Replacing the state for it would reset the undo history.
+        if (editor.state.doc.toString() === markdown) return
+        cancelPendingChange()
         const state = createCodeMirrorState({
           onChange,
           setFocus,
@@ -40,6 +48,7 @@ export const Codemirror: FC<CodemirrorProps> = ({ onChange }) => {
     })
 
     return () => {
+      cancelPendingChange()
       editor.destroy()
       setCmAPI({
         loaded: false,
