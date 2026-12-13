@@ -33,6 +33,7 @@ export const Codemirror: FC<CodemirrorProps> = ({ onChange }) => {
     setCmAPI({
       loaded: true,
       update: (markdown: string) => {
+        cancelPendingChange()
         const state = createCodeMirrorState({
           onChange,
           setFocus,

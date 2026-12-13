@@ -138,7 +138,7 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
       setEditorSignal({ editorId, docTick, ...readCursor(view.state), edit })
     })
 
-    setCrepeAPI({
+    const api = {
       loaded: true,
       onShare: () => {
         const content = crepe.editor.action(getMarkdown())
@@ -175,7 +175,8 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
           view.dispatch(tr)
         })
       },
-    })
+    }
+    setCrepeAPI(api)
 
     const disposeEditor = () => {
       if (destroyed) return
@@ -185,11 +186,12 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
       latestState = null
       setInspectorSource((source) => (source?.id === editorId ? null : source))
       crepe.destroy()
-      setCrepeAPI({
-        loaded: false,
-        onShare: () => {},
-        update: () => {},
-      })
+      // A later editor may already have published its own API.
+      setCrepeAPI((current) =>
+        current === api
+          ? { loaded: false, onShare: () => {}, update: () => {} }
+          : current
+      )
     }
     dispose.current = disposeEditor
 
