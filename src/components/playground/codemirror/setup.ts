@@ -81,10 +81,15 @@ export const createCodeMirrorState = ({
         if (viewUpdate.focusChanged)
           setFocus(viewUpdate.view.hasFocus ? 'cm' : null)
 
-        // Only edits made in CodeMirror are sent. The state is captured
-        // here, so an edit still arrives when focus leaves before the
-        // debounce fires (e.g. on switching to the Inspector tab).
-        if (viewUpdate.docChanged && viewUpdate.view.hasFocus)
+        // The state is captured here, so an edit still arrives when focus
+        // leaves before the debounce fires (e.g. on switching to the
+        // Inspector tab). Gaining focus sends too, which covers a change
+        // made from a panel (search and replace) while the content was not
+        // focused.
+        if (
+          (viewUpdate.docChanged || viewUpdate.focusChanged) &&
+          viewUpdate.view.hasFocus
+        )
           onCodeMirrorUpdate(onChange, viewUpdate.state)
         if (viewUpdate.focusChanged && !viewUpdate.view.hasFocus)
           onCodeMirrorUpdate.flush()
@@ -99,6 +104,10 @@ const onCodeMirrorUpdate = debounce(
   },
   200
 )
+
+/// Drop a change that is still waiting to be sent. Called when the view is
+/// destroyed, so its snapshot never reaches a later editor.
+export const cancelPendingChange = () => onCodeMirrorUpdate.cancel()
 
 interface ViewOptions extends StateOptions {
   root: HTMLElement

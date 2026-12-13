@@ -38,6 +38,9 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
   const divRef = useRef<HTMLDivElement>(null)
   const loading = useRef(false)
   const mounted = useRef(true)
+  // Destroys the current editor. Kept in a ref because an effect run that
+  // finds an editor still loading returns without a cleanup of its own.
+  const dispose = useRef<(() => void) | null>(null)
   const toast = useToast()
   const content = useAtomValue(markdown)
   const setCrepeAPI = useSetAtom(crepeAPI)
@@ -48,12 +51,14 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
     mounted.current = true
     return () => {
       mounted.current = false
+      if (!loading.current) dispose.current?.()
     }
   }, [])
 
   useLayoutEffect(() => {
     if (!divRef.current || loading.current) return
 
+    dispose.current?.()
     loading.current = true
     const crepe = new Crepe({
       root: divRef.current,
@@ -117,10 +122,7 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
       // Unmounted while the editor was still being created: the cleanup
       // below had nothing to destroy yet, so do it now and publish nothing.
       if (!mounted.current) {
-        destroyed = true
-        publishSignal.cancel()
-        latestState = null
-        crepe.destroy()
+        disposeEditor()
         return
       }
       ;(crepeRef as MutableRefObject<Crepe>).current = crepe
@@ -175,18 +177,25 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
       },
     })
 
-    return () => {
-      if (loading.current) return
+    const disposeEditor = () => {
+      if (destroyed) return
       destroyed = true
+      if (dispose.current === disposeEditor) dispose.current = null
       publishSignal.cancel()
       latestState = null
-      setInspectorSource(null)
+      setInspectorSource((source) => (source?.id === editorId ? null : source))
       crepe.destroy()
       setCrepeAPI({
         loaded: false,
         onShare: () => {},
         update: () => {},
       })
+    }
+    dispose.current = disposeEditor
+
+    return () => {
+      if (loading.current) return
+      disposeEditor()
     }
   }, [
     content,

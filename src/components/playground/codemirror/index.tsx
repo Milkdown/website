@@ -4,7 +4,11 @@ import { FC, useLayoutEffect, useRef } from 'react'
 import { useDarkMode } from '@/providers'
 
 import { cmAPI, markdown, focus } from '../atom'
-import { createCodeMirrorState, createCodeMirrorView } from './setup'
+import {
+  cancelPendingChange,
+  createCodeMirrorState,
+  createCodeMirrorView,
+} from './setup'
 
 export interface CodemirrorProps {
   onChange: (getString: () => string) => void
@@ -40,6 +44,7 @@ export const Codemirror: FC<CodemirrorProps> = ({ onChange }) => {
     })
 
     return () => {
+      cancelPendingChange()
       editor.destroy()
       setCmAPI({
         loaded: false,
