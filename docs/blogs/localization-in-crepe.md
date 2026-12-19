@@ -114,8 +114,13 @@ const loaders = {
   ko: () => import('./locales/ko'),
 }
 
+let latestRequest = 0
+
 async function changeLanguage(lang: keyof typeof loaders) {
+  const request = ++latestRequest
   const { default: locale } = await loaders[lang]()
+  // The user selected another language while this one was loading.
+  if (request !== latestRequest) return
   crepe.setLocale(locale)
 }
 ```
