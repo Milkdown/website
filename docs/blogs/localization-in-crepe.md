@@ -33,17 +33,17 @@ Give the texts of your language as `locale`:
 ```ts
 import { Crepe, type CrepeLocale } from '@milkdown/crepe'
 
-const zh: Partial<CrepeLocale> = {
-  'placeholder.text': '请输入...',
-  'format.bold': '粗体',
+const ja: Partial<CrepeLocale> = {
+  'placeholder.text': '入力してください...',
+  'format.bold': '太字',
   'format.italic': '斜体',
-  'block.heading1': '一级标题',
-  'slashMenu.textGroup': '文本',
-  'image.uploadFile': '上传文件',
-  'code.copy': '复制',
+  'block.heading1': '見出し 1',
+  'slashMenu.textGroup': 'テキスト',
+  'image.uploadFile': 'ファイルをアップロード',
+  'code.copy': 'コピー',
 }
 
-const crepe = new Crepe({ root: '#editor', locale: zh })
+const crepe = new Crepe({ root: '#editor', locale: ja })
 ```
 
 The locale can be partial. A key that you do not give keeps its English text.
@@ -110,8 +110,8 @@ If your app loads its translations when they are needed, load the texts first, t
 
 ```ts
 const loaders = {
-  zh: () => import('./locales/zh'),
   ja: () => import('./locales/ja'),
+  ko: () => import('./locales/ko'),
 }
 
 async function changeLanguage(lang: keyof typeof loaders) {
@@ -147,10 +147,10 @@ Use them when one feature needs other words:
 
 ```ts
 const crepe = new Crepe({
-  locale: zh,
+  locale: ja,
   featureConfigs: {
     [Crepe.Feature.LinkTooltip]: {
-      inputPlaceholder: '粘贴网址...',
+      inputPlaceholder: 'URL を貼り付け...',
     },
   },
 })
@@ -170,9 +170,9 @@ The prompts that go to the model stay in English, because they are for the model
 One text has a variable. `{language}` is the name of the language:
 
 ```ts
-const zh: Partial<CrepeLocale> = {
-  'ai.translatingTo': '正在翻译为{language}',
-  'ai.language.japanese': '日语',
+const ja: Partial<CrepeLocale> = {
+  'ai.translatingTo': '{language}に翻訳中',
+  'ai.language.english': '英語',
 }
 ```
 
