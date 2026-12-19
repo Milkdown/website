@@ -162,7 +162,11 @@ It makes the `render` of a spec from a React or a Vue component.
 
 ```tsx
 import type { MdxComponentProps } from '@milkdown/react'
+import type { FC } from 'react'
 
+import { Editor, rootCtx } from '@milkdown/kit/core'
+import { mdx, mdxComponentsConfig } from '@milkdown/kit/plugin/mdx'
+import { commonmark } from '@milkdown/kit/preset/commonmark'
 import { Milkdown, useEditor, useMdxComponentRender } from '@milkdown/react'
 
 const Callout: FC<MdxComponentProps> = ({ props, contentRef }) => (
