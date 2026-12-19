@@ -17,6 +17,12 @@ const getDate = (year: number, month: number, day: number) => {
 /// Put the latest blogs on the top please.
 export const blogConfig: BlogConfigItem[] = [
   {
+    id: 'mdx-in-milkdown',
+    author: ['Mirone'],
+    desc: 'Milkdown can edit MDX now. Use your components, edit their props, and fix MDX that is not valid.',
+    date: getDate(2026, 12, 19),
+  },
+  {
     id: 'new-features-in-milkdown-7-25',
     author: ['Mirone'],
     desc: 'Update the content, keep the original markdown, build your own toolbar, and more.',
