@@ -69,7 +69,10 @@ const Badge: MdxComponentSpec = {
 const parseValues = (text: string) =>
   text
     .split(',')
-    .map((item) => Number(item.trim()))
+    .map((item) => item.trim())
+    // `Number('')` is 0, so an empty item would show as a bar.
+    .filter((item) => item !== '')
+    .map(Number)
     .filter((value) => Number.isFinite(value) && value >= 0)
 
 const Chart: MdxComponentSpec = {
