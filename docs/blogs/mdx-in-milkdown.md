@@ -233,18 +233,6 @@ The plugin gives you the nodes, the views and the commands.
 For example, `insertMdxJsxCommand` inserts a component, and `updateMdxJsxAttributesCommand` changes its props.
 See [@milkdown/plugin-mdx](/docs/api/plugin-mdx) for all of the API.
 
-## More in 7.26
-
-MDX is the largest change in this release, but it is not the only change:
-
-- Crepe has a `locale` option. You can put all the texts of the UI in your language, and change the language with `crepe.setLocale`.
-- The `exclude` option makes an editor without some formats. For example, an editor for a comment can have no headings and no tables.
-- The toolbar, the top bar and the tables can be used with the keyboard and a screen reader. Set `tabIndent: false` when the editor is in a form.
-- On a narrow screen, Crepe uses less padding and keeps its menus in the screen.
-- The new CSS variable `--crepe-z-index-floating` sets the z-index of the menus.
-
-See [Using Crepe](/docs/guide/using-crepe) for these features.
-
 ## Conclusion
 
 You can find the full list of changes in the [changelog](https://github.com/Milkdown/milkdown/blob/main/packages/kit/CHANGELOG.md).
