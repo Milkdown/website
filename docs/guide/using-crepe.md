@@ -153,6 +153,16 @@ Enhanced link editing and preview with customizable tooltips, edit/remove action
 
 Image upload and management with resizing, captions, and support for both inline and block images.
 
+Set `resizable` to `false` to hide the resize handle of an image block. The alt is then plain alt text, with no ratio in it:
+
+```typescript
+const crepe = new Crepe({
+  featureConfigs: {
+    [Crepe.Feature.ImageBlock]: { resizable: false },
+  },
+})
+```
+
 #### 5. Block Editing (`BlockEdit`)
 
 Drag-and-drop block management and slash commands for quick content insertion and organization.
@@ -172,6 +182,8 @@ const crepe = new Crepe({
   },
 })
 ```
+
+With the caret in a table, `Alt-F10` moves the focus to the buttons of the column, and `Alt-Shift-F10` moves it to the buttons of the row. Tab and Shift-Tab move between the buttons, and Escape moves the focus back to the editor.
 
 #### 7. Toolbar (`Toolbar`)
 
@@ -214,7 +226,94 @@ A fixed toolbar at the top of the editor with heading selector, formatting butto
 
 AI-powered editing with streaming output and diff review. Provides a toolbar entry, an instruction palette with built-in suggestions (improve writing, fix grammar, change tone, translate, etc.), an inline streaming indicator, and a floating panel to accept or reject the AI's changes. Works with any provider you supply, and ships with built-in OpenAI and Anthropic providers. This feature is **disabled by default** — you must provide a `provider` to enable it. See the [AI feature guide](/docs/guide/ai-feature) for full configuration and examples. If you replace the toolbar with your own, `useAIProviderConfig` and `useAIInstructionTooltipAPI` from `@milkdown/crepe/feature/ai` let you reproduce its AI button.
 
+#### 13. MDX (`Mdx`)
+
+Read and write [MDX](https://mdxjs.com/): JSX components, `import` and `export` statements, and expressions in braces. Each component that you declare gets an item in the slash menu and a panel to edit its props. When the `CodeMirror` feature is on, statements and expressions are edited in CodeMirror. This feature is **disabled by default**, because MDX is not markdown: turn it on only for documents that are MDX.
+
+```typescript
+import type { MdxComponentSpec } from '@milkdown/crepe/feature/mdx'
+
+const Callout: MdxComponentSpec = {
+  content: 'block',
+  label: 'Callout',
+  props: {
+    type: { type: 'enum', options: ['info', 'warning'], default: 'info' },
+  },
+}
+
+const crepe = new Crepe({
+  features: { [Crepe.Feature.Mdx]: true },
+  featureConfigs: {
+    [Crepe.Feature.Mdx]: { components: { Callout } },
+  },
+})
+```
+
+The editor never runs the code of a document. To show a component with React or Vue, use `useMdxComponentRender` from `@milkdown/react` or `@milkdown/vue`. See the [Mdx feature](/docs/api/crepe) and [@milkdown/plugin-mdx](/docs/api/plugin-mdx) for all options.
+
 For detailed configuration options of each feature, please refer to the [API documentation](/docs/api/crepe).
+
+## Localization
+
+---
+
+Every text of the Crepe UI has a key. Pass the texts of your language as `locale`. A key that you leave out keeps its English text, so a locale can be partial:
+
+```typescript
+import { Crepe, type CrepeLocale } from '@milkdown/crepe'
+
+const de: Partial<CrepeLocale> = {
+  'format.bold': 'Fett',
+  'format.italic': 'Kursiv',
+  'block.heading1': 'Überschrift 1',
+  'link.placeholder': 'Link einfügen...',
+}
+
+const crepe = new Crepe({ root: '#editor', locale: de })
+```
+
+To change the language of an editor that is created, call `setLocale`. The UI shows the new texts at once, and the document, the selection and the history stay:
+
+```typescript
+crepe.setLocale(ja)
+```
+
+The `*Label` and `*Placeholder` options of a feature win over the locale. `defaultLocale` from `@milkdown/crepe` holds the English texts and the full list of keys. The built-in suggestions of the AI feature use the locale too. See [Localization](/docs/api/crepe) in the API reference for all keys.
+
+## Limiting the Formats
+
+---
+
+An editor for a short field, such as a comment or a bio, often allows only some of markdown. List the formats to leave out in `exclude`:
+
+```typescript
+const crepe = new Crepe({
+  root: '#bio-editor',
+  exclude: ['Heading', 'Table', 'Image', 'Footnote'],
+})
+```
+
+These formats can be excluded: `Heading`, `Blockquote`, `CodeBlock`, `Hr`, `Image`, `Html`, `Hardbreak`, `Strong`, `Emphasis`, `InlineCode`, `Link`, `Strikethrough`, `Table` and `Footnote`. The paragraph and the lists are in every editor.
+
+An excluded format has no node or mark in the schema, so it cannot be typed, pasted or set. Its items in the toolbar, the top bar and the slash menu go away. The features that work only on it are not added: `Table` for `Table`, `LinkTooltip` for `Link`, `ImageBlock` for `Image`, and `CodeMirror` and `Latex` for `CodeBlock`. Markdown with the syntax of an excluded format is kept as text, so nothing is lost.
+
+## Accessibility
+
+---
+
+The editable area has the `textbox` role. Give it a name, so that a screen reader can announce it. When the editor sits in a form, set `tabIndent` to `false`, so that Tab moves the focus out of the editor, as it does in a `<textarea>`:
+
+```typescript
+const crepe = new Crepe({
+  root: '#bio-editor',
+  ariaLabelledBy: 'bio-label', // <label id="bio-label">Bio</label>
+  tabIndent: false,
+})
+```
+
+Use `ariaLabel` to give the name as text. With `tabIndent: false`, list items still nest with `Mod-]` and lift with `Mod-[`.
+
+The buttons of the toolbar, the top bar, the tables, the link tooltip and the block handle have accessible names, and a focused button runs on Enter or Space. The buttons of the top bar are in the tab order.
 
 ## Editor Instance Methods
 
