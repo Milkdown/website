@@ -103,6 +103,29 @@ For example, to make the whole editor smaller:
 }
 ```
 
+### Layers and Focus
+
+```css
+.milkdown {
+  /* z-index of the toolbar, the slash menu, the link tooltip and the other floating menus */
+  --crepe-z-index-floating: 10;
+  /* Focus ring of the editable area, none by default */
+  --crepe-editor-focus-outline: 2px solid var(--crepe-color-primary);
+}
+```
+
+Raise `--crepe-z-index-floating` when the editor sits in a layer of your app, such as a dialog, that other elements cover. This value works only in the stacking context of the editor. If the dialog itself is below another layer, also raise the z-index of the dialog.
+
+### Narrow Screens
+
+On a viewport of `720px` or narrower, the themes lay the editor out for a phone. The editable area has a padding of `24px 16px`, the block handle is hidden, and the menus are never wider than the viewport. The rules follow the width of the viewport, not the width of the editor. For an editor in a narrow column of a wide page, set the padding yourself:
+
+```css
+.milkdown .ProseMirror {
+  padding: 24px 16px;
+}
+```
+
 ## Customizing Crepe Theme
 
 You can customize the Crepe theme by overriding its variables:

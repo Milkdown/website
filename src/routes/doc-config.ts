@@ -97,6 +97,7 @@ export const apiConfigByCategory: APIConfigItem[] = [
       'plugin-collab',
       'plugin-streaming',
       'plugin-diff',
+      'plugin-mdx',
     ],
   },
   {
