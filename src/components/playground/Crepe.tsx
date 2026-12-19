@@ -16,6 +16,7 @@ import { encode } from '@/utils/share'
 import type { EditorSignal } from './atom'
 
 import { crepeAPI, editorSignal, inspectorSource, markdown } from './atom'
+import { mdxComponents } from './mdx'
 
 let editorCount = 0
 
@@ -63,7 +64,13 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
     const crepe = new Crepe({
       root: divRef.current,
       defaultValue: content,
+      features: {
+        [Crepe.Feature.Mdx]: true,
+      },
       featureConfigs: {
+        [Crepe.Feature.Mdx]: {
+          components: mdxComponents,
+        },
         [Crepe.Feature.CodeMirror]: {
           theme: darkMode ? undefined : eclipse,
         },
