@@ -15,7 +15,8 @@ import { encode } from '@/utils/share'
 
 import type { EditorSignal } from './atom'
 
-import { crepeAPI, editorSignal, inspectorSource, markdown } from './atom'
+import { crepeAPI, editorSignal, inspectorSource, markdown, mode } from './atom'
+import { mdxComponents } from './mdx'
 
 let editorCount = 0
 
@@ -43,6 +44,7 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
   const dispose = useRef<(() => void) | null>(null)
   const toast = useToast()
   const content = useAtomValue(markdown)
+  const isMdx = useAtomValue(mode) === 'mdx'
   const setCrepeAPI = useSetAtom(crepeAPI)
   const setInspectorSource = useSetAtom(inspectorSource)
   const setEditorSignal = useSetAtom(editorSignal)
@@ -63,7 +65,13 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
     const crepe = new Crepe({
       root: divRef.current,
       defaultValue: content,
+      features: {
+        [Crepe.Feature.Mdx]: isMdx,
+      },
       featureConfigs: {
+        [Crepe.Feature.Mdx]: {
+          components: mdxComponents,
+        },
         [Crepe.Feature.CodeMirror]: {
           theme: darkMode ? undefined : eclipse,
         },
@@ -202,6 +210,7 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
   }, [
     content,
     darkMode,
+    isMdx,
     onChange,
     setCrepeAPI,
     setEditorSignal,

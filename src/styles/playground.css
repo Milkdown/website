@@ -14,6 +14,64 @@
   }
 }
 
+/* Demo components of the MDX mode. See src/components/playground/mdx.ts. */
+.crepe {
+  .mdx-callout {
+    --callout: #5e81ac;
+    @apply my-2 rounded-md border-l-4 px-4 py-2;
+    border-color: var(--callout);
+    background: color-mix(in srgb, var(--callout) 10%, transparent);
+
+    &[data-variant='warning'] {
+      --callout: #d08770;
+    }
+
+    &[data-variant='tip'] {
+      --callout: #a3be8c;
+    }
+  }
+
+  .mdx-callout-title {
+    @apply font-semibold;
+    color: var(--callout);
+  }
+
+  .mdx-badge {
+    --badge: #5e81ac;
+    @apply mx-0.5 rounded-full px-2 py-0.5 text-[0.8em] font-medium;
+    color: var(--badge);
+    background: color-mix(in srgb, var(--badge) 15%, transparent);
+
+    &[data-color='green'] {
+      --badge: #4f9a3a;
+    }
+
+    &[data-color='orange'] {
+      --badge: #d9703f;
+    }
+
+    &[data-color='red'] {
+      --badge: #bf616a;
+    }
+  }
+
+  .mdx-chart {
+    @apply my-2 rounded-md border border-gray-300 p-4 dark:border-gray-600;
+
+    figcaption {
+      @apply mt-2 text-center text-sm text-gray-600 dark:text-gray-300;
+    }
+  }
+
+  .mdx-chart-bars {
+    @apply flex h-32 items-end gap-2 text-sm text-gray-500;
+  }
+
+  .mdx-chart-bar {
+    @apply min-h-0.5 flex-1 rounded-t-sm bg-nord-primary;
+  }
+}
+
 .playground-cm {
   .ͼo .cm-content {
     caret-color: #000 !important;

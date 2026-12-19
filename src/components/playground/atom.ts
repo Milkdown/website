@@ -4,6 +4,16 @@ import { atom } from 'jotai'
 
 export const markdown = atom<string>('')
 
+/// `mdx` turns on the MDX feature of Crepe. MDX is not markdown, so each mode
+/// has its own template.
+export type PlaygroundMode = 'markdown' | 'mdx'
+export const mode = atom<PlaygroundMode>('markdown')
+
+export const templates = atom<Record<PlaygroundMode, string>>({
+  markdown: '',
+  mdx: '',
+})
+
 export const crepeAPI = atom<{
   loaded: boolean
   onShare: () => void
