@@ -69,11 +69,11 @@ export const Dual: FC = () => {
           hide={expand}
           setHide={(value) => {
             setExpand(value)
-            const params = new URLSearchParams()
-            if (queryString.get('mode') === 'mdx') params.set('mode', 'mdx')
-            if (value) params.set('expand', 'true')
-            const search = params.toString()
-            router.push(search ? `/playground?${search}` : '/playground')
+            if (value) {
+              router.push('/playground?expand=true')
+            } else {
+              router.push('/playground')
+            }
           }}
           onChange={onCodemirrorChange}
         />

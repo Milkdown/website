@@ -70,6 +70,36 @@ We have provided a lot of plugins and components, with an out-of-the-box crepe e
 
 ---
 
+## MDX
+
+This editor can also edit [MDX](https://mdxjs.com/): markdown with JSX components, `import` and `export` statements, and JavaScript expressions in braces.
+
+export const version = '7.26'
+
+<Callout type="info" title="Components">
+
+This editor knows three components: `Callout`, `Badge` and `Chart`. Put the cursor in a component, then click the button at its top end corner to edit its props.
+
+Type `/` and find the **Components** group in the slash menu to insert a component.
+
+</Callout>
+
+A `Badge` is in a line of text, such as <Badge color="green">stable</Badge> or <Badge color="orange">beta</Badge>.
+
+A `Chart` has no children. Its data is in its props:
+
+<Chart title="Downloads per week" values="12, 18, 9, 24, 30, 21" />
+
+An expression in a line of text is one piece of the text. For example, the version is {version}, and the answer is {40 + 2}. Click an expression to edit it.
+
+The next line has a brace that is not closed. The editor keeps the text in a special block and shows the error. Remove the brace to fix it.
+
+This line has a { brace that is not closed.
+
+Read [MDX in Milkdown](/blog/mdx-in-milkdown) to learn more.
+
+---
+
 ## Open Source
 
 - Milkdown is an open-source project under the MIT license.

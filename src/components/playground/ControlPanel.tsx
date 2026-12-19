@@ -3,18 +3,10 @@ import type { FC } from 'react'
 import * as Tabs from '@radix-ui/react-tabs'
 import clsx from 'clsx'
 import { useAtomValue } from 'jotai'
-import { useAtomCallback } from 'jotai/utils'
 import dynamic from 'next/dynamic'
-import { useCallback, useState } from 'react'
+import { useState } from 'react'
 
-import type { PlaygroundMode } from '@/components/playground/atom'
-
-import {
-  crepeAPI,
-  markdown,
-  mode,
-  templates,
-} from '@/components/playground/atom'
+import { crepeAPI } from '@/components/playground/atom'
 import { useLinkClass } from '@/hooks'
 
 import type { CodemirrorProps } from './codemirror'
@@ -39,49 +31,6 @@ const tabClass = clsx(
   'data-[state=active]:bg-white data-[state=active]:text-gray-900 data-[state=active]:shadow-sm',
   'dark:data-[state=active]:bg-gray-900 dark:data-[state=active]:text-gray-50'
 )
-
-const modes: { value: PlaygroundMode; label: string }[] = [
-  { value: 'markdown', label: 'MD' },
-  { value: 'mdx', label: 'MDX' },
-]
-
-const ModeSwitch: FC = () => {
-  const current = useAtomValue(mode)
-  const switchMode = useAtomCallback(
-    useCallback((get, set, next: PlaygroundMode) => {
-      if (get(mode) === next) return
-      set(mode, next)
-      // MDX is not markdown, so load the template of the new mode.
-      set(markdown, get(templates)[next])
-
-      const url = new URL(location.href)
-      url.searchParams.delete('text')
-      if (next === 'mdx') url.searchParams.set('mode', 'mdx')
-      else url.searchParams.delete('mode')
-      window.history.replaceState(window.history.state, '', url.toString())
-    }, [])
-  )
-
-  return (
-    <div
-      aria-label="Document format"
-      className="flex rounded-full bg-gray-300/60 p-0.5 dark:bg-gray-800/60"
-    >
-      {modes.map(({ value, label }) => (
-        <button
-          key={value}
-          aria-pressed={current === value}
-          data-state={current === value ? 'active' : 'inactive'}
-          title={value === 'mdx' ? 'Edit MDX' : 'Edit markdown'}
-          onClick={() => switchMode(value)}
-          className={clsx(tabClass, 'px-2.5 font-mono text-xs')}
-        >
-          {label}
-        </button>
-      ))}
-    </div>
-  )
-}
 
 interface ControlPanelProps extends CodemirrorProps {
   hide: boolean
@@ -164,8 +113,7 @@ const ControlPanel: FC<ControlPanelProps> = ({ hide, onChange, setHide }) => {
             Inspector
           </Tabs.Trigger>
         </Tabs.List>
-        <div className="flex items-center gap-2">
-          <ModeSwitch />
+        <div className="flex">
           <button
             onClick={() => onShare()}
             className={clsx(
