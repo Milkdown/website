@@ -114,7 +114,7 @@ For example, to make the whole editor smaller:
 }
 ```
 
-Raise `--crepe-z-index-floating` when the editor sits in a layer of your app, such as a dialog, that other elements cover.
+Raise `--crepe-z-index-floating` when the editor sits in a layer of your app, such as a dialog, that other elements cover. This value works only in the stacking context of the editor. If the dialog itself is below another layer, also raise the z-index of the dialog.
 
 ### Narrow Screens
 
