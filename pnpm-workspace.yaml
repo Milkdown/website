@@ -1,0 +1,9 @@
+publicHoistPattern:
+  - '*eslint*'
+  - '@uiw/codemirror-*'
+
+minimumReleaseAgeExclude:
+  - '@milkdown/*'
+
+allowBuilds:
+  esbuild: true
