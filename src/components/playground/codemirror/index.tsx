@@ -8,6 +8,8 @@ import {
   cancelPendingChange,
   createCodeMirrorState,
   createCodeMirrorView,
+  hasUnsentChange,
+  markUnsent,
 } from './setup'
 
 export interface CodemirrorProps {
@@ -20,15 +22,15 @@ export const Codemirror: FC<CodemirrorProps> = ({ onChange }) => {
   const setCmAPI = useSetAtom(cmAPI)
   const setFocus = useSetAtom(focus)
   // The text to open the next editor with. A theme change recreates the
-  // editor, and it must keep the user's text. A new `content` value replaces
-  // the text.
-  const text = useRef({ source: content, value: content })
+  // editor, and it must keep the user's text and its unsent state. A new
+  // `content` value replaces the text.
+  const text = useRef({ source: content, value: content, unsent: false })
 
   useLayoutEffect(() => {
     if (!divRef.current) return
 
     if (text.current.source !== content)
-      text.current = { source: content, value: content }
+      text.current = { source: content, value: content, unsent: false }
     const editor = createCodeMirrorView({
       root: divRef.current,
       onChange,
@@ -36,6 +38,7 @@ export const Codemirror: FC<CodemirrorProps> = ({ onChange }) => {
       content: text.current.value,
       dark,
     })
+    if (text.current.unsent) markUnsent()
     setCmAPI({
       loaded: true,
       update: (markdown: string) => {
@@ -54,6 +57,9 @@ export const Codemirror: FC<CodemirrorProps> = ({ onChange }) => {
     })
 
     return () => {
+      // Keep the unsent state for the next editor. It sends the change when
+      // it gets focus.
+      text.current.unsent = hasUnsentChange()
       cancelPendingChange()
       text.current.value = editor.state.doc.toString()
       editor.destroy()

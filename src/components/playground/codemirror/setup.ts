@@ -110,6 +110,13 @@ const onCodeMirrorUpdate = debounce(
   200
 )
 
+export const hasUnsentChange = () => unsent
+
+/// Mark the current content as not sent. The next focus sends it.
+export const markUnsent = () => {
+  unsent = true
+}
+
 /// Drop a change that is still waiting to be sent. Called when the view is
 /// destroyed or its content is replaced from outside, so an old snapshot
 /// never reaches the other editor.
