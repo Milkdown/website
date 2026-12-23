@@ -126,10 +126,13 @@ export const createCodeMirrorView = ({
 
           // The state is captured here, so an edit still arrives when focus
           // leaves before the debounce fires (e.g. on switching to the
-          // Inspector tab). A change made while the content was not focused
-          // (search and replace from the panel) stays unsent until focus
-          // returns. Focus alone sends nothing, so it cannot overwrite a
-          // newer edit made in the other editor.
+          // Inspector tab). A local change made while the content is not
+          // focused (search and replace from the panel) is sent at once. If
+          // it waited for the focus, a report from Crepe could overwrite it.
+          // If it waited for the debounce, it could overwrite a newer Crepe
+          // edit. The annotation tells a change from Crepe apart, so it is
+          // not sent back. Focus alone sends nothing, so it cannot overwrite
+          // a newer edit made in the other editor.
           // The flush runs first: it clears `unsent`, and a change that comes
           // in the same update as the focus loss must stay marked.
           if (viewUpdate.focusChanged && !viewUpdate.view.hasFocus) send.flush()
@@ -137,7 +140,10 @@ export const createCodeMirrorView = ({
             (tr) => tr.docChanged && !tr.annotation(remoteSync)
           )
           if (local) unsent = true
-          if (unsent && viewUpdate.view.hasFocus) send(viewUpdate.state)
+          if (unsent) {
+            send(viewUpdate.state)
+            if (!viewUpdate.view.hasFocus) send.flush()
+          }
         }),
       ],
     }),
