@@ -42,102 +42,106 @@ const ControlPanel: FC<ControlPanelProps> = ({ hide, onChange, setHide }) => {
   const { onShare } = useAtomValue(crepeAPI)
   const [tab, setTab] = useState<PanelTab>('markdown')
 
-  if (hide) {
-    return (
-      <div className="fixed top-36 right-6 flex flex-col gap-2">
-        <button
-          onClick={() => {
-            setHide(false)
-            document.documentElement.scrollTop = 0
-          }}
-          className={clsx(
-            linkClass(false),
-            'flex h-12 w-12 items-center justify-center rounded-sm',
-            'bg-nord6/70 dark:bg-nord3/70'
-          )}
-        >
-          <span className="material-symbols-outlined text-2xl">
-            chevron_left
-          </span>
-        </button>
-
-        <button
-          onClick={() => onShare()}
-          className={clsx(
-            linkClass(false),
-            'flex h-12 w-12 items-center justify-center rounded-sm',
-            'bg-nord6/70 dark:bg-nord3/70'
-          )}
-        >
-          <span className="material-symbols-outlined text-base!">share</span>
-        </button>
-      </div>
-    )
-  }
-
+  // When the editor is expanded, the panel is hidden, not removed.
+  // CodeMirror then stays mounted and keeps getting the changes from Crepe,
+  // so it does not show old text when the panel comes back.
   return (
-    <Tabs.Root
-      value={tab}
-      onValueChange={(value) => setTab(value as PanelTab)}
-      className="flex h-full flex-col"
-    >
-      <div className="border-nord4 flex h-10 items-center justify-between gap-2 border-b bg-gray-200 px-4 py-2 font-light dark:border-gray-600 dark:bg-gray-700">
-        <div className="flex items-center gap-2">
+    <>
+      {hide && (
+        <div className="fixed top-36 right-6 flex flex-col gap-2">
           <button
-            onClick={() => setHide(true)}
+            onClick={() => {
+              setHide(false)
+              document.documentElement.scrollTop = 0
+            }}
             className={clsx(
               linkClass(false),
-              'flex h-8 w-8 items-center justify-center rounded-full',
-              'hover:bg-nord6/70 dark:hover:bg-nord3/70'
+              'flex h-12 w-12 items-center justify-center rounded-sm',
+              'bg-nord6/70 dark:bg-nord3/70'
             )}
           >
-            <span className="material-symbols-outlined text-base!">
-              chevron_right
+            <span className="material-symbols-outlined text-2xl">
+              chevron_left
             </span>
           </button>
-          <div className="hidden sm:block md:hidden lg:block">
-            <span>Milkdown Playground</span>
-            <span className="ml-2 font-mono text-xs text-gray-600 dark:text-gray-300">
-              v{pkgJson.dependencies['@milkdown/kit']}
-            </span>
-          </div>
-        </div>
-        <Tabs.List
-          aria-label="Panel"
-          className="flex rounded-full bg-gray-300/60 p-0.5 dark:bg-gray-800/60"
-        >
-          <Tabs.Trigger value="markdown" className={tabClass}>
-            Markdown
-          </Tabs.Trigger>
-          <Tabs.Trigger value="inspector" className={tabClass}>
-            Inspector
-          </Tabs.Trigger>
-        </Tabs.List>
-        <div className="flex">
+
           <button
             onClick={() => onShare()}
             className={clsx(
               linkClass(false),
-              'flex h-8 w-8 items-center justify-center rounded-full',
-              'hover:bg-nord6/70 dark:hover:bg-nord3/70'
+              'flex h-12 w-12 items-center justify-center rounded-sm',
+              'bg-nord6/70 dark:bg-nord3/70'
             )}
           >
             <span className="material-symbols-outlined text-base!">share</span>
           </button>
         </div>
-      </div>
-      {/* CodeMirror stays mounted, so its content and the sync survive. */}
-      <Tabs.Content
-        value="markdown"
-        forceMount
-        className="flex min-h-0 flex-1 flex-col data-[state=inactive]:hidden"
+      )}
+      <Tabs.Root
+        value={tab}
+        onValueChange={(value) => setTab(value as PanelTab)}
+        className={clsx('flex h-full flex-col', hide && 'hidden')}
       >
-        <Codemirror onChange={onChange} />
-      </Tabs.Content>
-      <Tabs.Content value="inspector" className="min-h-0 flex-1">
-        <Inspector />
-      </Tabs.Content>
-    </Tabs.Root>
+        <div className="border-nord4 flex h-10 items-center justify-between gap-2 border-b bg-gray-200 px-4 py-2 font-light dark:border-gray-600 dark:bg-gray-700">
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setHide(true)}
+              className={clsx(
+                linkClass(false),
+                'flex h-8 w-8 items-center justify-center rounded-full',
+                'hover:bg-nord6/70 dark:hover:bg-nord3/70'
+              )}
+            >
+              <span className="material-symbols-outlined text-base!">
+                chevron_right
+              </span>
+            </button>
+            <div className="hidden sm:block md:hidden lg:block">
+              <span>Milkdown Playground</span>
+              <span className="ml-2 font-mono text-xs text-gray-600 dark:text-gray-300">
+                v{pkgJson.dependencies['@milkdown/kit']}
+              </span>
+            </div>
+          </div>
+          <Tabs.List
+            aria-label="Panel"
+            className="flex rounded-full bg-gray-300/60 p-0.5 dark:bg-gray-800/60"
+          >
+            <Tabs.Trigger value="markdown" className={tabClass}>
+              Markdown
+            </Tabs.Trigger>
+            <Tabs.Trigger value="inspector" className={tabClass}>
+              Inspector
+            </Tabs.Trigger>
+          </Tabs.List>
+          <div className="flex">
+            <button
+              onClick={() => onShare()}
+              className={clsx(
+                linkClass(false),
+                'flex h-8 w-8 items-center justify-center rounded-full',
+                'hover:bg-nord6/70 dark:hover:bg-nord3/70'
+              )}
+            >
+              <span className="material-symbols-outlined text-base!">
+                share
+              </span>
+            </button>
+          </div>
+        </div>
+        {/* CodeMirror stays mounted, so its content and the sync survive. */}
+        <Tabs.Content
+          value="markdown"
+          forceMount
+          className="flex min-h-0 flex-1 flex-col data-[state=inactive]:hidden"
+        >
+          <Codemirror onChange={onChange} />
+        </Tabs.Content>
+        <Tabs.Content value="inspector" className="min-h-0 flex-1">
+          <Inspector />
+        </Tabs.Content>
+      </Tabs.Root>
+    </>
   )
 }
 
