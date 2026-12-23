@@ -16,7 +16,13 @@ import {
 } from '@codemirror/language'
 import { lintKeymap } from '@codemirror/lint'
 import { highlightSelectionMatches, searchKeymap } from '@codemirror/search'
-import { Compartment, EditorState } from '@codemirror/state'
+import {
+  Annotation,
+  type ChangeSpec,
+  Compartment,
+  EditorState,
+  Transaction,
+} from '@codemirror/state'
 import {
   EditorView,
   crosshairCursor,
@@ -29,6 +35,7 @@ import {
 } from '@codemirror/view'
 import { eclipse } from '@uiw/codemirror-theme-eclipse'
 import { nord } from '@uiw/codemirror-theme-nord'
+import fastDiff from 'fast-diff'
 import debounce from 'lodash.debounce'
 
 import { FocusType } from '@/components/playground/atom'
@@ -69,72 +76,110 @@ export const setCodeMirrorTheme = (view: EditorView, dark: boolean) => {
   view.dispatch({ effects: themeCompartment.reconfigure(themeOf(dark)) })
 }
 
-interface StateOptions {
+/// Marks a change that came from the other editor. It is not sent back, and
+/// it does not go into the undo history.
+const remoteSync = Annotation.define<boolean>()
+
+interface ViewOptions {
+  root: HTMLElement
   dark: boolean
   setFocus: (focus: FocusType) => void
   onChange: (getString: () => string) => void
   content: string
 }
 
-export const createCodeMirrorState = ({
-  onChange,
-  setFocus,
-  content,
-  dark,
-}: StateOptions) => {
-  return EditorState.create({
-    doc: content,
-    extensions: [
-      themeCompartment.of(themeOf(dark)),
-      basicSetup,
-      markdown(),
-      EditorView.updateListener.of((viewUpdate) => {
-        if (viewUpdate.focusChanged)
-          setFocus(viewUpdate.view.hasFocus ? 'cm' : null)
-
-        // The state is captured here, so an edit still arrives when focus
-        // leaves before the debounce fires (e.g. on switching to the
-        // Inspector tab). A change made while the content was not focused
-        // (search and replace from the panel) stays unsent until focus
-        // returns. Focus alone sends nothing, so it cannot overwrite a newer
-        // edit made in the other editor.
-        // The flush runs first: it clears `unsent`, and a change that comes
-        // in the same update as the focus loss must stay marked.
-        if (viewUpdate.focusChanged && !viewUpdate.view.hasFocus)
-          onCodeMirrorUpdate.flush()
-        if (viewUpdate.docChanged) unsent = true
-        if (unsent && viewUpdate.view.hasFocus)
-          onCodeMirrorUpdate(onChange, viewUpdate.state)
-      }),
-    ],
-  })
+export interface CodeMirrorEditor {
+  view: EditorView
+  /// Change the content to `text` with the smallest change. The selection,
+  /// the scroll position and the undo history stay.
+  setText: (text: string) => void
+  /// Drop a change that is still waiting to be sent, so an old snapshot
+  /// never reaches the other editor.
+  cancelPendingChange: () => void
 }
 
-/// Whether CodeMirror has a local change that was not sent yet.
-let unsent = false
-
-const onCodeMirrorUpdate = debounce(
-  (onChange: (getString: () => string) => void, state: EditorState) => {
+export const createCodeMirrorView = ({
+  root,
+  dark,
+  setFocus,
+  onChange,
+  content,
+}: ViewOptions): CodeMirrorEditor => {
+  /// Whether this editor has a local change that was not sent yet.
+  let unsent = false
+  const send = debounce((state: EditorState) => {
     unsent = false
     onChange(() => state.doc.toString())
-  },
-  200
-)
+  }, 200)
 
-/// Drop a change that is still waiting to be sent. Called when the view is
-/// destroyed or its content is replaced from outside, so an old snapshot
-/// never reaches the other editor.
-export const cancelPendingChange = () => {
-  unsent = false
-  onCodeMirrorUpdate.cancel()
-}
-
-interface ViewOptions extends StateOptions {
-  root: HTMLElement
-}
-export const createCodeMirrorView = ({ root, ...options }: ViewOptions) => {
-  return new EditorView({
-    state: createCodeMirrorState(options),
+  const view = new EditorView({
     parent: root,
+    state: EditorState.create({
+      doc: content,
+      extensions: [
+        themeCompartment.of(themeOf(dark)),
+        basicSetup,
+        markdown(),
+        EditorView.updateListener.of((viewUpdate) => {
+          if (viewUpdate.focusChanged)
+            setFocus(viewUpdate.view.hasFocus ? 'cm' : null)
+
+          // The state is captured here, so an edit still arrives when focus
+          // leaves before the debounce fires (e.g. on switching to the
+          // Inspector tab). A change made while the content was not focused
+          // (search and replace from the panel) stays unsent until focus
+          // returns. Focus alone sends nothing, so it cannot overwrite a
+          // newer edit made in the other editor.
+          // The flush runs first: it clears `unsent`, and a change that comes
+          // in the same update as the focus loss must stay marked.
+          if (viewUpdate.focusChanged && !viewUpdate.view.hasFocus) send.flush()
+          const local = viewUpdate.transactions.some(
+            (tr) => tr.docChanged && !tr.annotation(remoteSync)
+          )
+          if (local) unsent = true
+          if (unsent && viewUpdate.view.hasFocus) send(viewUpdate.state)
+        }),
+      ],
+    }),
   })
+
+  const cancelPendingChange = () => {
+    unsent = false
+    send.cancel()
+  }
+
+  const setText = (text: string) => {
+    const current = view.state.doc.toString()
+    if (current === text) return
+    // The content now becomes `text`, so a local change that waits to be
+    // sent is out of date.
+    cancelPendingChange()
+    view.dispatch({
+      changes: diffText(current, text),
+      annotations: [remoteSync.of(true), Transaction.addToHistory.of(false)],
+    })
+  }
+
+  return { view, setText, cancelPendingChange }
+}
+
+/// Find the changes that turn `a` into `b`. The serializer of the other
+/// editor changes the form of text in many places (for example `---` to
+/// `***`), so one range from the first to the last difference can be most of
+/// the document. Small changes keep the selection and the undo history of
+/// the text between them.
+const diffText = (a: string, b: string): ChangeSpec[] => {
+  const changes: ChangeSpec[] = []
+  let pos = 0
+  for (const [op, text] of fastDiff(a, b, undefined, true)) {
+    if (op === fastDiff.EQUAL) {
+      pos += text.length
+    } else if (op === fastDiff.DELETE) {
+      changes.push({ from: pos, to: pos + text.length })
+      pos += text.length
+    } else {
+      changes.push({ from: pos, insert: text })
+    }
+  }
+  return changes
 }

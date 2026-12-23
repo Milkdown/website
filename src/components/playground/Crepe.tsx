@@ -1,8 +1,9 @@
+import type { Node } from '@milkdown/kit/prose/model'
+
 import { Crepe } from '@milkdown/crepe'
 import { editorViewCtx, parserCtx, schemaCtx } from '@milkdown/kit/core'
 import { listener, listenerCtx } from '@milkdown/kit/plugin/listener'
-import { Slice } from '@milkdown/kit/prose/model'
-import { EditorState, Selection } from '@milkdown/kit/prose/state'
+import { EditorState } from '@milkdown/kit/prose/state'
 import { getMarkdown } from '@milkdown/kit/utils'
 import { eclipse } from '@uiw/codemirror-theme-eclipse'
 import { useAtomValue, useSetAtom } from 'jotai'
@@ -27,6 +28,27 @@ const readCursor = (state: EditorState) => {
     path.push($from.node(depth).type.name)
   const marks = (state.storedMarks ?? $from.marks()).map((m) => m.type.name)
   return { path, marks }
+}
+
+/// Make a transaction that changes `state.doc` into `doc`. It replaces only the
+/// range that is different, so the selection maps through the change and the
+/// node views out of the range stay. Returns `null` if nothing changed.
+const replaceChangedRange = (state: EditorState, doc: Node) => {
+  const start = state.doc.content.findDiffStart(doc.content)
+  if (start == null) return null
+  const end = state.doc.content.findDiffEnd(doc.content)
+  if (!end) return null
+  let { a: endA, b: endB } = end
+  // When the changed text repeats near the change, the end found from the
+  // back can be before the start. Move both ends forward by the overlap.
+  const overlap = start - Math.min(endA, endB)
+  if (overlap > 0) {
+    endA += overlap
+    endB += overlap
+  }
+  return state.tr
+    .replace(start, endA, doc.slice(start, endB))
+    .setMeta('addToHistory', false)
 }
 
 interface MilkdownProps {
@@ -95,6 +117,8 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
     let docChanged = false
     let latestState: EditorState | null = null
     let edit: EditorSignal['edit'] = { path: [], marks: [] }
+    // The markdown of the last change that came from CodeMirror.
+    let echo: string | null = null
     const publishSignal = throttle(
       () => {
         if (!latestState) return
@@ -117,6 +141,9 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
         const listeners = ctx.get(listenerCtx)
         listeners.markdownUpdated(
           throttle((_, markdown) => {
+            const isEcho = markdown === echo
+            echo = null
+            if (isEcho) return
             onChange(markdown)
           }, 200)
         )
@@ -175,19 +202,13 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
           const parser = ctx.get(parserCtx)
           const doc = parser(markdown)
           if (!doc) return
-          const state = view.state
-          const selection = state.selection
-          const { from } = selection
-          let tr = state.tr
-          tr = tr.replace(
-            0,
-            state.doc.content.size,
-            new Slice(doc.content, 0, 0)
-          )
-          const docSize = doc.content.size
-          const safeFrom = Math.min(from, docSize - 2)
-          tr = tr.setSelection(Selection.near(tr.doc.resolve(safeFrom)))
+          const tr = replaceChangedRange(view.state, doc)
+          if (!tr) return
           view.dispatch(tr)
+          // The serializer can write this text in a different form (for
+          // example `*` as `-`). Do not send it back to CodeMirror, which
+          // holds the text the user typed.
+          echo = crepe.getMarkdown()
         })
       },
     }
