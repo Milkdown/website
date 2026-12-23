@@ -16,7 +16,7 @@ import {
 } from '@codemirror/language'
 import { lintKeymap } from '@codemirror/lint'
 import { highlightSelectionMatches, searchKeymap } from '@codemirror/search'
-import { EditorState } from '@codemirror/state'
+import { Compartment, EditorState } from '@codemirror/state'
 import {
   EditorView,
   crosshairCursor,
@@ -58,6 +58,17 @@ const basicSetup: Extension = [
   ]),
 ]
 
+/// Holds the theme, so a theme change does not recreate the editor.
+const themeCompartment = new Compartment()
+
+const themeOf = (dark: boolean) => (dark ? nord : eclipse)
+
+/// Change the theme of a view in place. The content, the selection, the undo
+/// history and a change that was not sent yet all stay.
+export const setCodeMirrorTheme = (view: EditorView, dark: boolean) => {
+  view.dispatch({ effects: themeCompartment.reconfigure(themeOf(dark)) })
+}
+
 interface StateOptions {
   dark: boolean
   setFocus: (focus: FocusType) => void
@@ -74,7 +85,7 @@ export const createCodeMirrorState = ({
   return EditorState.create({
     doc: content,
     extensions: [
-      dark ? nord : eclipse,
+      themeCompartment.of(themeOf(dark)),
       basicSetup,
       markdown(),
       EditorView.updateListener.of((viewUpdate) => {
@@ -109,13 +120,6 @@ const onCodeMirrorUpdate = debounce(
   },
   200
 )
-
-export const hasUnsentChange = () => unsent
-
-/// Mark the current content as not sent. The next focus sends it.
-export const markUnsent = () => {
-  unsent = true
-}
 
 /// Drop a change that is still waiting to be sent. Called when the view is
 /// destroyed or its content is replaced from outside, so an old snapshot

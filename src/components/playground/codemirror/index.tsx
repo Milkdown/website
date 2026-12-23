@@ -1,3 +1,4 @@
+import { EditorView } from '@codemirror/view'
 import { useAtomValue, useSetAtom } from 'jotai'
 import { FC, useLayoutEffect, useRef } from 'react'
 
@@ -8,8 +9,7 @@ import {
   cancelPendingChange,
   createCodeMirrorState,
   createCodeMirrorView,
-  hasUnsentChange,
-  markUnsent,
+  setCodeMirrorTheme,
 } from './setup'
 
 export interface CodemirrorProps {
@@ -21,24 +21,23 @@ export const Codemirror: FC<CodemirrorProps> = ({ onChange }) => {
   const content = useAtomValue(markdown)
   const setCmAPI = useSetAtom(cmAPI)
   const setFocus = useSetAtom(focus)
-  // The text to open the next editor with. A theme change recreates the
-  // editor, and it must keep the user's text and its unsent state. A new
-  // `content` value replaces the text.
-  const text = useRef({ source: content, value: content, unsent: false })
+  const viewRef = useRef<EditorView | null>(null)
+  // A theme change must not recreate the editor, so the effect below reads
+  // the theme from this ref and does not depend on it.
+  const darkRef = useRef(dark)
+  darkRef.current = dark
 
   useLayoutEffect(() => {
     if (!divRef.current) return
 
-    if (text.current.source !== content)
-      text.current = { source: content, value: content, unsent: false }
     const editor = createCodeMirrorView({
       root: divRef.current,
       onChange,
       setFocus,
-      content: text.current.value,
-      dark,
+      content,
+      dark: darkRef.current,
     })
-    if (text.current.unsent) markUnsent()
+    viewRef.current = editor
     setCmAPI({
       loaded: true,
       update: (markdown: string) => {
@@ -49,7 +48,7 @@ export const Codemirror: FC<CodemirrorProps> = ({ onChange }) => {
         const state = createCodeMirrorState({
           onChange,
           setFocus,
-          dark,
+          dark: darkRef.current,
           content: markdown,
         })
         editor.setState(state)
@@ -57,18 +56,19 @@ export const Codemirror: FC<CodemirrorProps> = ({ onChange }) => {
     })
 
     return () => {
-      // Keep the unsent state for the next editor. It sends the change when
-      // it gets focus.
-      text.current.unsent = hasUnsentChange()
       cancelPendingChange()
-      text.current.value = editor.state.doc.toString()
+      viewRef.current = null
       editor.destroy()
       setCmAPI({
         loaded: false,
         update: () => {},
       })
     }
-  }, [onChange, content, dark, setCmAPI, setFocus])
+  }, [onChange, content, setCmAPI, setFocus])
+
+  useLayoutEffect(() => {
+    if (viewRef.current) setCodeMirrorTheme(viewRef.current, dark)
+  }, [dark])
 
   return (
     <div
