@@ -8,7 +8,7 @@ import { getMarkdown } from '@milkdown/kit/utils'
 import { eclipse } from '@uiw/codemirror-theme-eclipse'
 import { useAtomValue, useSetAtom } from 'jotai'
 import throttle from 'lodash.throttle'
-import { FC, MutableRefObject, useEffect, useLayoutEffect, useRef } from 'react'
+import { FC, useEffect, useLayoutEffect, useRef } from 'react'
 
 import { useToast } from '@/components/toast'
 import { useDarkMode } from '@/providers'
@@ -46,10 +46,8 @@ const replaceChangedRange = (state: EditorState, doc: Node) => {
     endA += overlap
     endB += overlap
   }
-  // The listener does not report a change out of the history, so this
-  // change does not go back to CodeMirror. The serializer can write the text
-  // in a different form (for example `*` as `-`), and CodeMirror must keep
-  // the text the user typed.
+  // The change stays out of the history, so undo in Crepe does not undo a
+  // change made in CodeMirror.
   return state.tr
     .replace(start, endA, doc.slice(start, endB))
     .setMeta('addToHistory', false)
@@ -60,7 +58,6 @@ interface MilkdownProps {
 }
 
 const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
-  const crepeRef = useRef<Crepe>(null)
   const darkMode = useDarkMode()
   const divRef = useRef<HTMLDivElement>(null)
   const loading = useRef(false)
@@ -137,27 +134,41 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
       { leading: true, trailing: true }
     )
 
+    // True while a change from CodeMirror is dispatched. The state updates
+    // in that dispatch are not local changes.
+    let applyingRemote = false
+    // Whether Crepe has a local change that CodeMirror did not get yet.
+    let unsent = false
+    // The listener's `markdownUpdated` is not used here: it skips changes
+    // out of the history, so a change from CodeMirror does not move its
+    // baseline, and a later local change back to that baseline is not
+    // reported.
+    const sendLocal = throttle(() => {
+      if (!unsent || destroyed) return
+      unsent = false
+      onChange(crepe.getMarkdown())
+    }, 200)
+
     crepe.editor
       .enableInspector()
       .config((ctx) => {
         const listeners = ctx.get(listenerCtx)
-        listeners.markdownUpdated(
-          throttle((_, markdown) => {
-            // A change from CodeMirror is not reported, but a report that
-            // waits from before it can still come after it. Such a report
-            // is older than the document, so drop it.
-            if (markdown !== crepe.getMarkdown()) return
-            onChange(markdown)
-          }, 200)
-        )
         listeners.stateUpdated((_, state, prevState) => {
           latestState = state
           if (state.doc !== prevState.doc) {
             docChanged = true
             edit = readCursor(state)
+            if (!applyingRemote) {
+              unsent = true
+              sendLocal()
+            }
           }
           publishSignal()
         })
+        // Send a waiting change before the focus goes to CodeMirror. The
+        // blur comes before the focus, so CodeMirror gets the change before
+        // it can be edited, and its next snapshot does not drop it.
+        listeners.blur(() => sendLocal.flush())
       })
       .use(listener)
 
@@ -170,7 +181,6 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
         disposeEditor()
         return
       }
-      ;(crepeRef as MutableRefObject<Crepe>).current = crepe
 
       const schema = crepe.editor.action((ctx) => ctx.get(schemaCtx))
       setInspectorSource({
@@ -197,8 +207,7 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
         window.history.pushState({}, '', url.toString())
       },
       update: (markdown: string) => {
-        const crepe = crepeRef.current
-        if (!crepe) return
+        if (!ready || destroyed) return
         if (crepe.getMarkdown() === markdown) return
         crepe.editor.action((ctx) => {
           const view = ctx.get(editorViewCtx)
@@ -207,7 +216,16 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
           if (!doc) return
           const tr = replaceChangedRange(view.state, doc)
           if (!tr) return
-          view.dispatch(tr)
+          applyingRemote = true
+          try {
+            view.dispatch(tr)
+          } finally {
+            applyingRemote = false
+          }
+          // The content is now the newer text from CodeMirror. A local
+          // change that waits to be sent is out of date.
+          unsent = false
+          sendLocal.cancel()
         })
       },
     }
@@ -215,6 +233,11 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
 
     const disposeEditor = () => {
       if (destroyed) return
+      // A theme change recreates the editor: send a waiting change first.
+      // On unmount CodeMirror goes away too, so there is nothing to send to.
+      // This must come before `destroyed` is set, or nothing is sent.
+      if (ready && mounted.current) sendLocal.flush()
+      sendLocal.cancel()
       destroyed = true
       if (dispose.current === disposeEditor) dispose.current = null
       publishSignal.cancel()
