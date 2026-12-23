@@ -30,7 +30,8 @@ const readCursor = (state: EditorState) => {
 }
 
 interface MilkdownProps {
-  onChange: (markdown: string) => void
+  /// Returns `false` when the source editor did not take the markdown.
+  onChange: (markdown: string) => boolean
 }
 
 const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
@@ -117,8 +118,7 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
     )
 
     const publishMarkdown = throttle((value: string) => {
-      synced = value
-      onChange(value)
+      if (onChange(value)) synced = value
     }, 200)
 
     crepe.editor
@@ -223,7 +223,8 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
         // newer change that it did not send yet.
         const value = crepe.getMarkdown()
         text.current.value = value
-        if (value !== synced) onChange(value)
+        // After unmount, publish nothing.
+        if (mounted.current && value !== synced) onChange(value)
       }
       setInspectorSource((source) => (source?.id === editorId ? null : source))
       crepe.destroy()

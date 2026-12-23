@@ -22,10 +22,16 @@ export const Codemirror: FC<CodemirrorProps> = ({ onChange }) => {
   const setCmAPI = useSetAtom(cmAPI)
   const setFocus = useSetAtom(focus)
   const viewRef = useRef<EditorView | null>(null)
-  // A theme change must not recreate the editor, so the effect below reads
+  // A theme change must not recreate the editor, so the creation effect reads
   // the theme from this ref and does not depend on it.
   const darkRef = useRef(dark)
-  darkRef.current = dark
+
+  // This effect must come before the creation effect, so that effect reads
+  // the committed theme.
+  useLayoutEffect(() => {
+    darkRef.current = dark
+    if (viewRef.current) setCodeMirrorTheme(viewRef.current, dark)
+  }, [dark])
 
   useLayoutEffect(() => {
     if (!divRef.current) return
@@ -65,10 +71,6 @@ export const Codemirror: FC<CodemirrorProps> = ({ onChange }) => {
       })
     }
   }, [onChange, content, setCmAPI, setFocus])
-
-  useLayoutEffect(() => {
-    if (viewRef.current) setCodeMirrorTheme(viewRef.current, dark)
-  }, [dark])
 
   return (
     <div
