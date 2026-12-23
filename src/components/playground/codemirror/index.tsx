@@ -1,3 +1,4 @@
+import { EditorView } from '@codemirror/view'
 import { useAtomValue, useSetAtom } from 'jotai'
 import { FC, useLayoutEffect, useRef } from 'react'
 
@@ -8,6 +9,7 @@ import {
   cancelPendingChange,
   createCodeMirrorState,
   createCodeMirrorView,
+  setCodeMirrorTheme,
 } from './setup'
 
 export interface CodemirrorProps {
@@ -19,6 +21,17 @@ export const Codemirror: FC<CodemirrorProps> = ({ onChange }) => {
   const content = useAtomValue(markdown)
   const setCmAPI = useSetAtom(cmAPI)
   const setFocus = useSetAtom(focus)
+  const viewRef = useRef<EditorView | null>(null)
+  // A theme change must not recreate the editor, so the creation effect reads
+  // the theme from this ref and does not depend on it.
+  const darkRef = useRef(dark)
+
+  // This effect must come before the creation effect, so that effect reads
+  // the committed theme.
+  useLayoutEffect(() => {
+    darkRef.current = dark
+    if (viewRef.current) setCodeMirrorTheme(viewRef.current, dark)
+  }, [dark])
 
   useLayoutEffect(() => {
     if (!divRef.current) return
@@ -28,8 +41,9 @@ export const Codemirror: FC<CodemirrorProps> = ({ onChange }) => {
       onChange,
       setFocus,
       content,
-      dark,
+      dark: darkRef.current,
     })
+    viewRef.current = editor
     setCmAPI({
       loaded: true,
       update: (markdown: string) => {
@@ -40,7 +54,7 @@ export const Codemirror: FC<CodemirrorProps> = ({ onChange }) => {
         const state = createCodeMirrorState({
           onChange,
           setFocus,
-          dark,
+          dark: darkRef.current,
           content: markdown,
         })
         editor.setState(state)
@@ -49,13 +63,14 @@ export const Codemirror: FC<CodemirrorProps> = ({ onChange }) => {
 
     return () => {
       cancelPendingChange()
+      viewRef.current = null
       editor.destroy()
       setCmAPI({
         loaded: false,
         update: () => {},
       })
     }
-  }, [onChange, content, dark, setCmAPI, setFocus])
+  }, [onChange, content, setCmAPI, setFocus])
 
   return (
     <div
