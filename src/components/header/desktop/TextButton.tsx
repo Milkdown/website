@@ -1,6 +1,8 @@
-import { offset } from '@floating-ui/dom'
 import {
+  autoUpdate,
+  offset,
   safePolygon,
+  size,
   useFloating,
   useHover,
   useInteractions,
@@ -61,7 +63,16 @@ export const TextButton: FC<TextButtonProps> = ({ text, children }) => {
   const { refs, floatingStyles, context } = useFloating({
     open: isOpen,
     onOpenChange: setIsOpen,
-    middleware: [offset(10)],
+    whileElementsMounted: autoUpdate,
+    middleware: [
+      offset(10),
+      size({
+        padding: 16,
+        apply({ availableHeight, elements }) {
+          elements.floating.style.maxHeight = `${Math.max(0, availableHeight)}px`
+        },
+      }),
+    ],
   })
   const router = useRouter()
   const scope = router.query.scope
@@ -91,7 +102,7 @@ export const TextButton: FC<TextButtonProps> = ({ text, children }) => {
           // eslint-disable-next-line react-hooks/refs -- refs.setFloating is a callback ref from Floating UI
           ref={refs.setFloating}
           style={floatingStyles}
-          className="text-center"
+          className="overflow-y-auto overscroll-contain rounded-2xl text-center"
           {...getFloatingProps()}
         >
           {children}
