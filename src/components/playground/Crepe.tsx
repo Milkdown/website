@@ -143,11 +143,43 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
     // out of the history, so a change from CodeMirror does not move its
     // baseline, and a later local change back to that baseline is not
     // reported.
-    const sendLocal = throttle(() => {
-      if (!unsent || destroyed) return
-      unsent = false
-      onChange(crepe.getMarkdown())
-    }, 200)
+    // Trailing edge only: a change can come in the same task as a focus
+    // change (a drop from CodeMirror), while the parent still sees the focus
+    // in CodeMirror and drops the report. The blur and the dispose send a
+    // waiting change at once.
+    const sendLocal = throttle(
+      () => {
+        if (!unsent || destroyed) return
+        unsent = false
+        onChange(crepe.getMarkdown())
+      },
+      200,
+      { leading: false }
+    )
+    // The latest text from CodeMirror that came before the editor was ready.
+    let pendingRemote: string | null = null
+
+    const applyRemote = (remote: string) => {
+      if (crepe.getMarkdown() === remote) return
+      crepe.editor.action((ctx) => {
+        const view = ctx.get(editorViewCtx)
+        const parser = ctx.get(parserCtx)
+        const doc = parser(remote)
+        if (!doc) return
+        const tr = replaceChangedRange(view.state, doc)
+        if (!tr) return
+        applyingRemote = true
+        try {
+          view.dispatch(tr)
+        } finally {
+          applyingRemote = false
+        }
+        // The content is now the newer text from CodeMirror. A local
+        // change that waits to be sent is out of date.
+        unsent = false
+        sendLocal.cancel()
+      })
+    }
 
     crepe.editor
       .enableInspector()
@@ -181,6 +213,11 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
         disposeEditor()
         return
       }
+      if (pendingRemote !== null) {
+        const remote = pendingRemote
+        pendingRemote = null
+        applyRemote(remote)
+      }
 
       const schema = crepe.editor.action((ctx) => ctx.get(schemaCtx))
       setInspectorSource({
@@ -207,26 +244,13 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
         window.history.pushState({}, '', url.toString())
       },
       update: (markdown: string) => {
-        if (!ready || destroyed) return
-        if (crepe.getMarkdown() === markdown) return
-        crepe.editor.action((ctx) => {
-          const view = ctx.get(editorViewCtx)
-          const parser = ctx.get(parserCtx)
-          const doc = parser(markdown)
-          if (!doc) return
-          const tr = replaceChangedRange(view.state, doc)
-          if (!tr) return
-          applyingRemote = true
-          try {
-            view.dispatch(tr)
-          } finally {
-            applyingRemote = false
-          }
-          // The content is now the newer text from CodeMirror. A local
-          // change that waits to be sent is out of date.
-          unsent = false
-          sendLocal.cancel()
-        })
+        if (destroyed) return
+        // Keep it until the editor is ready, then apply it.
+        if (!ready) {
+          pendingRemote = markdown
+          return
+        }
+        applyRemote(markdown)
       },
     }
     setCrepeAPI(api)
