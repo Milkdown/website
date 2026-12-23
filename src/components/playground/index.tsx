@@ -33,10 +33,9 @@ export const Dual: FC = () => {
     useCallback((get, _set, markdown: string) => {
       const cmAPIValue = get(cmAPI)
       const lock = get(focus) === 'cm'
-      if (lock) return false
+      if (lock) return
 
       cmAPIValue.update(markdown)
-      return true
     }, [])
   )
 

@@ -7,7 +7,7 @@ import { getMarkdown } from '@milkdown/kit/utils'
 import { eclipse } from '@uiw/codemirror-theme-eclipse'
 import { useAtomValue, useSetAtom } from 'jotai'
 import throttle from 'lodash.throttle'
-import { FC, useEffect, useLayoutEffect, useRef } from 'react'
+import { FC, MutableRefObject, useEffect, useLayoutEffect, useRef } from 'react'
 
 import { useToast } from '@/components/toast'
 import { useDarkMode } from '@/providers'
@@ -30,11 +30,11 @@ const readCursor = (state: EditorState) => {
 }
 
 interface MilkdownProps {
-  /// Returns `false` when the source editor did not take the markdown.
-  onChange: (markdown: string) => boolean
+  onChange: (markdown: string) => void
 }
 
 const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
+  const crepeRef = useRef<Crepe>(null)
   const darkMode = useDarkMode()
   const divRef = useRef<HTMLDivElement>(null)
   const loading = useRef(false)
@@ -91,12 +91,6 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
     const editorId = ++editorCount
     let destroyed = false
     let ready = false
-    // Markdown from the source editor that came in before this editor was
-    // ready. It is applied when the editor is ready.
-    let pendingUpdate: string | null = null
-    // The last markdown that the source editor also has: the text this editor
-    // sent, or the text it got from the source editor.
-    let synced: string | null = null
     let docTick = 0
     let docChanged = false
     let latestState: EditorState | null = null
@@ -117,15 +111,15 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
       { leading: true, trailing: true }
     )
 
-    const publishMarkdown = throttle((value: string) => {
-      if (onChange(value)) synced = value
-    }, 200)
-
     crepe.editor
       .enableInspector()
       .config((ctx) => {
         const listeners = ctx.get(listenerCtx)
-        listeners.markdownUpdated((_, value) => publishMarkdown(value))
+        listeners.markdownUpdated(
+          throttle((_, markdown) => {
+            onChange(markdown)
+          }, 200)
+        )
         listeners.stateUpdated((_, state, prevState) => {
           latestState = state
           if (state.doc !== prevState.doc) {
@@ -146,11 +140,7 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
         disposeEditor()
         return
       }
-      synced = crepe.getMarkdown()
-      if (pendingUpdate !== null) {
-        applyMarkdown(pendingUpdate)
-        pendingUpdate = null
-      }
+      ;(crepeRef as MutableRefObject<Crepe>).current = crepe
 
       const schema = crepe.editor.action((ctx) => ctx.get(schemaCtx))
       setInspectorSource({
@@ -177,37 +167,31 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
         window.history.pushState({}, '', url.toString())
       },
       update: (markdown: string) => {
-        if (destroyed) return
-        if (!ready) {
-          pendingUpdate = markdown
-          return
-        }
-        applyMarkdown(markdown)
+        const crepe = crepeRef.current
+        if (!crepe) return
+        if (crepe.getMarkdown() === markdown) return
+        crepe.editor.action((ctx) => {
+          const view = ctx.get(editorViewCtx)
+          const parser = ctx.get(parserCtx)
+          const doc = parser(markdown)
+          if (!doc) return
+          const state = view.state
+          const selection = state.selection
+          const { from } = selection
+          let tr = state.tr
+          tr = tr.replace(
+            0,
+            state.doc.content.size,
+            new Slice(doc.content, 0, 0)
+          )
+          const docSize = doc.content.size
+          const safeFrom = Math.min(from, docSize - 2)
+          tr = tr.setSelection(Selection.near(tr.doc.resolve(safeFrom)))
+          view.dispatch(tr)
+        })
       },
     }
     setCrepeAPI(api)
-
-    function applyMarkdown(markdown: string) {
-      if (crepe.getMarkdown() === markdown) {
-        synced = markdown
-        return
-      }
-      crepe.editor.action((ctx) => {
-        const view = ctx.get(editorViewCtx)
-        const parser = ctx.get(parserCtx)
-        const doc = parser(markdown)
-        if (!doc) return
-        const state = view.state
-        const selection = state.selection
-        const { from } = selection
-        let tr = state.tr
-        tr = tr.replace(0, state.doc.content.size, new Slice(doc.content, 0, 0))
-        const safeFrom = Math.max(0, Math.min(from, tr.doc.content.size))
-        tr = tr.setSelection(Selection.near(tr.doc.resolve(safeFrom)))
-        view.dispatch(tr)
-      })
-      synced = crepe.getMarkdown()
-    }
 
     const disposeEditor = () => {
       if (destroyed) return
@@ -215,17 +199,7 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
       if (dispose.current === disposeEditor) dispose.current = null
       publishSignal.cancel()
       latestState = null
-      publishMarkdown.cancel()
-      if (ready) {
-        // The listener and the throttle can still hold the last change. Send
-        // it now, so the source editor keeps the same text as the next editor.
-        // Send nothing when there is no change: the source editor can have a
-        // newer change that it did not send yet.
-        const value = crepe.getMarkdown()
-        text.current.value = value
-        // After unmount, publish nothing.
-        if (mounted.current && value !== synced) onChange(value)
-      }
+      if (ready) text.current.value = crepe.getMarkdown()
       setInspectorSource((source) => (source?.id === editorId ? null : source))
       crepe.destroy()
       // A later editor may already have published its own API.
