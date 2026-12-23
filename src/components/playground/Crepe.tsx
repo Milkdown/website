@@ -46,6 +46,10 @@ const replaceChangedRange = (state: EditorState, doc: Node) => {
     endA += overlap
     endB += overlap
   }
+  // The listener does not report a change out of the history, so this
+  // change does not go back to CodeMirror. The serializer can write the text
+  // in a different form (for example `*` as `-`), and CodeMirror must keep
+  // the text the user typed.
   return state.tr
     .replace(start, endA, doc.slice(start, endB))
     .setMeta('addToHistory', false)
@@ -117,8 +121,6 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
     let docChanged = false
     let latestState: EditorState | null = null
     let edit: EditorSignal['edit'] = { path: [], marks: [] }
-    // The markdown of the last change that came from CodeMirror.
-    let echo: string | null = null
     const publishSignal = throttle(
       () => {
         if (!latestState) return
@@ -141,9 +143,10 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
         const listeners = ctx.get(listenerCtx)
         listeners.markdownUpdated(
           throttle((_, markdown) => {
-            const isEcho = markdown === echo
-            echo = null
-            if (isEcho) return
+            // A change from CodeMirror is not reported, but a report that
+            // waits from before it can still come after it. Such a report
+            // is older than the document, so drop it.
+            if (markdown !== crepe.getMarkdown()) return
             onChange(markdown)
           }, 200)
         )
@@ -205,10 +208,6 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
           const tr = replaceChangedRange(view.state, doc)
           if (!tr) return
           view.dispatch(tr)
-          // The serializer can write this text in a different form (for
-          // example `*` as `-`). Do not send it back to CodeMirror, which
-          // holds the text the user typed.
-          echo = crepe.getMarkdown()
         })
       },
     }

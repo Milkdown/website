@@ -149,13 +149,16 @@ export const createCodeMirrorView = ({
   }
 
   const setText = (text: string) => {
+    // CodeMirror splits lines at `\r` too. Compare and diff in its own line
+    // form, or a `\r\n` in `text` adds an empty line.
+    const target = view.state.toText(text).toString()
     const current = view.state.doc.toString()
-    if (current === text) return
+    if (current === target) return
     // The content now becomes `text`, so a local change that waits to be
     // sent is out of date.
     cancelPendingChange()
     view.dispatch({
-      changes: diffText(current, text),
+      changes: diffText(current, target),
       annotations: [remoteSync.of(true), Transaction.addToHistory.of(false)],
     })
   }
