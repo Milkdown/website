@@ -1,4 +1,5 @@
 import {
+  autoUpdate,
   offset,
   safePolygon,
   size,
@@ -62,6 +63,7 @@ export const TextButton: FC<TextButtonProps> = ({ text, children }) => {
   const { refs, floatingStyles, context } = useFloating({
     open: isOpen,
     onOpenChange: setIsOpen,
+    whileElementsMounted: autoUpdate,
     middleware: [
       offset(10),
       size({
