@@ -42,9 +42,11 @@ export async function getStaticPaths() {
 }
 
 function getEditUrl(id: string, scope: string) {
-  const dir = docConfig.find((item) => item.scope === scope)?.dir ?? scope
+  const config = docConfig.find((item) => item.scope === scope)
+  const repo = config?.repo ?? 'website'
+  const dir = config?.dir ?? scope
 
-  return `https://github.com/Milkdown/website/edit/main/docs/${dir}/${id}.md`
+  return `https://github.com/Milkdown/${repo}/edit/main/docs/${dir}/${id}.md`
 }
 
 const DocRenderer: FC<{ content: string }> = ({ content }) => {

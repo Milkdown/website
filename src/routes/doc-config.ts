@@ -1,5 +1,10 @@
 export type DocConfigItem = {
   scope: string
+  // The GitHub repository that contains the source files.
+  // The default value is `website`.
+  repo?: string
+  // The directory in `docs` that contains the source files.
+  // The default value is the scope.
   dir?: string
   items: string[]
 }
@@ -111,7 +116,7 @@ export const apiConfigByCategory: APIConfigItem[] = [
 ]
 export const apiConfig: DocConfigItem = {
   scope: 'api',
-  dir: 'api-src',
+  repo: 'milkdown',
   items: apiConfigByCategory.flatMap((x) => x.items),
 }
 
