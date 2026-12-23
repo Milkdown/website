@@ -47,6 +47,10 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
   const setCrepeAPI = useSetAtom(crepeAPI)
   const setInspectorSource = useSetAtom(inspectorSource)
   const setEditorSignal = useSetAtom(editorSignal)
+  // The text to open the next editor with. A theme change recreates the
+  // editor, and it must keep the user's text. A new `content` value replaces
+  // the text.
+  const text = useRef({ source: content, value: content })
 
   useEffect(() => {
     mounted.current = true
@@ -61,9 +65,11 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
 
     dispose.current?.()
     loading.current = true
+    if (text.current.source !== content)
+      text.current = { source: content, value: content }
     const crepe = new Crepe({
       root: divRef.current,
-      defaultValue: content,
+      defaultValue: text.current.value,
       features: {
         [Crepe.Feature.Mdx]: true,
       },
@@ -84,6 +90,7 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
 
     const editorId = ++editorCount
     let destroyed = false
+    let ready = false
     let docTick = 0
     let docChanged = false
     let latestState: EditorState | null = null
@@ -126,6 +133,7 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
 
     crepe.create().then(() => {
       loading.current = false
+      ready = true
       // Unmounted while the editor was still being created: the cleanup
       // below had nothing to destroy yet, so do it now and publish nothing.
       if (!mounted.current) {
@@ -191,6 +199,7 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
       if (dispose.current === disposeEditor) dispose.current = null
       publishSignal.cancel()
       latestState = null
+      if (ready) text.current.value = crepe.getMarkdown()
       setInspectorSource((source) => (source?.id === editorId ? null : source))
       crepe.destroy()
       // A later editor may already have published its own API.

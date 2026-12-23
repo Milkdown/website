@@ -19,15 +19,21 @@ export const Codemirror: FC<CodemirrorProps> = ({ onChange }) => {
   const content = useAtomValue(markdown)
   const setCmAPI = useSetAtom(cmAPI)
   const setFocus = useSetAtom(focus)
+  // The text to open the next editor with. A theme change recreates the
+  // editor, and it must keep the user's text. A new `content` value replaces
+  // the text.
+  const text = useRef({ source: content, value: content })
 
   useLayoutEffect(() => {
     if (!divRef.current) return
 
+    if (text.current.source !== content)
+      text.current = { source: content, value: content }
     const editor = createCodeMirrorView({
       root: divRef.current,
       onChange,
       setFocus,
-      content,
+      content: text.current.value,
       dark,
     })
     setCmAPI({
@@ -49,6 +55,7 @@ export const Codemirror: FC<CodemirrorProps> = ({ onChange }) => {
 
     return () => {
       cancelPendingChange()
+      text.current.value = editor.state.doc.toString()
       editor.destroy()
       setCmAPI({
         loaded: false,
