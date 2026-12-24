@@ -8,9 +8,8 @@ import {
   useInteractions,
 } from '@floating-ui/react'
 import clsx from 'clsx'
-import Link from 'next/link'
-import { useRouter } from 'next/router'
 import { FC, ReactNode, useState } from 'react'
+import { Link, useLocation, useParams } from 'react-router'
 
 const Dropdown: FC = () => {
   return (
@@ -38,16 +37,15 @@ type TextLinkButtonProps = {
   link: string
 }
 export const TextLinkButton: FC<TextLinkButtonProps> = ({ link, text }) => {
-  const router = useRouter()
-  const scope = router.route.slice(1)
-  const active = scope === text.toLowerCase()
+  const { pathname } = useLocation()
+  const active = pathname === link
   return (
     <Link
       className={clsx(
         className,
         active && 'fill-nord-primary! text-nord-primary! text-shadow-2xs'
       )}
-      href={link}
+      to={link}
     >
       <span className="text-sm">{text}</span>
     </Link>
@@ -74,8 +72,7 @@ export const TextButton: FC<TextButtonProps> = ({ text, children }) => {
       }),
     ],
   })
-  const router = useRouter()
-  const scope = router.query.scope
+  const { scope } = useParams()
   const active = scope === text.toLowerCase()
   const hover = useHover(context, {
     handleClose: safePolygon(),

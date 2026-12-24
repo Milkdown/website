@@ -1,14 +1,14 @@
 @import 'tailwindcss';
 
-@config "../../tailwind.config.js";
+@config "../../tailwind.config.cjs";
 
 html,
 body,
-#__next {
+#app {
   @apply min-h-screen;
 }
 
-#__next {
+#app {
   @apply flex flex-col;
 }
 

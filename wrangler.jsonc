@@ -3,7 +3,9 @@
   "name": "milkdown-website",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./out",
+    "directory": "./build/client",
+    // React Router writes `/blog` to `blog/index.html`. Serve it at `/blog` without a redirect to `/blog/`.
+    "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",
   },
 }

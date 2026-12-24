@@ -1,28 +1,22 @@
 import clsx from 'clsx'
 import { useAtomCallback } from 'jotai/utils'
-import dynamic from 'next/dynamic'
-import { useRouter, useSearchParams } from 'next/navigation'
 import { FC, useCallback, useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router'
 
+import { clientOnly } from '@/components/client-only'
 import Loading from '@/components/loading'
 
 import { cmAPI, crepeAPI, focus } from './atom'
 
-const PlaygroundMilkdown = dynamic(() => import('./Crepe'), {
-  ssr: false,
-  loading: () => <Loading />,
-})
+const PlaygroundMilkdown = clientOnly(() => import('./Crepe'), <Loading />)
 
-const ControlPanel = dynamic(() => import('./ControlPanel'), {
-  ssr: false,
-  loading: () => <Loading />,
-})
+const ControlPanel = clientOnly(() => import('./ControlPanel'), <Loading />)
 
 export const Dual: FC = () => {
-  const queryString = useSearchParams()
+  const [queryString] = useSearchParams()
   const [expand, setExpand] = useState(false)
 
-  const router = useRouter()
+  const navigate = useNavigate()
 
   const hasExpand = queryString.get('expand') === 'true'
   if (hasExpand !== expand) {
@@ -70,9 +64,9 @@ export const Dual: FC = () => {
           setHide={(value) => {
             setExpand(value)
             if (value) {
-              router.push('/playground?expand=true')
+              navigate('/playground?expand=true')
             } else {
-              router.push('/playground')
+              navigate('/playground')
             }
           }}
           onChange={onCodemirrorChange}

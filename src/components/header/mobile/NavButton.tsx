@@ -1,8 +1,9 @@
 import clsx from 'clsx'
 import { useSetAtom } from 'jotai'
-import Link from 'next/link'
-import { useRouter } from 'next/router'
 import { FC } from 'react'
+import { Link, useParams } from 'react-router'
+
+import { useAsPath } from '@/hooks'
 
 import { mobileSidebarScope } from './atom'
 
@@ -12,14 +13,13 @@ type NavButtonProps = {
 
 export const NavButton: FC<NavButtonProps> = ({ text }) => {
   const setScope = useSetAtom(mobileSidebarScope)
-  const router = useRouter()
-  const { query } = router
+  const { scope } = useParams()
   return (
     <button
       onClick={() => setScope(text.toLowerCase())}
       className={clsx(
         'flex items-center justify-between gap-6',
-        query.scope === text.toLowerCase() && 'text-nord-primary font-bold'
+        scope === text.toLowerCase() && 'text-nord-primary font-bold'
       )}
     >
       <span className="text-sm">{text}</span>
@@ -34,11 +34,10 @@ type LinkButtonProps = {
 }
 
 export const LinkButton: FC<LinkButtonProps> = ({ text, link }) => {
-  const router = useRouter()
-  const path = router.asPath
+  const path = useAsPath()
   return (
     <Link
-      href={link}
+      to={link}
       className={clsx(
         'flex items-center justify-between gap-6',
         path === link && 'text-nord-primary font-bold'

@@ -1,7 +1,6 @@
 import clsx from 'clsx'
-import Link from 'next/link'
-import { useRouter } from 'next/router'
 import { FC } from 'react'
+import { Link, useLocation } from 'react-router'
 
 import { APIConfigItem } from '@/routes'
 import { toTitle } from '@/utils/title'
@@ -16,10 +15,8 @@ const LabeledItem: FC<{ scope: string; item: string; label: string }> = ({
   item,
   label,
 }) => {
-  const router = useRouter()
-  const location = router.asPath
+  const { pathname } = useLocation()
   const url = `/docs/${scope}/${item}`
-  const pathname = location.split('#')[0]
   const active = pathname === url
   const text = item.toLowerCase().startsWith(`${label.toLowerCase()}-`)
     ? item.slice(label.length + 1)
@@ -33,7 +30,7 @@ const LabeledItem: FC<{ scope: string; item: string; label: string }> = ({
         active &&
           'bg-nord-secondary-deep/20 text-nord-primary text-shadow-nord-primary/50 text-shadow-2xs'
       )}
-      href={url}
+      to={url}
     >
       <li>{toTitle(text)}</li>
     </Link>
