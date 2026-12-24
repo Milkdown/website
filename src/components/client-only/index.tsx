@@ -1,17 +1,8 @@
 import type { ComponentProps, ComponentType, ReactNode } from 'react'
 
-import { lazy, Suspense, useSyncExternalStore } from 'react'
+import { lazy, Suspense } from 'react'
 
-const subscribe = () => () => {}
-
-// Returns false during prerender and hydration, and true after hydration.
-export function useHydrated() {
-  return useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false
-  )
-}
+import { useHydrated } from '@/hooks'
 
 // Loads a component only in the browser. It replaces `next/dynamic` with `ssr: false`.
 export function clientOnly<T extends ComponentType<any>>(

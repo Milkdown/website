@@ -5,6 +5,7 @@ import { useNavigate, useSearchParams } from 'react-router'
 
 import { clientOnly } from '@/components/client-only'
 import Loading from '@/components/loading'
+import { useHydrated } from '@/hooks'
 
 import { cmAPI, crepeAPI, focus } from './atom'
 
@@ -17,8 +18,10 @@ export const Dual: FC = () => {
   const [expand, setExpand] = useState(false)
 
   const navigate = useNavigate()
+  const hydrated = useHydrated()
 
-  const hasExpand = queryString.get('expand') === 'true'
+  // The prerendered HTML is not expanded. Read the URL after hydration, so that the first render matches it.
+  const hasExpand = hydrated && queryString.get('expand') === 'true'
   if (hasExpand !== expand) {
     setExpand(hasExpand)
   }
