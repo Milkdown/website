@@ -5,8 +5,6 @@ import { FC } from 'react'
 
 import { Discord, Github, Twitter } from '@/components/svg-icon'
 
-import vercelBanner from './vercel-banner.svg'
-
 type LinkGroupsProps = {
   title: string
   items: Array<{ text: string; link: string }>
@@ -123,13 +121,6 @@ const Footer: FC = () => {
               />
               <span className="text-lg font-bold md:text-xl">Milkdown</span>
             </Link>
-
-            <a
-              className="block"
-              href="https://vercel.com/?utm_source=milkdown&utm_campaign=oss"
-            >
-              <Image src={vercelBanner} alt="vercel banner" className="w-24" />
-            </a>
           </div>
           <div className="flex-1/2">
             <div
