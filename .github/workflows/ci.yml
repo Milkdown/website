@@ -106,7 +106,7 @@ jobs:
 
       - name: Comment preview URL
         if: ${{ steps.alias.outputs.url != '' }}
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4.0.2
         with:
           header: cloudflare-preview
           message: |
