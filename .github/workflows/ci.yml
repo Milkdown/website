@@ -61,9 +61,9 @@ jobs:
       - name: Build packages
         run: pnpm build
         env:
-          DOCSEARCH_APP_ID: ${{ secrets.DOCSEARCH_APP_ID }}
+          DOCSEARCH_APP_ID: ${{ vars.DOCSEARCH_APP_ID }}
           DOCSEARCH_API_KEY: ${{ secrets.DOCSEARCH_API_KEY }}
-          DOCSEARCH_INDEX_NAME: ${{ secrets.DOCSEARCH_INDEX_NAME }}
+          DOCSEARCH_INDEX_NAME: ${{ vars.DOCSEARCH_INDEX_NAME }}
 
       # Secrets are not available to pull requests from forks.
       - name: Check Cloudflare Workers account ID
