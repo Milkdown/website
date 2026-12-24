@@ -1,4 +1,4 @@
-import { formatDate } from '@/utils/date'
+import { formatDate } from '../utils/date'
 
 export type BlogConfigItem = {
   id: string

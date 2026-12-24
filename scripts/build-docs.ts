@@ -1,8 +1,9 @@
 import { execSync } from 'child_process'
-import { mkdirSync, existsSync } from 'fs'
+import { copyFileSync, existsSync, mkdirSync, readdirSync } from 'fs'
 import { join } from 'path'
+import { fileURLToPath } from 'url'
 
-const __dirname = new URL('.', import.meta.url).pathname
+const __dirname = fileURLToPath(new URL('.', import.meta.url))
 
 const MILKDOWN_DIR = join(__dirname, '..', 'milkdown')
 const API_DIR = join(__dirname, '..', 'docs', 'api')
@@ -33,8 +34,13 @@ async function main() {
     const sourceDir = join(MILKDOWN_DIR, 'docs', 'lib')
     console.log('Copying files...')
 
-    // Copy all markdown files
-    execSync(`cp ${join(sourceDir, '*.md')} ${API_DIR}`, { stdio: 'inherit' })
+    // Copy all markdown files. Do not use a shell, so that paths with spaces work.
+    const files = readdirSync(sourceDir).filter((file) => file.endsWith('.md'))
+    // Like `cp *.md`, stop when there is no file to copy.
+    if (files.length === 0) throw new Error(`No markdown files in ${sourceDir}`)
+    for (const file of files) {
+      copyFileSync(join(sourceDir, file), join(API_DIR, file))
+    }
 
     console.log('Done!')
   } catch (error) {

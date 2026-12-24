@@ -1,9 +1,8 @@
 import type { FC, ReactNode } from 'react'
 
 import clsx from 'clsx'
-import Link from 'next/link'
-import { useRouter } from 'next/router'
 import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router'
 
 import { useLinkClass } from '@/hooks'
 
@@ -24,7 +23,7 @@ const NestedDiv: FC<{ level: number; children: ReactNode }> = ({
 
 function Outline(props: { items: OutlineItem[] }) {
   const { items } = props
-  const router = useRouter()
+  const location = useLocation()
   const [hash, setHash] = useState('')
   const linkClass = useLinkClass()
 
@@ -42,7 +41,7 @@ function Outline(props: { items: OutlineItem[] }) {
     return () => {
       window.removeEventListener('hashchange', onHashChange)
     }
-  }, [router])
+  }, [location])
 
   return (
     <ul className="flex-1 pr-1">
@@ -55,7 +54,7 @@ function Outline(props: { items: OutlineItem[] }) {
           .map((item) => {
             const url = `#${item.id}`
             return (
-              <Link key={item.id} href={url}>
+              <Link key={item.id} to={url}>
                 <div
                   className={clsx(
                     'cursor-pointer rounded-3xl p-2 text-sm font-light',

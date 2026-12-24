@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "nextjs", "jsx-a11y", "import", "typescript"],
+  "plugins": ["react", "jsx-a11y", "import", "typescript"],
   "categories": {
     "correctness": "error",
     "suspicious": "warn",
@@ -13,13 +13,10 @@
     "jsx-a11y/no-static-element-interactions": "warn"
   },
   "settings": {
-    "next": {
-      "rootDir": ["."]
-    },
     "react": {
       "formComponents": [],
-      "linkComponents": [{ "name": "Link", "linkAttribute": "href" }]
+      "linkComponents": [{ "name": "Link", "linkAttribute": "to" }]
     }
   },
-  "ignorePatterns": [".next", "out", "build", "milkdown", "next-env.d.ts"]
+  "ignorePatterns": [".react-router", "build", "milkdown"]
 }

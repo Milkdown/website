@@ -3,9 +3,9 @@ import type { FC } from 'react'
 import * as Tabs from '@radix-ui/react-tabs'
 import clsx from 'clsx'
 import { useAtomValue } from 'jotai'
-import dynamic from 'next/dynamic'
 import { useState } from 'react'
 
+import { clientOnly } from '@/components/client-only'
 import { crepeAPI } from '@/components/playground/atom'
 import { useLinkClass } from '@/hooks'
 
@@ -14,14 +14,12 @@ import type { CodemirrorProps } from './codemirror'
 import pkgJson from '../../../package.json'
 import { Codemirror } from './codemirror'
 
-const Inspector = dynamic(() => import('./inspector'), {
-  ssr: false,
-  loading: () => (
-    <div className="flex h-full items-center justify-center text-sm text-gray-500">
-      Loading inspector…
-    </div>
-  ),
-})
+const Inspector = clientOnly(
+  () => import('./inspector'),
+  <div className="flex h-full items-center justify-center text-sm text-gray-500">
+    Loading inspector…
+  </div>
+)
 
 type PanelTab = 'markdown' | 'inspector'
 

@@ -1,22 +1,20 @@
 import clsx from 'clsx'
-import Link from 'next/link'
-import { useRouter } from 'next/router'
 import { FC } from 'react'
+import { Link } from 'react-router'
 
+import { usePathname } from '@/hooks'
 import { DocConfigItem } from '@/routes'
 import { toTitle } from '@/utils/title'
 
 type DropdownProps = DocConfigItem & {}
 
 const DropdownItem: FC<{ scope: string; item: string }> = ({ scope, item }) => {
-  const router = useRouter()
-  const location = router.asPath
+  const pathname = usePathname()
   const url = `/docs/${scope}/${item}`
-  const pathname = location.split('#')[0]
   const active = pathname === url
 
   return (
-    <Link href={url}>
+    <Link to={url}>
       <li
         className={clsx(
           'w-44 rounded-sm px-4 py-2',

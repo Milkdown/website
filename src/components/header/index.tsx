@@ -1,10 +1,10 @@
 import clsx from 'clsx'
 import { atom, useAtom } from 'jotai'
 import { useAtomCallback } from 'jotai/utils'
-import Image from 'next/image'
-import Link from 'next/link'
-import { useRouter } from 'next/router'
 import { FC, useCallback, useEffect } from 'react'
+import { Link } from 'react-router'
+
+import { useAsPath } from '@/hooks'
 
 import { DesktopNav } from './desktop'
 import { MobileNav } from './mobile'
@@ -12,8 +12,7 @@ import { MobileNav } from './mobile'
 const displayAtom = atom(false)
 
 export const Header: FC = () => {
-  const router = useRouter()
-  const path = router.asPath
+  const path = useAsPath()
   const [display, setDisplay] = useAtom(displayAtom)
 
   useEffect(() => {
@@ -35,8 +34,8 @@ export const Header: FC = () => {
         !display && '-translate-y-full'
       )}
     >
-      <Link href="/" className="flex items-center gap-2 lg:gap-4">
-        <Image
+      <Link to="/" className="flex items-center gap-2 lg:gap-4">
+        <img
           alt={'milkdown logo'}
           width={40}
           height={40}

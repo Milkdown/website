@@ -1,7 +1,6 @@
 import clsx from 'clsx'
-import Image from 'next/image'
-import Link from 'next/link'
 import { FC } from 'react'
+import { Link } from 'react-router'
 
 import { Discord, Github, Twitter } from '@/components/svg-icon'
 
@@ -111,8 +110,8 @@ const Footer: FC = () => {
             <LinkGroups {...moreGroup} />
           </div>
           <div className="flex flex-1/2 items-center gap-5">
-            <Link className="flex items-center gap-3" href={root}>
-              <Image
+            <Link className="flex items-center gap-3" to={root}>
+              <img
                 width={40}
                 height={40}
                 alt="milkdown logo"

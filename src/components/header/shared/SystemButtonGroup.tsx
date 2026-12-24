@@ -35,6 +35,9 @@ export const SystemButtonGroup = () => {
     if (!container.current) return
 
     const { appId, apiKey, indexName } = docSearchConfig
+    // Local builds can have no DocSearch environment variables. DocSearch throws without them.
+    if (!appId || !apiKey) return
+
     const instance = docsearch({
       appId,
       apiKey,

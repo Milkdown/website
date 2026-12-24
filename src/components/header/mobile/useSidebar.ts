@@ -1,7 +1,9 @@
 import { useAtom, useSetAtom } from 'jotai'
 import { useAtomCallback } from 'jotai/utils'
-import { useRouter } from 'next/router'
 import { useCallback, useEffect, useRef } from 'react'
+import { useParams } from 'react-router'
+
+import { useAsPath } from '@/hooks'
 
 import { mobileSidebarOpen, mobileSidebarScope } from './atom'
 
@@ -10,9 +12,8 @@ export function useSidebar() {
   const setScope = useSetAtom(mobileSidebarScope)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const sidebarRef = useRef<HTMLDivElement>(null)
-  const router = useRouter()
-  const location = router.asPath
-  const scope = router.query.scope
+  const location = useAsPath()
+  const { scope } = useParams()
 
   const closeCallback = useAtomCallback(
     useCallback((get, set, event: Event) => {
