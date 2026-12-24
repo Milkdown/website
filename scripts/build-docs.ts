@@ -35,10 +35,11 @@ async function main() {
     console.log('Copying files...')
 
     // Copy all markdown files. Do not use a shell, so that paths with spaces work.
-    for (const file of readdirSync(sourceDir)) {
-      if (file.endsWith('.md')) {
-        copyFileSync(join(sourceDir, file), join(API_DIR, file))
-      }
+    const files = readdirSync(sourceDir).filter((file) => file.endsWith('.md'))
+    // Like `cp *.md`, stop when there is no file to copy.
+    if (files.length === 0) throw new Error(`No markdown files in ${sourceDir}`)
+    for (const file of files) {
+      copyFileSync(join(sourceDir, file), join(API_DIR, file))
     }
 
     console.log('Done!')
