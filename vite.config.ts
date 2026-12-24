@@ -48,6 +48,8 @@ export default defineConfig({
           // Cloudflare serves the prerendered pages and the 404 status. The precache has no HTML,
           // so the default fallback (`index.html`) makes the service worker throw when it starts.
           navigateFallback: null,
+          // Removes the `pages` cache of the previous build when a new service worker activates.
+          importScripts: ['sw-cleanup.js'],
           // Keep the offline behavior of the old next-pwa service worker:
           // visited pages and the fonts are available offline for some time.
           runtimeCaching: [
