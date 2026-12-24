@@ -48,6 +48,55 @@ export default defineConfig({
           // Cloudflare serves the prerendered pages and the 404 status. The precache has no HTML,
           // so the default fallback (`index.html`) makes the service worker throw when it starts.
           navigateFallback: null,
+          // Keep the offline behavior of the old next-pwa service worker:
+          // visited pages and the fonts are available offline for some time.
+          runtimeCaching: [
+            {
+              // React Router writes `assets/manifest-*.js` after the client build, so the precache
+              // does not have it. Without it, an offline page cannot hydrate. The file names have
+              // a content hash, so CacheFirst is safe.
+              urlPattern: ({ url, sameOrigin }) =>
+                sameOrigin && url.pathname.startsWith('/assets/'),
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'assets',
+                expiration: { maxEntries: 32 },
+              },
+            },
+            {
+              // Page documents, and the `.data` files for client navigation.
+              // NetworkFirst caches only responses with the 200 status, so a 404 is not cached.
+              urlPattern: ({ request, url, sameOrigin }) =>
+                sameOrigin &&
+                (request.mode === 'navigate' || url.pathname.endsWith('.data')),
+              handler: 'NetworkFirst',
+              options: {
+                cacheName: 'pages',
+                networkTimeoutSeconds: 10,
+                expiration: { maxEntries: 32, maxAgeSeconds: 24 * 60 * 60 },
+              },
+            },
+            {
+              urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
+              handler: 'StaleWhileRevalidate',
+              options: {
+                cacheName: 'google-fonts-stylesheets',
+                expiration: { maxEntries: 8, maxAgeSeconds: 7 * 24 * 60 * 60 },
+              },
+            },
+            {
+              urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'google-fonts-webfonts',
+                expiration: {
+                  maxEntries: 16,
+                  maxAgeSeconds: 365 * 24 * 60 * 60,
+                },
+                cacheableResponse: { statuses: [0, 200] },
+              },
+            },
+          ],
         },
       })
     ),
