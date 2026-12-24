@@ -94,13 +94,23 @@ jobs:
         if: ${{ steps.deploy.outputs.deployment-url != '' }}
         run: echo "${{ steps.deploy.outputs.deployment-url }}" >> "$GITHUB_STEP_SUMMARY"
 
+      # The version preview URL is https://<version-id>-<worker>.<subdomain>.workers.dev.
+      # Replace the version ID with the alias to get a URL that stays the same for the pull request.
+      - name: Get preview alias URL
+        id: alias
+        if: ${{ github.event_name == 'pull_request' && steps.deploy.outputs.deployment-url != '' }}
+        env:
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
+          ALIAS: pr-${{ github.event.pull_request.number }}
+        run: echo "url=$(echo "$DEPLOYMENT_URL" | sed -E "s#^https://[0-9a-f]+-#https://$ALIAS-#")" >> "$GITHUB_OUTPUT"
+
       - name: Comment preview URL
-        if: ${{ github.event_name == 'pull_request' && steps.deploy.outputs.deployment-alias-url != '' }}
+        if: ${{ steps.alias.outputs.url != '' }}
         uses: marocchino/sticky-pull-request-comment@v3
         with:
           header: cloudflare-preview
           message: |
-            Preview: ${{ steps.deploy.outputs.deployment-alias-url }}
+            Preview: ${{ steps.alias.outputs.url }}
 
   summary:
     if: ${{ always() }}
