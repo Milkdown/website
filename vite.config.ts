@@ -45,6 +45,9 @@ export default defineConfig({
             'blog/**/*.md',
           ],
           maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
+          // Cloudflare serves the prerendered pages and the 404 status. The precache has no HTML,
+          // so the default fallback (`index.html`) makes the service worker throw when it starts.
+          navigateFallback: null,
         },
       })
     ),
