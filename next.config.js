@@ -17,6 +17,11 @@ const withPWA = require('next-pwa')({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false,
+  // Build a static site to `out/`, which Cloudflare Workers serves as static assets.
+  output: 'export',
+  images: {
+    unoptimized: true,
+  },
 }
 
 module.exports = withPWA(nextConfig)

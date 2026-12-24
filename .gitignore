@@ -29,8 +29,8 @@ yarn-error.log*
 # local env files
 .env*.local
 
-# vercel
-.vercel
+# cloudflare
+.wrangler
 
 # typescript
 *.tsbuildinfo
@@ -54,3 +54,4 @@ yarn-error.log*
 /public/llms-full.txt
 /public/docs
 /public/blog
+/public/sitemap.xml

@@ -5,7 +5,7 @@ import { ReactElement } from 'react'
 
 import { Dual } from '@/components/playground'
 import { markdown } from '@/components/playground/atom'
-import { getPlaygroundTemplate } from '@/pages/api/playground'
+import { getPlaygroundTemplate } from '@/lib/playground'
 import { decode } from '@/utils/share'
 
 export async function getStaticProps() {

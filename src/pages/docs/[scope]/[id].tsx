@@ -5,7 +5,7 @@ import Head from 'next/head'
 import { useRouter } from 'next/router'
 
 import Doc from '@/components/doc-editor'
-import { getDocById } from '@/pages/api/docs'
+import { getDocById } from '@/lib/docs'
 import { docConfig } from '@/routes'
 import { toTitle } from '@/utils/title'
 
