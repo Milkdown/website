@@ -251,7 +251,50 @@ const crepe = new Crepe({
 
 The editor never runs the code of a document. To show a component with React or Vue, use `useMdxComponentRender` from `@milkdown/react` or `@milkdown/vue`. See the [Mdx feature](/docs/api/crepe) and [@milkdown/plugin-mdx](/docs/api/plugin-mdx) for all options.
 
+#### 14. Frontmatter (`Frontmatter`)
+
+Read and write the frontmatter of a document: the YAML between the `---` fences at its start. The editor keeps the text of the frontmatter as it is. A YAML frontmatter shows as a table of properties. In the table, you can edit a value, add, remove and rename a property, and drag a property to a new position. Each property has a type: text, number, checkbox, date, date and time, or list. Click **Source** to edit the YAML in CodeMirror. A frontmatter that the table cannot show, for example a frontmatter with nested maps, always shows its source.
+
+To add a frontmatter, type `---` in the first paragraph of the document, or use the **Frontmatter** item of the slash menu.
+
+This feature is **enabled by default**. Without it, the fences are thematic breaks and the YAML is text, so the frontmatter is lost when the document is written. Disable it when your documents can start with a thematic break that is followed by another `---` line later.
+
+```typescript
+const crepe = new Crepe({
+  featureConfigs: {
+    [Crepe.Feature.Frontmatter]: {
+      // The first format is the format of a new frontmatter.
+      formats: ['yaml', 'toml'],
+      // Show the YAML source first, not the table of properties.
+      defaultView: 'source',
+    },
+  },
+})
+```
+
+To read the data of the frontmatter, use `getFrontmatter` from `@milkdown/kit/plugin/frontmatter`. See [@milkdown/plugin-frontmatter](/docs/api/plugin-frontmatter) for the node, the commands and the macro.
+
 For detailed configuration options of each feature, please refer to the [API documentation](/docs/api/crepe).
+
+## Footnotes
+
+---
+
+Footnotes are a part of the GFM support of Crepe. They have no feature flag. To make an editor without them, exclude the `Footnote` format (see [Limiting the Formats](#limiting-the-formats)).
+
+- Type `text[^1]` to make a reference. The editor adds an empty definition when the label has none.
+- Type `[^1]: ` at the start of a paragraph to make a definition.
+- Use the footnote item of the toolbar or of the top bar, or press `Mod-Alt-f`, to insert a footnote after the selection.
+- To add one more reference to a footnote, type `[^` in the text. A menu of the footnotes opens under the cursor. Type more text to filter them by label and by content, then press `Enter` or click to add the reference.
+
+A reference has a tooltip, on hover and when it is selected. The tooltip has an editor for the text of the footnote, a button to go to the definition and a button to remove the reference. `Mod-Alt-ArrowDown` goes from a reference to its definition, and `Mod-Alt-ArrowUp` goes back.
+
+The editor does not change a label, so the numbers in the text are not always in order. The editor also removes no footnote on its own:
+
+- A reference without a definition shows `?` after its label. Its tooltip has a button to add the definition.
+- A definition without a reference is dimmed and has a button to remove it.
+
+A pasted footnote whose label is already in the document gets a free label. See [@milkdown/preset-gfm](/docs/api/preset-gfm) for the footnote commands, such as `renumberFootnotesCommand`.
 
 ## Localization
 

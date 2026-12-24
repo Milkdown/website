@@ -54,22 +54,23 @@ Milkdown provides the following official plugins:
 > If you want to use a plugin that is not in `@milkdown/kit`, you can install it separately.
 > The plugins in `@milkdown/kit` are also stable and well-tested.
 
-| Package Name                                                   | Description                                                |
-| -------------------------------------------------------------- | ---------------------------------------------------------- |
-| [@milkdown/kit/preset/commonmark](/docs/api/preset-commonmark) | Add [commonmark](https://commonmark.org/) syntax support.  |
-| [@milkdown/kit/preset/gfm](/docs/api/preset-gfm)               | Add [gfm](https://github.github.com/gfm/) syntax support.  |
-| [@milkdown/kit/plugin/history](/docs/api/plugin-history)       | Add undo & redo support.                                   |
-| [@milkdown/kit/plugin/clipboard](/docs/api/plugin-clipboard)   | Add markdown copy & paste support.                         |
-| [@milkdown/kit/plugin/cursor](/docs/api/plugin-cursor)         | Add drop & gap cursor.                                     |
-| [@milkdown/kit/plugin/listener](/docs/api/plugin-listener)     | Add listener support.                                      |
-| [@milkdown/kit/plugin/indent](/docs/api/plugin-indent)         | Add tab indent support.                                    |
-| [@milkdown/kit/plugin/upload](/docs/api/plugin-upload)         | Add drop and upload support.                               |
-| [@milkdown/kit/plugin/block](/docs/api/plugin-block)           | Add a drag handle for every block node.                    |
-| [@milkdown/kit/plugin/tooltip](/docs/api/plugin-tooltip)       | Add universal tooltip support.                             |
-| [@milkdown/kit/plugin/slash](/docs/api/plugin-slash)           | Add universal slash commands support.                      |
-| [@milkdown/kit/plugin/streaming](/docs/api/plugin-streaming)   | Stream markdown content into the editor, token by token.   |
-| [@milkdown/kit/plugin/diff](/docs/api/plugin-diff)             | Review changes between documents with accept/reject.       |
-| [@milkdown/kit/plugin/mdx](/docs/api/plugin-mdx)               | Read and write MDX: JSX elements, imports and expressions. |
+| Package Name                                                     | Description                                                   |
+| ---------------------------------------------------------------- | ------------------------------------------------------------- |
+| [@milkdown/kit/preset/commonmark](/docs/api/preset-commonmark)   | Add [commonmark](https://commonmark.org/) syntax support.     |
+| [@milkdown/kit/preset/gfm](/docs/api/preset-gfm)                 | Add [gfm](https://github.github.com/gfm/) syntax support.     |
+| [@milkdown/kit/plugin/history](/docs/api/plugin-history)         | Add undo & redo support.                                      |
+| [@milkdown/kit/plugin/clipboard](/docs/api/plugin-clipboard)     | Add markdown copy & paste support.                            |
+| [@milkdown/kit/plugin/cursor](/docs/api/plugin-cursor)           | Add drop & gap cursor.                                        |
+| [@milkdown/kit/plugin/listener](/docs/api/plugin-listener)       | Add listener support.                                         |
+| [@milkdown/kit/plugin/indent](/docs/api/plugin-indent)           | Add tab indent support.                                       |
+| [@milkdown/kit/plugin/upload](/docs/api/plugin-upload)           | Add drop and upload support.                                  |
+| [@milkdown/kit/plugin/block](/docs/api/plugin-block)             | Add a drag handle for every block node.                       |
+| [@milkdown/kit/plugin/tooltip](/docs/api/plugin-tooltip)         | Add universal tooltip support.                                |
+| [@milkdown/kit/plugin/slash](/docs/api/plugin-slash)             | Add universal slash commands support.                         |
+| [@milkdown/kit/plugin/streaming](/docs/api/plugin-streaming)     | Stream markdown content into the editor, token by token.      |
+| [@milkdown/kit/plugin/diff](/docs/api/plugin-diff)               | Review changes between documents with accept/reject.          |
+| [@milkdown/kit/plugin/mdx](/docs/api/plugin-mdx)                 | Read and write MDX: JSX elements, imports and expressions.    |
+| [@milkdown/kit/plugin/frontmatter](/docs/api/plugin-frontmatter) | Keep the YAML or TOML frontmatter at the start of a document. |
 
 ### Other Plugins:
 

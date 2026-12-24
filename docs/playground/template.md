@@ -1,3 +1,14 @@
+---
+title: Welcome to Milkdown
+version: 7.27
+stable: true
+released: 2026-12-24
+tags:
+  - markdown
+  - editor
+  - wysiwyg
+---
+
 # Milkdown
 
 👋 Welcome to Milkdown. We are so glad to see you here!
@@ -70,11 +81,25 @@ We have provided a lot of plugins and components, with an out-of-the-box crepe e
 
 ---
 
+## Frontmatter and Footnotes
+
+The table at the top of this document is the **frontmatter**: the YAML between the `---` fences at the start of the file. Click a value to edit it, or click **Source** to edit the YAML. To add a frontmatter to a new document, type `---` in its first paragraph.
+
+Milkdown supports footnotes[^1] from GFM. Hover over a footnote reference, or select it, to read and edit its text in a tooltip[^2].
+
+To add a footnote, type `[^3]` after a word, or press `Mod-Alt-f`. To refer to a footnote again, type `[^` and pick it from the menu.
+
+[^1]: A footnote has a reference in the text and a definition, such as this one.
+
+[^2]: The tooltip has a button to go to this definition. Press `Mod-Alt-ArrowUp` here to go back to the text.
+
+---
+
 ## MDX
 
 This editor can also edit [MDX](https://mdxjs.com/): markdown with JSX components, `import` and `export` statements, and JavaScript expressions in braces.
 
-export const version = '7.26'
+export const version = '7.27'
 
 <Callout type="info" title="Components">
 
