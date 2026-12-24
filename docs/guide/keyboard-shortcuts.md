@@ -64,6 +64,14 @@ Milkdown comes with a set of default keyboard shortcuts from both presets and pl
 | `Mod-[` / `Shift-Tab` | Move to previous cell            |
 | `Mod-Enter`/`Enter`   | Exit table and break if possible |
 
+#### Footnotes
+
+| Shortcut            | Description                                 |
+| ------------------- | ------------------------------------------- |
+| `Mod-Alt-f`         | Insert a footnote after the selection       |
+| `Mod-Alt-ArrowDown` | Go from a reference to its definition       |
+| `Mod-Alt-ArrowUp`   | Go from a definition to its first reference |
+
 ## Configuring Shortcuts
 
 ---

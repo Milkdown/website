@@ -103,6 +103,7 @@ export const apiConfigByCategory: APIConfigItem[] = [
       'plugin-streaming',
       'plugin-diff',
       'plugin-mdx',
+      'plugin-frontmatter',
     ],
   },
   {
