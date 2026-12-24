@@ -9,7 +9,9 @@ import {
 } from '@floating-ui/react'
 import clsx from 'clsx'
 import { FC, ReactNode, useState } from 'react'
-import { Link, useLocation, useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
+
+import { usePathname } from '@/hooks'
 
 const Dropdown: FC = () => {
   return (
@@ -37,7 +39,7 @@ type TextLinkButtonProps = {
   link: string
 }
 export const TextLinkButton: FC<TextLinkButtonProps> = ({ link, text }) => {
-  const { pathname } = useLocation()
+  const pathname = usePathname()
   const active = pathname === link
   return (
     <Link

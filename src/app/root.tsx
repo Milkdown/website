@@ -10,12 +10,12 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
-  useLocation,
 } from 'react-router'
 
 import Footer from '@/components/footer'
 import { Header } from '@/components/header'
 import PwaUpdater from '@/components/pwa-updater'
+import { usePathname } from '@/hooks'
 import { DocSearchProvider, LayoutProvider } from '@/providers'
 import '@/styles/crepe.css'
 import '@/styles/docsearch.css'
@@ -87,7 +87,7 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
-  const { pathname } = useLocation()
+  const pathname = usePathname()
   return (
     <DocSearchProvider docSearch={docSearch}>
       <LayoutProvider>

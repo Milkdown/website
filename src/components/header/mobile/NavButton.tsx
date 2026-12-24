@@ -1,7 +1,9 @@
 import clsx from 'clsx'
 import { useSetAtom } from 'jotai'
 import { FC } from 'react'
-import { Link, useLocation, useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
+
+import { usePathname } from '@/hooks'
 
 import { mobileSidebarScope } from './atom'
 
@@ -33,7 +35,7 @@ type LinkButtonProps = {
 
 export const LinkButton: FC<LinkButtonProps> = ({ text, link }) => {
   // Compare only the pathname, so that `/playground?expand=true` also marks the Playground link.
-  const { pathname } = useLocation()
+  const pathname = usePathname()
   return (
     <Link
       to={link}

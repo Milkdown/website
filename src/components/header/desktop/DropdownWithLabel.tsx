@@ -1,7 +1,8 @@
 import clsx from 'clsx'
 import { FC } from 'react'
-import { Link, useLocation } from 'react-router'
+import { Link } from 'react-router'
 
+import { usePathname } from '@/hooks'
 import { APIConfigItem } from '@/routes'
 import { toTitle } from '@/utils/title'
 
@@ -15,7 +16,7 @@ const LabeledItem: FC<{ scope: string; item: string; label: string }> = ({
   item,
   label,
 }) => {
-  const { pathname } = useLocation()
+  const pathname = usePathname()
   const url = `/docs/${scope}/${item}`
   const active = pathname === url
   const text = item.toLowerCase().startsWith(`${label.toLowerCase()}-`)

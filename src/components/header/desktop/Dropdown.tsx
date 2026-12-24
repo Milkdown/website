@@ -1,14 +1,15 @@
 import clsx from 'clsx'
 import { FC } from 'react'
-import { Link, useLocation } from 'react-router'
+import { Link } from 'react-router'
 
+import { usePathname } from '@/hooks'
 import { DocConfigItem } from '@/routes'
 import { toTitle } from '@/utils/title'
 
 type DropdownProps = DocConfigItem & {}
 
 const DropdownItem: FC<{ scope: string; item: string }> = ({ scope, item }) => {
-  const { pathname } = useLocation()
+  const pathname = usePathname()
   const url = `/docs/${scope}/${item}`
   const active = pathname === url
 
