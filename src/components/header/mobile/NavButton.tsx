@@ -1,9 +1,7 @@
 import clsx from 'clsx'
 import { useSetAtom } from 'jotai'
 import { FC } from 'react'
-import { Link, useParams } from 'react-router'
-
-import { useAsPath } from '@/hooks'
+import { Link, useLocation, useParams } from 'react-router'
 
 import { mobileSidebarScope } from './atom'
 
@@ -34,13 +32,14 @@ type LinkButtonProps = {
 }
 
 export const LinkButton: FC<LinkButtonProps> = ({ text, link }) => {
-  const path = useAsPath()
+  // Compare only the pathname, so that `/playground?expand=true` also marks the Playground link.
+  const { pathname } = useLocation()
   return (
     <Link
       to={link}
       className={clsx(
         'flex items-center justify-between gap-6',
-        path === link && 'text-nord-primary font-bold'
+        pathname === link && 'text-nord-primary font-bold'
       )}
     >
       <span className="text-sm">{text}</span>
