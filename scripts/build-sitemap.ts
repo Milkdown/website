@@ -1,10 +1,11 @@
 import { writeFileSync } from 'fs'
 import { join } from 'path'
+import { fileURLToPath } from 'url'
 
 import { blogConfig } from '../src/routes/blog-config'
 import { docConfig } from '../src/routes/doc-config'
 
-const ROOT = new URL('..', import.meta.url).pathname
+const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const SITE_URL = 'https://milkdown.dev'
 
 const docUrls = docConfig.flatMap(({ scope, items }) =>

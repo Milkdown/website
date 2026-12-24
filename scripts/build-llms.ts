@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
 import { dirname, join } from 'path'
+import { fileURLToPath } from 'url'
 
 import { blogConfig } from '../src/routes/blog-config'
 import {
@@ -11,7 +12,7 @@ import {
 } from '../src/routes/doc-config'
 import { toTitle } from '../src/utils/title'
 
-const ROOT = new URL('..', import.meta.url).pathname
+const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const DOCS_DIR = join(ROOT, 'docs')
 const PUBLIC_DIR = join(ROOT, 'public')
 const SITE_URL = 'https://milkdown.dev'

@@ -1,8 +1,9 @@
 import { execSync } from 'child_process'
 import { mkdirSync, existsSync } from 'fs'
 import { join } from 'path'
+import { fileURLToPath } from 'url'
 
-const __dirname = new URL('.', import.meta.url).pathname
+const __dirname = fileURLToPath(new URL('.', import.meta.url))
 
 const MILKDOWN_DIR = join(__dirname, '..', 'milkdown')
 const API_DIR = join(__dirname, '..', 'docs', 'api')
