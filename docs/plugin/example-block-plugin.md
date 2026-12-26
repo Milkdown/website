@@ -42,9 +42,9 @@ Below we build a small **drag handle** that appears on hover and lets you drag-n
 
 ```ts
 import { Editor } from '@milkdown/kit/core'
+import type { Ctx } from '@milkdown/kit/ctx'
 import { commonmark } from '@milkdown/kit/preset/commonmark'
-import { block, blockPlugin } from '@milkdown/plugin-block'
-import { BlockProvider } from '@milkdown/plugin-block/block-provider' // path depending on bundler
+import { block, BlockProvider, blockSpec } from '@milkdown/plugin-block'
 
 // 1️⃣ Create DOM element for the handle
 const handle = document.createElement('div')
@@ -72,7 +72,7 @@ const provider = (ctx: Ctx) => {
 // 3️⃣ Wire provider to Milkdown
 const blockConfig = (ctx: Ctx) => {
   ctx.set(blockSpec.key, {
-    view: provider(ctx),
+    view: () => provider(ctx),
   })
 }
 
