@@ -95,6 +95,7 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
       defaultValue: text.current.value,
       features: {
         [Crepe.Feature.Mdx]: true,
+        [Crepe.Feature.Mermaid]: true,
       },
       featureConfigs: {
         [Crepe.Feature.Mdx]: {

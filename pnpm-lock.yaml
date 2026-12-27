@@ -225,14 +225,14 @@ importers:
         specifier: ^1.2.1
         version: 1.2.3
       '@milkdown/crepe':
-        specifier: 7.27.0
-        version: 7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(prosemirror-model@1.25.4)(prosemirror-state@1.4.4)(prosemirror-view@1.41.8)(supports-color@10.2.2)(typescript@7.1.2)
+        specifier: 7.28.0
+        version: 7.28.0(c0d3e8ab0799402fcbeb26053943ed89)
       '@milkdown/kit':
-        specifier: 7.27.0
-        version: 7.27.0(@codemirror/language@6.12.3)(@codemirror/state@6.6.0)(@codemirror/view@6.42.1)(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.1.2)
+        specifier: 7.28.0
+        version: 7.28.0(@codemirror/language@6.12.3)(@codemirror/state@6.6.0)(@codemirror/view@6.42.1)(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.1.2)
       '@milkdown/react':
-        specifier: 7.27.0
-        version: 7.27.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)
+        specifier: 7.28.0
+        version: 7.28.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)
       '@prosemirror-adapter/react':
         specifier: ^0.5.0
         version: 0.5.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1574,6 +1574,9 @@ packages:
   '@lezer/highlight@1.2.3':
     resolution: {integrity: sha512-qXdH7UqTvGfdVBINrgKhDsVTJTxactNNxLk7+UMwZhU13lMHaOBlJe9Vqp907ya56Y3+ed2tlqzys7jDkTmW0g==}
 
+  '@lezer/highlight@1.2.5':
+    resolution: {integrity: sha512-O1GMVKgtf5YspFaRzpmqkVgMtIk2HG9uMAbH6wdAIdNh3TVzCsch/+cRi+6l2//UGDKe6NB9BW3cvuR5ezMQ0w==}
+
   '@lezer/html@1.3.13':
     resolution: {integrity: sha512-oI7n6NJml729m7pjm9lvLvmXbdoMoi2f+1pwSDJkl9d68zGr7a9Btz8NdHTGQZtW2DA25ybeuv/SyDb9D5tseg==}
 
@@ -1613,90 +1616,451 @@ packages:
   '@marijn/find-cluster-break@1.0.2':
     resolution: {integrity: sha512-l0h88YhZFyKdXIFNfSWpyjStDjGHwZ/U7iobcK1cQQD8sejsONdQtTVU+1wVN1PBw40PiiHB1vA5S7VTfQiP9g==}
 
-  '@milkdown/components@7.27.0':
-    resolution: {integrity: sha512-hVq/weGSFBhC/FsolX/XLxxywvuU9Swk4pRgdWkLQkkbZP9zmm7clVmcsh4EM8Bp54USY3uvyzDMOTWKuRMOLg==}
+  '@mermaid-js/core@13.0.0':
+    resolution: {integrity: sha512-JRZ3X1hfxN/WOmtM+7eAAFoqOmnPWjti4i6O7csP7YVSVtwETZFMHdtj7uZ+sP1AqbOElO9cPCCPMdF6NZmjmQ==}
+    engines: {node: '>=20'}
+
+  '@mermaid-js/diagram-agentflow@13.0.0':
+    resolution: {integrity: sha512-VG1/bHnw57sURbtGDiVBk7jRIGSLa+rqNQ+xzG5rVt2nO7ZtSDkMvBnayiM+majelac64myn5vACA0XuFqKaBQ==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-architecture@13.0.0':
+    resolution: {integrity: sha512-VPQFovSW4MgiHcidN6uhEWONB4Ktsvn459R1CJMqJWRLM+FQr+d+7OvRgIcPShMOfHAJkyIrw608mHcbs1qxWQ==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-block@13.0.0':
+    resolution: {integrity: sha512-8982stb8Ibd4x4Vdj/31pqqYzfDMSuZu+hAkvMKEEXklnnpjByE1xHXDt3fGP3TiBgLj/DI9EWHslcBZlOPqmQ==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-c4@13.0.0':
+    resolution: {integrity: sha512-2ArjNS08pQ7qO1pKZY0gRZz18BWDOHfeb8gDAZr5pJdG0PUJVhrx0n5db7n3vCLSfXV+phz+xN4ifdcT4gvt9Q==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-class@13.0.0':
+    resolution: {integrity: sha512-69senhdGf7ReXIsk4Bg0lwmUOn/RhJvAUbe65zWPGJR5O6AtEXxNpzKDMjoSUBLnBZonyNmaNqKX3lhqYjPPdg==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-cynefin@13.0.0':
+    resolution: {integrity: sha512-/jkXjEbpFX+Om2Tk8Jd33RA807+D4KQiTctcPzuoxySWWO126u/Qhi0eZnJLCCqD8C1r+mjEZrnSBG9zgRmeOg==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-er@13.0.0':
+    resolution: {integrity: sha512-4nQNNNWExbCz21m/kZedF1HFGoVDDJplagk4bX7WEDbcaClT04fiLoS4FbZabluv14dfdcmNoNE/dsSs/aMBLA==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-eventmodeling@13.0.0':
+    resolution: {integrity: sha512-cnh48se4SUUuhbV1m6lNo5p2TQRftc18lkA9S/SYZ0pxjzJasg9YwgIpE9/5vz0v7lgGSx1oc5hfZ1s/PXLICg==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-flowchart@13.0.0':
+    resolution: {integrity: sha512-w9WS/LHDkrxhhnjBHGH7uXi5yt6xu1KYg00HqC6O67mJxYKLmkI1Fc6z2eScwRQ4Sbx3BC0aYy9X8UzdSkjA2w==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-gantt@13.0.0':
+    resolution: {integrity: sha512-1uRFgbc6Abu6dMt4B+BYI8sDFWq07oiAW5U7HWWXkLFyxsyx2CPGv8Zwjk0C005q7uhopZAhZ5zRZq+ExPxaIw==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-gitgraph@13.0.0':
+    resolution: {integrity: sha512-S44+v3HktyJaQo3zU1etT3cpoRNtVL3a4n9NrnxfR8nfwJbHGAGDBqkhmhbkzoXE67yaKBoxNV1vnITRHNygBA==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-info@13.0.0':
+    resolution: {integrity: sha512-QR67gGExsvj51M4pvo1Sk3hUxIqBPhvKZsP0IF/GP3uHV7raCd/VjAiXO4/GerCG6aIsYVcJ4bAw4DesvYSfrg==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-ishikawa@13.0.0':
+    resolution: {integrity: sha512-vbwi0YLhxnrIXPoSh02OtTW4QXWbIgfAO1iipZjo9UmRgNHsSbZtu4tgbiC92accxDHGCFcc1HaxTaEiFO6ToQ==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-journey@13.0.0':
+    resolution: {integrity: sha512-8nVCp5KQOnLeymdZX6spnVrYTqJm4rzHu2HuE4lyUTVelHgUa7fEfjpqjM5uRkJRuO30E86/aajOqyhc+GfJXA==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-json@13.0.0':
+    resolution: {integrity: sha512-+J/08H4UMDO/a4qNVfCepXCdl6dxHQ6ldV0wy8lXLcWHCa/9C/ulVUDQFGDi8Y3bLeXPfG9HwJqYO257Imi8OQ==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-kanban@13.0.0':
+    resolution: {integrity: sha512-F3xNKOYjjhYDxctTyZf+ZxIeCUZmj8MJLKTVXYToYQq88pn5dR2wkNSu9Ac5cjRpx2y+8ZoWVowsNKhZ2Jdqtw==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-mindmap@13.0.0':
+    resolution: {integrity: sha512-+MJvxCAohHaWkibKMX8HlGOKQeEFC+W+PNt9kZMpBDgTdViKsWDca7UW+DcayMKzMDl3BA24H7h+d9N6mjXXig==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-packet@13.0.0':
+    resolution: {integrity: sha512-4L869lldKV6UGv60Thte7qa0iTdQbWAAq5C3kZ6uAY9ulld+uls1mTrgwsQ/Hpw5V9FqT1ZahXpDcOvys3Jnyw==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-pie@13.0.0':
+    resolution: {integrity: sha512-K8uqH00Mkz/yCyiYNxjiLQmsA+icwaCdo9RJ1x2kUpQ6+ukrSaAkA6kVinIOp22nY+HZt9w46imiHFloPZZRgA==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-quadrant@13.0.0':
+    resolution: {integrity: sha512-ps7atUgZWlcdkd/SLEDnnlF9SE/FhZx8jbvI2cWgR5MhQaUI4YE0uWvO+Cm0jiRHtHlraKXmWs3lP8Q+2wfB6A==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-radar@13.0.0':
+    resolution: {integrity: sha512-v83gOEn7wv7Z2vDtsDUNqQcqwTr9TSJ7bXk0IyfUeLm1exD5f+rrHn5sZpDzQA6hh+QoMGaGTc6a8C5xveYHlw==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-railroad@13.0.0':
+    resolution: {integrity: sha512-we2/EMdi/Ao+ov5dAwDnegiM118wfZYcNsX3Q+Rld70Zdimmn1xeB+axc/Uh8ayXXHNA5RjncEa8SYLlgQ4xMw==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-requirement@13.0.0':
+    resolution: {integrity: sha512-RcxYUR+dGNsHse0LPlsM0GTYaBFblx7H5joUyXPUVfnPZiGpFqnKjDUtYR9SLS+wh6omMyVQ1D6Frmkoq/EnAA==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-sankey@13.0.0':
+    resolution: {integrity: sha512-6EKDLzq0PS1g1p83hFP1qsj6cJcfDjBt9/8oCKd39EILRYjU4ds0pFe3+9R6ATOihHWcicuT5XaVbb+lI0rXQQ==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-sequence@13.0.0':
+    resolution: {integrity: sha512-M+GgSP2efDB7lbpQ16//KxcPsq8JgTkVyxLd7vF1yeKP/nzhyyvHOsL8ABNqe0lXCfPtR+pA5dNPoFcTUhM34A==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-state@13.0.0':
+    resolution: {integrity: sha512-1JFEZv13FoWX8jjaD/bSvYpAsjFHMM3NwxHMMX0PqPEePjJw04Te8J3xSnUsUwaeZrNKuS/S31rnG+0wLOHnGw==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-timeline@13.0.0':
+    resolution: {integrity: sha512-ie8SauXukA33QkOn1ZIm0/D42quyz9QxDnrjcALFBWsD8os+G8N+GPRfOSWrR123V+cj+h75eF4GDsc0OVOoug==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-treemap@13.0.0':
+    resolution: {integrity: sha512-sBQfJI62PLm0ch2BOToOtD01BkhZmsJ4ONU2SVaaWUvdOcKQWxNjH0B46s+WElpFPsX/6HJpbyOhbQEHqFgfKQ==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-treeview@13.0.0':
+    resolution: {integrity: sha512-eAPU1msYZA7xY8yETt2L6Yr2SmvPzl4a/Z5St5EXl0PeZL8zLugfeJqs79KABJgG+ckxgA8/jFb5pOUyOm97Kw==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-usecase@13.0.0':
+    resolution: {integrity: sha512-zNvVG8Mde/ju19umDJfk/RnkpcZO6kFjiVhXL+rUGnS3fSS0urm0mbFMt62PhxBXft3C9J/EHZvkTj74prmJ9g==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-venn@13.0.0':
+    resolution: {integrity: sha512-cCjSjacDeYAnuODI7XBsevICwUzrfnjM4SzJ8EHIT5MJNMoFan4YiXfMgKVjbTVrwZ9Ydld4Tqg3zwb77Z8dEw==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-wardley@13.0.0':
+    resolution: {integrity: sha512-oSykiiPJY12mxHzbge7KhW50ca+DDqEucRNJBSLLd6E3R5zlCwR0Aou7x7KUupxMi0vto0Tw3vyoUq5rr91Eww==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-xychart@13.0.0':
+    resolution: {integrity: sha512-VkPxejTHsdFgZhtLg5rG9Oj4tWUtlBeBe1AN+vVYp9SbpEytLOqyje//BYQvUTejA/AEEDElctpWjN3Bw0SVpw==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/diagram-zenuml@13.0.0':
+    resolution: {integrity: sha512-0IxyAIHM9t1TWwAvrkkSeh1w5YJ092sC4TvZRyHOJ9y3EisppanOUe+w96gr4FquUCyAXLFQ1ZTQmz8hTkkjnA==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0
+
+  '@mermaid-js/language-service@13.0.0':
+    resolution: {integrity: sha512-TVkrU3reCw63O82xaYTSdW8L55yj4ro7G7r2miX4W+zK9okNh+2RmFL4zUg4nGpjUtwsya3jMwiZy9lBRgQfkQ==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/diagram-agentflow': 13.0.0
+      '@mermaid-js/diagram-architecture': 13.0.0
+      '@mermaid-js/diagram-block': 13.0.0
+      '@mermaid-js/diagram-c4': 13.0.0
+      '@mermaid-js/diagram-class': 13.0.0
+      '@mermaid-js/diagram-cynefin': 13.0.0
+      '@mermaid-js/diagram-er': 13.0.0
+      '@mermaid-js/diagram-eventmodeling': 13.0.0
+      '@mermaid-js/diagram-flowchart': 13.0.0
+      '@mermaid-js/diagram-gantt': 13.0.0
+      '@mermaid-js/diagram-gitgraph': 13.0.0
+      '@mermaid-js/diagram-info': 13.0.0
+      '@mermaid-js/diagram-ishikawa': 13.0.0
+      '@mermaid-js/diagram-journey': 13.0.0
+      '@mermaid-js/diagram-json': 13.0.0
+      '@mermaid-js/diagram-kanban': 13.0.0
+      '@mermaid-js/diagram-mindmap': 13.0.0
+      '@mermaid-js/diagram-packet': 13.0.0
+      '@mermaid-js/diagram-pie': 13.0.0
+      '@mermaid-js/diagram-quadrant': 13.0.0
+      '@mermaid-js/diagram-radar': 13.0.0
+      '@mermaid-js/diagram-railroad': 13.0.0
+      '@mermaid-js/diagram-requirement': 13.0.0
+      '@mermaid-js/diagram-sankey': 13.0.0
+      '@mermaid-js/diagram-sequence': 13.0.0
+      '@mermaid-js/diagram-state': 13.0.0
+      '@mermaid-js/diagram-timeline': 13.0.0
+      '@mermaid-js/diagram-treemap': 13.0.0
+      '@mermaid-js/diagram-treeview': 13.0.0
+      '@mermaid-js/diagram-usecase': 13.0.0
+      '@mermaid-js/diagram-venn': 13.0.0
+      '@mermaid-js/diagram-wardley': 13.0.0
+      '@mermaid-js/diagram-xychart': 13.0.0
+    peerDependenciesMeta:
+      '@mermaid-js/diagram-agentflow':
+        optional: true
+      '@mermaid-js/diagram-architecture':
+        optional: true
+      '@mermaid-js/diagram-block':
+        optional: true
+      '@mermaid-js/diagram-c4':
+        optional: true
+      '@mermaid-js/diagram-class':
+        optional: true
+      '@mermaid-js/diagram-cynefin':
+        optional: true
+      '@mermaid-js/diagram-er':
+        optional: true
+      '@mermaid-js/diagram-eventmodeling':
+        optional: true
+      '@mermaid-js/diagram-flowchart':
+        optional: true
+      '@mermaid-js/diagram-gantt':
+        optional: true
+      '@mermaid-js/diagram-gitgraph':
+        optional: true
+      '@mermaid-js/diagram-info':
+        optional: true
+      '@mermaid-js/diagram-ishikawa':
+        optional: true
+      '@mermaid-js/diagram-journey':
+        optional: true
+      '@mermaid-js/diagram-json':
+        optional: true
+      '@mermaid-js/diagram-kanban':
+        optional: true
+      '@mermaid-js/diagram-mindmap':
+        optional: true
+      '@mermaid-js/diagram-packet':
+        optional: true
+      '@mermaid-js/diagram-pie':
+        optional: true
+      '@mermaid-js/diagram-quadrant':
+        optional: true
+      '@mermaid-js/diagram-radar':
+        optional: true
+      '@mermaid-js/diagram-railroad':
+        optional: true
+      '@mermaid-js/diagram-requirement':
+        optional: true
+      '@mermaid-js/diagram-sankey':
+        optional: true
+      '@mermaid-js/diagram-sequence':
+        optional: true
+      '@mermaid-js/diagram-state':
+        optional: true
+      '@mermaid-js/diagram-timeline':
+        optional: true
+      '@mermaid-js/diagram-treemap':
+        optional: true
+      '@mermaid-js/diagram-treeview':
+        optional: true
+      '@mermaid-js/diagram-usecase':
+        optional: true
+      '@mermaid-js/diagram-venn':
+        optional: true
+      '@mermaid-js/diagram-wardley':
+        optional: true
+      '@mermaid-js/diagram-xychart':
+        optional: true
+
+  '@mermaid-js/mermaid-base@13.0.0':
+    resolution: {integrity: sha512-PwJMOTxGztNyocJeGWtWVtny3xnPdWjFK74q+LKk8zOWjjD0n10R00TStRT2AM+Bb9bieRM6axzNrioW/1Yi8A==}
+    engines: {node: '>=20'}
+
+  '@mermaid-js/shared@13.0.0':
+    resolution: {integrity: sha512-6joIC1KFJ4v2GaAFG72ypXk5Ja5oH/HwN51gY7H28+gCb7ZRg91Z7cPDrW0e8QTSsOjXIEMkzDw4vtg1mNm8CQ==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@mermaid-js/core': 13.0.0
+
+  '@milkdown/components@7.28.0':
+    resolution: {integrity: sha512-i92SL9werSPxPs/ziKiF838SW8Odd3ftljW3777UVFjIuhleBEu2UaQYJ4akdTNLrISgHr0Sezfg03cwQ3jWKQ==}
     peerDependencies:
       '@codemirror/language': ^6
       '@codemirror/state': ^6
       '@codemirror/view': ^6
 
-  '@milkdown/core@7.27.0':
-    resolution: {integrity: sha512-Y25bRaqujX5lPGyg/UaGixM+HEW7bXnUX8CeXtf1eNv/KjuC8rByw9oJTpwIV33vHfZh69PJ2039KOdbXfTt2g==}
+  '@milkdown/core@7.28.0':
+    resolution: {integrity: sha512-AFdCTfiKhyFXS0qkkSEOcoT4Qfksg4LyjgUbLeAJabgG4YMUoyBpARBiBf9zF9ifCPxLAL6ECNF1ZAQxZgwH3Q==}
 
-  '@milkdown/crepe@7.27.0':
-    resolution: {integrity: sha512-mu7+vebe4K8OLVeOXiJYHXmJhpEcMNcj2/914oNrC7ueyKSw4px5XWgBbDAXKYc+pHk3LaF4nfvd9AeoDfQCjg==}
+  '@milkdown/crepe@7.28.0':
+    resolution: {integrity: sha512-HgVJQmT2VU6TueZGKidXgQ8vj835nBnwwVflroj3RnIhjXpYt5PO9GwR0/ozr0lxyhFXMcQchLZEkX2tDqGKjA==}
 
-  '@milkdown/ctx@7.27.0':
-    resolution: {integrity: sha512-tZebJtQueAbU8YqcgUZjPqZjuup0VvL4Gspdnxnd8tmOQxOuV/jVP7nCAN7QdVVVGzkrIdjYnAXT6klBDZ3Avg==}
+  '@milkdown/ctx@7.28.0':
+    resolution: {integrity: sha512-c7K2T7EHENyiuqhZb9ySEIOIZrrEb96y0hY7qkpBxlRLZfiAGdiQ63qLZqdBYJhEeCBAeGsnQ7j7gEuwKofcnw==}
 
-  '@milkdown/exception@7.27.0':
-    resolution: {integrity: sha512-NGCGVcG6hD2GyYi0eUCRAtrBk+9Kq3LtTgLGfa89gurqMCJn5a5+MWwFcbEzbQo20i48xeYaLgxxXRHZVLdSdg==}
+  '@milkdown/exception@7.28.0':
+    resolution: {integrity: sha512-vJBSskAnMwqHPveRYiTLccOPgXVYMxOTmlYQGIzyaWRjdfCLO+wHE7iof9IxJ7QC6y6lkoFuUl/lc0RfVSv1MQ==}
 
-  '@milkdown/kit@7.27.0':
-    resolution: {integrity: sha512-zVOVm4ZHlw0psNC1Hdj6cEnNCUShcb6rs27cjECOI/nuV+ehWYkz2HQyW7xLwZcT9XimoWhNba1UFkRvcxcTBA==}
+  '@milkdown/kit@7.28.0':
+    resolution: {integrity: sha512-CcA6+cZDYaksBRRbdSWrK2vqq/UZI5m3+ZnZC+iK7qMJ4NJWu8cdbtsmmJSeoAV4GUPvoGrNl0KHZBslk6/OKQ==}
 
-  '@milkdown/plugin-block@7.27.0':
-    resolution: {integrity: sha512-tKokfaAg3oLsPmyiezFAdvhciED2RWrnV9BJ2hEc8s2Br488zx7eOjhkAYVQCr6j9RGN2li/XeK+DSHiXnvRjw==}
+  '@milkdown/plugin-agent@7.28.0':
+    resolution: {integrity: sha512-HXue/m8JUn+8Yu7/C79wPWF0ohnxvkEqZdfCVqtVfq3Xd4+tsLYBpDoWsS2KiyUklnD+VgS9jAEo++6PYruVlQ==}
 
-  '@milkdown/plugin-clipboard@7.27.0':
-    resolution: {integrity: sha512-0V+uOhqtb02hbgB09MRdUNPdy1OoMV6WcaG29kn1sBuISlLDdITGt0P0eEnH03Ms6F06KdCgj/MU08LnTZAEmw==}
+  '@milkdown/plugin-block@7.28.0':
+    resolution: {integrity: sha512-l0ApuYdX3CkqBhT4/CnXQ6d+/M8Gyjr+fPMlVdj94eOm5dUr1h98K6u57Nij6FV3k7G3cbsA+dwPejtgiDTZGg==}
 
-  '@milkdown/plugin-cursor@7.27.0':
-    resolution: {integrity: sha512-+AXtCtI7aQpEuDi0TLK+8j1zbT3vy9zAqGLBXgYaDIF/+Ib/CO0eNd6fDSOQKh0Cib2v+/8GNBzGOcj5ZPsfFA==}
+  '@milkdown/plugin-clipboard@7.28.0':
+    resolution: {integrity: sha512-lLW4poTOVMn+BVqjn0ymKyCtAisD9f7z+GN7c6ZjwQ6EyX11Lke4crs//Aah3TY+o/Bm0SFpMI+hRKSF+eOfdA==}
 
-  '@milkdown/plugin-diff@7.27.0':
-    resolution: {integrity: sha512-kO7lIzcRkjsOAfYLrkcLnKDtpXeOxwT9Y7ZE3BOJCOEuwsWBh5qp+qKz/aiqNhELuvLyVHi072e/9AYdFpZB6g==}
+  '@milkdown/plugin-cursor@7.28.0':
+    resolution: {integrity: sha512-zyfNzvRyVJe5qfIVBxJ80fuD/sQc93iwPTwdes5ZQSrcBrShrIKDoa7WsnpDEj6l9q83xX3K8QkWogMO4D7m7A==}
 
-  '@milkdown/plugin-frontmatter@7.27.0':
-    resolution: {integrity: sha512-1LC37+17qL/edh2AzjrJVpLWU8vQ0GRC4Pp4Tf7kC1luuIFD2pVmREEaB73H5ToAdn/A9LullmRJO7Mjy5HmCw==}
+  '@milkdown/plugin-diff@7.28.0':
+    resolution: {integrity: sha512-O0YTvCumMC0kWBUFKPP7CSyFkqEAcIueNwUDRZYSQTqHjbeen8Xg3iK05ujucWyh6eUVfHKCV1AOlMyNGu4tZA==}
 
-  '@milkdown/plugin-history@7.27.0':
-    resolution: {integrity: sha512-e10seZ1Uwx/9jrqwSOJfXJBaJ5lHnUlKYILBi5OVDQz3aiOdqsESCbKBSZfC/BwLvPK9pxAX5RLL1PA7MTilrA==}
+  '@milkdown/plugin-frontmatter@7.28.0':
+    resolution: {integrity: sha512-wJ0sV3+auDvg7/74lG/gEpaYEIg7ZZzpSh0UqYQ/UubtLSPbDZkI8jd9m25YswT52K/dt+L8/xBKCuOMHhlKyw==}
 
-  '@milkdown/plugin-indent@7.27.0':
-    resolution: {integrity: sha512-ymROJjwX0s+9QliLhxYsD4yO1AJfSuQ9w035k3P1X7HNavK55d0fTHHq4NkDGJXiGkZskbedgX2P9/ugF+6vGw==}
+  '@milkdown/plugin-history@7.28.0':
+    resolution: {integrity: sha512-Fz97Il6IkAvbOy/pqalsXHsm+vFHbR8i1D/c2gMRzpnDmTdzyxFf9X5PVe3SLMFg+uHDOUT3q6rfL7HvydXLVw==}
 
-  '@milkdown/plugin-listener@7.27.0':
-    resolution: {integrity: sha512-ntnR/3TshJ+aZBrxxFHEvv3aFJeHC8MNyPNIa9SetQvtft7CvkDdBzw00YfHW2+pm7mIKCPAO5yjieu3yMvw9Q==}
+  '@milkdown/plugin-indent@7.28.0':
+    resolution: {integrity: sha512-+WVAdOCz2zcgvMP4qaBVg1hhEKzhb3bdHwkPUB9dPZk3xgKX4PQ4fwomUmdKLRYg9LLC61kg7pryNuhSmbX8AA==}
 
-  '@milkdown/plugin-mdx@7.27.0':
-    resolution: {integrity: sha512-lW1GpaMlssDd4gFUIqom2y7zvXCAixxvPaIXhOxoWwLI+1pAdWZnbXA/usxEt+F5LDdoyNT+cecRFUlZw/Vafw==}
+  '@milkdown/plugin-listener@7.28.0':
+    resolution: {integrity: sha512-vH2xEvPZHBHPNLiAHmL/3YIREAGucrn4veejRtneA4siIEGFHTznx69KePHr6zddQvcoF83+VkDD34k6rkc6fQ==}
 
-  '@milkdown/plugin-slash@7.27.0':
-    resolution: {integrity: sha512-9D3mZh7MvpnyOHe3fFFm8KcueuHpGxOTzUGvamDRe4EteJ00sItuWN/2G7YPt38V3H/Pdzj/e3rMmywNWv8QZA==}
+  '@milkdown/plugin-mdx@7.28.0':
+    resolution: {integrity: sha512-dUJQzrThC6CuEIymLKdkANAJlVzP159dEAEWQi59J5HhL+lYY1NAKR+Amt+bd4k4M4PPKKdRDVOyrBwNr3hqnw==}
 
-  '@milkdown/plugin-streaming@7.27.0':
-    resolution: {integrity: sha512-TM0sHhhqJbN5fzTxGbRe1/KayLrG66nsETKn2UYMzsWSEEyN7Kc4Tq1C9+oLtAmn3HZzFOUshRbcUL/xVKU1SA==}
+  '@milkdown/plugin-slash@7.28.0':
+    resolution: {integrity: sha512-/p981i83AHQgLS8s4SWlfznPFXlIVRhFwV4XwIVzHo1cghutl7irwW+UFzB7Oc1F6GX6YF7q0REDhCYA1humjw==}
 
-  '@milkdown/plugin-tooltip@7.27.0':
-    resolution: {integrity: sha512-sFt0vpjtq310NCf9tI3Lgluh9lR7gorAN7G4ZN6nIFVFuXZxS7ORJ7ZO6V7x34y30bbT/zHLdBEZY3GuOzQrzA==}
+  '@milkdown/plugin-streaming@7.28.0':
+    resolution: {integrity: sha512-713K4Fqwox/M24UJfL0Ay0WIWttsgqokNo5BXdNPgG1jlLleCs2dEWhjxYGAgdtGnl5ojdeRqWB4iNpqgQC2aw==}
 
-  '@milkdown/plugin-trailing@7.27.0':
-    resolution: {integrity: sha512-nK2HH74qYJP/7j6NQ/KpHGcfdWwRe0LQ+i/p6oaR2aPDjwUO2ASHNMVVt7PAq959pZwbAdY4jOMU9fiBPJoXgA==}
+  '@milkdown/plugin-tooltip@7.28.0':
+    resolution: {integrity: sha512-6YHLPsF5qFThBSgae6jYqhWfg+eewpPqX/xjjsyTmZKbaEnGZ8OXMyNWOvr+18xCnzC+R5yyGvhDkk+MtSx53g==}
 
-  '@milkdown/plugin-upload@7.27.0':
-    resolution: {integrity: sha512-VE+TZXG3iv0ZPFU4Z7gDG68JuCsdFVJi8e3MlcGOMRTIKYgKS1chr+465+MpMsrFYBqr99JvMMRQ4VR/IwHjqQ==}
+  '@milkdown/plugin-trailing@7.28.0':
+    resolution: {integrity: sha512-oeP5k1y8MDxTyNumfAJprZvOleTddhsqN/4rkdZma+JgksYuRcCgb8xfR3Ac19VrG5b5bkwF+E83h4IfeeOvOw==}
 
-  '@milkdown/preset-commonmark@7.27.0':
-    resolution: {integrity: sha512-uHQokJVvLqf2WD5mfusADvroFaJL9H4YGWngha6qJ5SSVmsJCJVz4VRItsmu2EVktMZwQ+oB8AhnTLDkS/1WNw==}
+  '@milkdown/plugin-upload@7.28.0':
+    resolution: {integrity: sha512-eOQSqJwZIwyoj/lp0zN5zfDoPxa2gr3vmWhJdWJd6xpYgyqZoYohj0NZ0EcCrrDZ5Pb1cYPiCXPCGzYoKDJ1gw==}
 
-  '@milkdown/preset-gfm@7.27.0':
-    resolution: {integrity: sha512-1xFGeD75d5RE5DGlxH8ZjVUswNSZtskO7ogp98hQLdil/pbGX7OeP49YB/zps9ZMGx/gFaQ/yT8Ps+RY8Vs0dg==}
+  '@milkdown/preset-commonmark@7.28.0':
+    resolution: {integrity: sha512-t5A6Q/pTf5GYTKNcuEcqruejO4lj/CxJoE8a2hXkG24ytUhzEmpelSsCv1TwwCF9t/EZG5d2aL9AM9asWU5rBQ==}
 
-  '@milkdown/prose@7.27.0':
-    resolution: {integrity: sha512-rZYuU1i026VYwOpKDhi5w4TeQ4HB243yxHzc3aFI/RkkmPMfVg/uCv3PEQs1clAOI05v8pltRWnmEMdGWs0sCw==}
+  '@milkdown/preset-gfm@7.28.0':
+    resolution: {integrity: sha512-iw2tOShUcIb7s6um8C/Kf+dve1hDSTOLMiAzF97K3ia3m0qJMONztAlAn9EzQGn2ne4ZipezYSPVBevwcBdbTw==}
 
-  '@milkdown/react@7.27.0':
-    resolution: {integrity: sha512-ABK/NRUJbJx9zoiNOcGyVQZyeDXjCD5hglk7Xhhb3uE25fJCU2ySCxcj3S66jOcuevh7XAjcU1gus4J5/Q5LPw==}
+  '@milkdown/prose@7.28.0':
+    resolution: {integrity: sha512-PuTnUFGU9bnfBI/DvoGgOG8yB5+idcwM/QmMh5fz6T58/CZcGO1ut8oCg15IPBobkfZ0TDyCgC8KT17x3/sleA==}
+
+  '@milkdown/react@7.28.0':
+    resolution: {integrity: sha512-ZI0ekF97mIdWxi/wmWsZEoWxlR83ZO5mzdr0s21btI8hatIpmj/fXwueNuNnatBvTseyG2UEzAm+FAa5VcJc/w==}
     peerDependencies:
       react: '>=18'
       react-dom: '>=18'
 
-  '@milkdown/transformer@7.27.0':
-    resolution: {integrity: sha512-nMBeIurDrK74VUYACmWM1YnmyA96vjOlc20To/kmDccwbXRsbnpbtq+QUUFJjVEStMPq5PndeX35H/ddaBkwwg==}
+  '@milkdown/transformer@7.28.0':
+    resolution: {integrity: sha512-+VDaR3+6cI5V64hhoRvsO11Qa18CkiKfxKoYEezLC12ZwvJAYr3kVPGRQas4Ff8H5+aEAbzi8Fv1zJc79zCZHA==}
 
-  '@milkdown/utils@7.27.0':
-    resolution: {integrity: sha512-5dpFkUGkSP18wArFLO3tcJiYwc3LKZez8OTpKsRVvCz1p7a3YYjitc4S0EDpiTEWwiWTUM4nvVxRxJRAvYgaaA==}
+  '@milkdown/utils@7.28.0':
+    resolution: {integrity: sha512-jIfJ3KHYSsnuFYWm+s4MmIDKIk7CKCoDeWoe0oAA81EtcfUtIxfRqEln2rytBb2UXORtrJXuij7fL54nTzzevw==}
 
   '@ocavue/utils@1.6.0':
     resolution: {integrity: sha512-8W3q1hxx9qFdrYgPtbElllG/tqYkO/dMhlRUiqasO0SuDFTj78azSQjhIrBTFWxlBPPsSZN6zXYHmb3RwN2Jtg==}
@@ -3989,6 +4353,11 @@ packages:
 
   mdast-util-to-string@4.0.0:
     resolution: {integrity: sha512-0H44vDimn51F0YwvxSJSm0eCDOJTRlmN0R1yBh4HLj9wiV1Dn0QoXGbvFAWj2hSItVTlCmBF1hqKlIyUBVFLPg==}
+
+  mermaid@13.0.0:
+    resolution: {integrity: sha512-0Uk8PJOpT+swi1Pl+tuja0rpeBFNpC8KXNQwFqyBvggxR3ywmM6fA4JJDSJCTjFvPHSjlly7dsuedjHZR4GGIQ==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   micromark-core-commonmark@2.0.3:
     resolution: {integrity: sha512-RDBrHEMSxVFLg6xvnXmb1Ayr2WzLAWjeSATAoxwKYJV94TeNavgoIdA0a9ytzDSVzBy2YKFK+emCPOEibLeCrg==}
@@ -6345,6 +6714,10 @@ snapshots:
     dependencies:
       '@lezer/common': 1.5.2
 
+  '@lezer/highlight@1.2.5':
+    dependencies:
+      '@lezer/common': 1.5.2
+
   '@lezer/html@1.3.13':
     dependencies:
       '@lezer/common': 1.5.2
@@ -6416,22 +6789,240 @@ snapshots:
 
   '@marijn/find-cluster-break@1.0.2': {}
 
-  '@milkdown/components@7.27.0(@codemirror/language@6.12.3)(@codemirror/state@6.6.0)(@codemirror/view@6.42.1)(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.1.2)':
+  '@mermaid-js/core@13.0.0': {}
+
+  '@mermaid-js/diagram-agentflow@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-architecture@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-block@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-c4@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-class@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-cynefin@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-er@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-eventmodeling@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-flowchart@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-gantt@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-gitgraph@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-info@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-ishikawa@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-journey@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-json@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-kanban@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-mindmap@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-packet@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-pie@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-quadrant@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-radar@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-railroad@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-requirement@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-sankey@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-sequence@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-state@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-timeline@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-treemap@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-treeview@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-usecase@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-venn@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-wardley@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-xychart@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/diagram-zenuml@13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
+
+  '@mermaid-js/language-service@13.0.0(65c522e0eee7448d46919b2107d3aabd)':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+    optionalDependencies:
+      '@mermaid-js/diagram-agentflow': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-architecture': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-block': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-c4': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-class': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-cynefin': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-er': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-eventmodeling': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-flowchart': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-gantt': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-gitgraph': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-info': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-ishikawa': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-journey': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-json': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-kanban': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-mindmap': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-packet': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-pie': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-quadrant': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-radar': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-railroad': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-requirement': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-sankey': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-sequence': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-state': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-timeline': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-treemap': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-treeview': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-usecase': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-venn': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-wardley': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-xychart': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+
+  '@mermaid-js/mermaid-base@13.0.0':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+
+  '@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0)':
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+
+  '@milkdown/components@7.28.0(@codemirror/language@6.12.3)(@codemirror/state@6.6.0)(@codemirror/view@6.42.1)(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.1.2)':
     dependencies:
       '@codemirror/language': 6.12.3
       '@codemirror/state': 6.6.0
       '@codemirror/view': 6.42.1
       '@floating-ui/dom': 1.7.6
-      '@milkdown/core': 7.27.0(supports-color@10.2.2)
-      '@milkdown/ctx': 7.27.0
-      '@milkdown/exception': 7.27.0
-      '@milkdown/plugin-diff': 7.27.0(supports-color@10.2.2)
-      '@milkdown/plugin-tooltip': 7.27.0(supports-color@10.2.2)
-      '@milkdown/preset-commonmark': 7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
-      '@milkdown/preset-gfm': 7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
-      '@milkdown/prose': 7.27.0
-      '@milkdown/transformer': 7.27.0(supports-color@10.2.2)
-      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+      '@milkdown/core': 7.28.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.28.0
+      '@milkdown/exception': 7.28.0
+      '@milkdown/plugin-diff': 7.28.0(supports-color@10.2.2)
+      '@milkdown/plugin-tooltip': 7.28.0(supports-color@10.2.2)
+      '@milkdown/preset-commonmark': 7.28.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
+      '@milkdown/preset-gfm': 7.28.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
+      '@milkdown/prose': 7.28.0
+      '@milkdown/transformer': 7.28.0(supports-color@10.2.2)
+      '@milkdown/utils': 7.28.0(supports-color@10.2.2)
       '@types/lodash-es': 4.17.12
       clsx: 2.1.1
       dompurify: 3.4.2
@@ -6446,19 +7037,19 @@ snapshots:
       - supports-color
       - typescript
 
-  '@milkdown/core@7.27.0(supports-color@10.2.2)':
+  '@milkdown/core@7.28.0(supports-color@10.2.2)':
     dependencies:
-      '@milkdown/ctx': 7.27.0
-      '@milkdown/exception': 7.27.0
-      '@milkdown/prose': 7.27.0
-      '@milkdown/transformer': 7.27.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.28.0
+      '@milkdown/exception': 7.28.0
+      '@milkdown/prose': 7.28.0
+      '@milkdown/transformer': 7.28.0(supports-color@10.2.2)
       remark-parse: 11.0.0(supports-color@10.2.2)
       remark-stringify: 11.0.0
       unified: 11.0.5
     transitivePeerDependencies:
       - supports-color
 
-  '@milkdown/crepe@7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(prosemirror-model@1.25.4)(prosemirror-state@1.4.4)(prosemirror-view@1.41.8)(supports-color@10.2.2)(typescript@7.1.2)':
+  '@milkdown/crepe@7.28.0(c0d3e8ab0799402fcbeb26053943ed89)':
     dependencies:
       '@codemirror/commands': 6.10.3
       '@codemirror/language': 6.12.3
@@ -6467,17 +7058,54 @@ snapshots:
       '@codemirror/theme-one-dark': 6.1.3
       '@codemirror/view': 6.42.1
       '@floating-ui/dom': 1.7.6
-      '@milkdown/kit': 7.27.0(@codemirror/language@6.12.3)(@codemirror/state@6.6.0)(@codemirror/view@6.42.1)(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.1.2)
+      '@lezer/highlight': 1.2.5
+      '@mermaid-js/language-service': 13.0.0(65c522e0eee7448d46919b2107d3aabd)
+      '@milkdown/kit': 7.28.0(@codemirror/language@6.12.3)(@codemirror/state@6.6.0)(@codemirror/view@6.42.1)(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.1.2)
       clsx: 2.1.1
       codemirror: 6.0.2
       dompurify: 3.4.2
       katex: 0.19.0
+      mermaid: 13.0.0
       prosemirror-virtual-cursor: 0.4.2(prosemirror-model@1.25.4)(prosemirror-state@1.4.4)(prosemirror-view@1.41.8)
       remark-math: 6.0.0(supports-color@10.2.2)
       unist-util-visit: 5.1.0
       vue: 3.5.34(typescript@7.1.2)
       yaml: 2.9.1
     transitivePeerDependencies:
+      - '@mermaid-js/core'
+      - '@mermaid-js/diagram-agentflow'
+      - '@mermaid-js/diagram-architecture'
+      - '@mermaid-js/diagram-block'
+      - '@mermaid-js/diagram-c4'
+      - '@mermaid-js/diagram-class'
+      - '@mermaid-js/diagram-cynefin'
+      - '@mermaid-js/diagram-er'
+      - '@mermaid-js/diagram-eventmodeling'
+      - '@mermaid-js/diagram-flowchart'
+      - '@mermaid-js/diagram-gantt'
+      - '@mermaid-js/diagram-gitgraph'
+      - '@mermaid-js/diagram-info'
+      - '@mermaid-js/diagram-ishikawa'
+      - '@mermaid-js/diagram-journey'
+      - '@mermaid-js/diagram-json'
+      - '@mermaid-js/diagram-kanban'
+      - '@mermaid-js/diagram-mindmap'
+      - '@mermaid-js/diagram-packet'
+      - '@mermaid-js/diagram-pie'
+      - '@mermaid-js/diagram-quadrant'
+      - '@mermaid-js/diagram-radar'
+      - '@mermaid-js/diagram-railroad'
+      - '@mermaid-js/diagram-requirement'
+      - '@mermaid-js/diagram-sankey'
+      - '@mermaid-js/diagram-sequence'
+      - '@mermaid-js/diagram-state'
+      - '@mermaid-js/diagram-timeline'
+      - '@mermaid-js/diagram-treemap'
+      - '@mermaid-js/diagram-treeview'
+      - '@mermaid-js/diagram-usecase'
+      - '@mermaid-js/diagram-venn'
+      - '@mermaid-js/diagram-wardley'
+      - '@mermaid-js/diagram-xychart'
       - '@types/mdast'
       - micromark
       - micromark-util-types
@@ -6487,37 +7115,38 @@ snapshots:
       - supports-color
       - typescript
 
-  '@milkdown/ctx@7.27.0':
+  '@milkdown/ctx@7.28.0':
     dependencies:
-      '@milkdown/exception': 7.27.0
+      '@milkdown/exception': 7.28.0
 
-  '@milkdown/exception@7.27.0': {}
+  '@milkdown/exception@7.28.0': {}
 
-  '@milkdown/kit@7.27.0(@codemirror/language@6.12.3)(@codemirror/state@6.6.0)(@codemirror/view@6.42.1)(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.1.2)':
+  '@milkdown/kit@7.28.0(@codemirror/language@6.12.3)(@codemirror/state@6.6.0)(@codemirror/view@6.42.1)(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.1.2)':
     dependencies:
-      '@milkdown/components': 7.27.0(@codemirror/language@6.12.3)(@codemirror/state@6.6.0)(@codemirror/view@6.42.1)(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.1.2)
-      '@milkdown/core': 7.27.0(supports-color@10.2.2)
-      '@milkdown/ctx': 7.27.0
-      '@milkdown/exception': 7.27.0
-      '@milkdown/plugin-block': 7.27.0(supports-color@10.2.2)
-      '@milkdown/plugin-clipboard': 7.27.0(supports-color@10.2.2)
-      '@milkdown/plugin-cursor': 7.27.0(supports-color@10.2.2)
-      '@milkdown/plugin-diff': 7.27.0(supports-color@10.2.2)
-      '@milkdown/plugin-frontmatter': 7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
-      '@milkdown/plugin-history': 7.27.0(supports-color@10.2.2)
-      '@milkdown/plugin-indent': 7.27.0(supports-color@10.2.2)
-      '@milkdown/plugin-listener': 7.27.0(supports-color@10.2.2)
-      '@milkdown/plugin-mdx': 7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
-      '@milkdown/plugin-slash': 7.27.0(supports-color@10.2.2)
-      '@milkdown/plugin-streaming': 7.27.0(supports-color@10.2.2)
-      '@milkdown/plugin-tooltip': 7.27.0(supports-color@10.2.2)
-      '@milkdown/plugin-trailing': 7.27.0(supports-color@10.2.2)
-      '@milkdown/plugin-upload': 7.27.0(supports-color@10.2.2)
-      '@milkdown/preset-commonmark': 7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
-      '@milkdown/preset-gfm': 7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
-      '@milkdown/prose': 7.27.0
-      '@milkdown/transformer': 7.27.0(supports-color@10.2.2)
-      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+      '@milkdown/components': 7.28.0(@codemirror/language@6.12.3)(@codemirror/state@6.6.0)(@codemirror/view@6.42.1)(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.1.2)
+      '@milkdown/core': 7.28.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.28.0
+      '@milkdown/exception': 7.28.0
+      '@milkdown/plugin-agent': 7.28.0(supports-color@10.2.2)
+      '@milkdown/plugin-block': 7.28.0(supports-color@10.2.2)
+      '@milkdown/plugin-clipboard': 7.28.0(supports-color@10.2.2)
+      '@milkdown/plugin-cursor': 7.28.0(supports-color@10.2.2)
+      '@milkdown/plugin-diff': 7.28.0(supports-color@10.2.2)
+      '@milkdown/plugin-frontmatter': 7.28.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
+      '@milkdown/plugin-history': 7.28.0(supports-color@10.2.2)
+      '@milkdown/plugin-indent': 7.28.0(supports-color@10.2.2)
+      '@milkdown/plugin-listener': 7.28.0(supports-color@10.2.2)
+      '@milkdown/plugin-mdx': 7.28.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
+      '@milkdown/plugin-slash': 7.28.0(supports-color@10.2.2)
+      '@milkdown/plugin-streaming': 7.28.0(supports-color@10.2.2)
+      '@milkdown/plugin-tooltip': 7.28.0(supports-color@10.2.2)
+      '@milkdown/plugin-trailing': 7.28.0(supports-color@10.2.2)
+      '@milkdown/plugin-upload': 7.28.0(supports-color@10.2.2)
+      '@milkdown/preset-commonmark': 7.28.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
+      '@milkdown/preset-gfm': 7.28.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
+      '@milkdown/prose': 7.28.0
+      '@milkdown/transformer': 7.28.0(supports-color@10.2.2)
+      '@milkdown/utils': 7.28.0(supports-color@10.2.2)
     transitivePeerDependencies:
       - '@codemirror/language'
       - '@codemirror/state'
@@ -6528,52 +7157,63 @@ snapshots:
       - supports-color
       - typescript
 
-  '@milkdown/plugin-block@7.27.0(supports-color@10.2.2)':
+  '@milkdown/plugin-agent@7.28.0(supports-color@10.2.2)':
+    dependencies:
+      '@milkdown/core': 7.28.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.28.0
+      '@milkdown/exception': 7.28.0
+      '@milkdown/plugin-diff': 7.28.0(supports-color@10.2.2)
+      '@milkdown/prose': 7.28.0
+      '@milkdown/utils': 7.28.0(supports-color@10.2.2)
+    transitivePeerDependencies:
+      - supports-color
+
+  '@milkdown/plugin-block@7.28.0(supports-color@10.2.2)':
     dependencies:
       '@floating-ui/dom': 1.7.6
-      '@milkdown/core': 7.27.0(supports-color@10.2.2)
-      '@milkdown/ctx': 7.27.0
-      '@milkdown/prose': 7.27.0
-      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+      '@milkdown/core': 7.28.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.28.0
+      '@milkdown/prose': 7.28.0
+      '@milkdown/utils': 7.28.0(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
-  '@milkdown/plugin-clipboard@7.27.0(supports-color@10.2.2)':
+  '@milkdown/plugin-clipboard@7.28.0(supports-color@10.2.2)':
     dependencies:
-      '@milkdown/core': 7.27.0(supports-color@10.2.2)
-      '@milkdown/ctx': 7.27.0
-      '@milkdown/prose': 7.27.0
-      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+      '@milkdown/core': 7.28.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.28.0
+      '@milkdown/prose': 7.28.0
+      '@milkdown/utils': 7.28.0(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
-  '@milkdown/plugin-cursor@7.27.0(supports-color@10.2.2)':
+  '@milkdown/plugin-cursor@7.28.0(supports-color@10.2.2)':
     dependencies:
-      '@milkdown/ctx': 7.27.0
-      '@milkdown/prose': 7.27.0
-      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.28.0
+      '@milkdown/prose': 7.28.0
+      '@milkdown/utils': 7.28.0(supports-color@10.2.2)
       prosemirror-drop-indicator: 0.1.3
     transitivePeerDependencies:
       - supports-color
 
-  '@milkdown/plugin-diff@7.27.0(supports-color@10.2.2)':
+  '@milkdown/plugin-diff@7.28.0(supports-color@10.2.2)':
     dependencies:
-      '@milkdown/core': 7.27.0(supports-color@10.2.2)
-      '@milkdown/ctx': 7.27.0
-      '@milkdown/prose': 7.27.0
-      '@milkdown/transformer': 7.27.0(supports-color@10.2.2)
-      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+      '@milkdown/core': 7.28.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.28.0
+      '@milkdown/prose': 7.28.0
+      '@milkdown/transformer': 7.28.0(supports-color@10.2.2)
+      '@milkdown/utils': 7.28.0(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
-  '@milkdown/plugin-frontmatter@7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@milkdown/plugin-frontmatter@7.28.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
-      '@milkdown/core': 7.27.0(supports-color@10.2.2)
-      '@milkdown/ctx': 7.27.0
-      '@milkdown/preset-commonmark': 7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
-      '@milkdown/prose': 7.27.0
-      '@milkdown/transformer': 7.27.0(supports-color@10.2.2)
-      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+      '@milkdown/core': 7.28.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.28.0
+      '@milkdown/preset-commonmark': 7.28.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
+      '@milkdown/prose': 7.28.0
+      '@milkdown/transformer': 7.28.0(supports-color@10.2.2)
+      '@milkdown/utils': 7.28.0(supports-color@10.2.2)
       micromark-extension-frontmatter: 2.0.0
       remark-frontmatter: 5.0.0(supports-color@10.2.2)
     transitivePeerDependencies:
@@ -6582,41 +7222,41 @@ snapshots:
       - micromark-util-types
       - supports-color
 
-  '@milkdown/plugin-history@7.27.0(supports-color@10.2.2)':
+  '@milkdown/plugin-history@7.28.0(supports-color@10.2.2)':
     dependencies:
-      '@milkdown/core': 7.27.0(supports-color@10.2.2)
-      '@milkdown/ctx': 7.27.0
-      '@milkdown/prose': 7.27.0
-      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+      '@milkdown/core': 7.28.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.28.0
+      '@milkdown/prose': 7.28.0
+      '@milkdown/utils': 7.28.0(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
-  '@milkdown/plugin-indent@7.27.0(supports-color@10.2.2)':
+  '@milkdown/plugin-indent@7.28.0(supports-color@10.2.2)':
     dependencies:
-      '@milkdown/ctx': 7.27.0
-      '@milkdown/prose': 7.27.0
-      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.28.0
+      '@milkdown/prose': 7.28.0
+      '@milkdown/utils': 7.28.0(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
-  '@milkdown/plugin-listener@7.27.0(supports-color@10.2.2)':
+  '@milkdown/plugin-listener@7.28.0(supports-color@10.2.2)':
     dependencies:
-      '@milkdown/core': 7.27.0(supports-color@10.2.2)
-      '@milkdown/ctx': 7.27.0
-      '@milkdown/prose': 7.27.0
+      '@milkdown/core': 7.28.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.28.0
+      '@milkdown/prose': 7.28.0
       '@types/lodash-es': 4.17.12
       lodash-es: 4.18.1
     transitivePeerDependencies:
       - supports-color
 
-  '@milkdown/plugin-mdx@7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@milkdown/plugin-mdx@7.28.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
-      '@milkdown/core': 7.27.0(supports-color@10.2.2)
-      '@milkdown/ctx': 7.27.0
-      '@milkdown/preset-commonmark': 7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
-      '@milkdown/prose': 7.27.0
-      '@milkdown/transformer': 7.27.0(supports-color@10.2.2)
-      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+      '@milkdown/core': 7.28.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.28.0
+      '@milkdown/preset-commonmark': 7.28.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
+      '@milkdown/prose': 7.28.0
+      '@milkdown/transformer': 7.28.0(supports-color@10.2.2)
+      '@milkdown/utils': 7.28.0(supports-color@10.2.2)
       remark-mdx: 3.1.1(supports-color@10.2.2)
       unist-util-visit-parents: 6.0.2
     transitivePeerDependencies:
@@ -6625,64 +7265,64 @@ snapshots:
       - micromark-util-types
       - supports-color
 
-  '@milkdown/plugin-slash@7.27.0(supports-color@10.2.2)':
+  '@milkdown/plugin-slash@7.28.0(supports-color@10.2.2)':
     dependencies:
       '@floating-ui/dom': 1.7.6
-      '@milkdown/ctx': 7.27.0
-      '@milkdown/prose': 7.27.0
-      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.28.0
+      '@milkdown/prose': 7.28.0
+      '@milkdown/utils': 7.28.0(supports-color@10.2.2)
       '@types/lodash-es': 4.17.12
       lodash-es: 4.18.1
     transitivePeerDependencies:
       - supports-color
 
-  '@milkdown/plugin-streaming@7.27.0(supports-color@10.2.2)':
+  '@milkdown/plugin-streaming@7.28.0(supports-color@10.2.2)':
     dependencies:
-      '@milkdown/core': 7.27.0(supports-color@10.2.2)
-      '@milkdown/ctx': 7.27.0
-      '@milkdown/plugin-diff': 7.27.0(supports-color@10.2.2)
-      '@milkdown/prose': 7.27.0
-      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+      '@milkdown/core': 7.28.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.28.0
+      '@milkdown/plugin-diff': 7.28.0(supports-color@10.2.2)
+      '@milkdown/prose': 7.28.0
+      '@milkdown/utils': 7.28.0(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
-  '@milkdown/plugin-tooltip@7.27.0(supports-color@10.2.2)':
+  '@milkdown/plugin-tooltip@7.28.0(supports-color@10.2.2)':
     dependencies:
       '@floating-ui/dom': 1.7.6
-      '@milkdown/ctx': 7.27.0
-      '@milkdown/prose': 7.27.0
-      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.28.0
+      '@milkdown/prose': 7.28.0
+      '@milkdown/utils': 7.28.0(supports-color@10.2.2)
       '@types/lodash-es': 4.17.12
       lodash-es: 4.18.1
     transitivePeerDependencies:
       - supports-color
 
-  '@milkdown/plugin-trailing@7.27.0(supports-color@10.2.2)':
+  '@milkdown/plugin-trailing@7.28.0(supports-color@10.2.2)':
     dependencies:
-      '@milkdown/ctx': 7.27.0
-      '@milkdown/prose': 7.27.0
-      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.28.0
+      '@milkdown/prose': 7.28.0
+      '@milkdown/utils': 7.28.0(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
-  '@milkdown/plugin-upload@7.27.0(supports-color@10.2.2)':
+  '@milkdown/plugin-upload@7.28.0(supports-color@10.2.2)':
     dependencies:
-      '@milkdown/core': 7.27.0(supports-color@10.2.2)
-      '@milkdown/ctx': 7.27.0
-      '@milkdown/exception': 7.27.0
-      '@milkdown/prose': 7.27.0
-      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+      '@milkdown/core': 7.28.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.28.0
+      '@milkdown/exception': 7.28.0
+      '@milkdown/prose': 7.28.0
+      '@milkdown/utils': 7.28.0(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
-  '@milkdown/preset-commonmark@7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@milkdown/preset-commonmark@7.28.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
-      '@milkdown/core': 7.27.0(supports-color@10.2.2)
-      '@milkdown/ctx': 7.27.0
-      '@milkdown/exception': 7.27.0
-      '@milkdown/prose': 7.27.0
-      '@milkdown/transformer': 7.27.0(supports-color@10.2.2)
-      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+      '@milkdown/core': 7.28.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.28.0
+      '@milkdown/exception': 7.28.0
+      '@milkdown/prose': 7.28.0
+      '@milkdown/transformer': 7.28.0(supports-color@10.2.2)
+      '@milkdown/utils': 7.28.0(supports-color@10.2.2)
       mdast-util-from-markdown: 2.0.3(supports-color@10.2.2)
       mdast-util-to-markdown: 2.2.6
       mdast-util-to-markdown-cjk-friendly: 1.0.2(@types/mdast@4.0.4)(micromark-util-types@2.0.2)
@@ -6696,15 +7336,15 @@ snapshots:
       - micromark-util-types
       - supports-color
 
-  '@milkdown/preset-gfm@7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@milkdown/preset-gfm@7.28.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
-      '@milkdown/core': 7.27.0(supports-color@10.2.2)
-      '@milkdown/ctx': 7.27.0
-      '@milkdown/exception': 7.27.0
-      '@milkdown/preset-commonmark': 7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
-      '@milkdown/prose': 7.27.0
-      '@milkdown/transformer': 7.27.0(supports-color@10.2.2)
-      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+      '@milkdown/core': 7.28.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.28.0
+      '@milkdown/exception': 7.28.0
+      '@milkdown/preset-commonmark': 7.28.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
+      '@milkdown/prose': 7.28.0
+      '@milkdown/transformer': 7.28.0(supports-color@10.2.2)
+      '@milkdown/utils': 7.28.0(supports-color@10.2.2)
       prosemirror-safari-ime-span: 1.0.2
       remark-gfm: 4.0.1(supports-color@10.2.2)
     transitivePeerDependencies:
@@ -6713,9 +7353,9 @@ snapshots:
       - micromark-util-types
       - supports-color
 
-  '@milkdown/prose@7.27.0':
+  '@milkdown/prose@7.28.0':
     dependencies:
-      '@milkdown/exception': 7.27.0
+      '@milkdown/exception': 7.28.0
       prosemirror-changeset: 2.4.1
       prosemirror-commands: 1.7.1
       prosemirror-dropcursor: 1.8.2
@@ -6730,18 +7370,18 @@ snapshots:
       prosemirror-transform: 1.12.0
       prosemirror-view: 1.41.8
 
-  '@milkdown/react@7.27.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)':
+  '@milkdown/react@7.28.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)':
     dependencies:
-      '@milkdown/core': 7.27.0(supports-color@10.2.2)
+      '@milkdown/core': 7.28.0(supports-color@10.2.2)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     transitivePeerDependencies:
       - supports-color
 
-  '@milkdown/transformer@7.27.0(supports-color@10.2.2)':
+  '@milkdown/transformer@7.28.0(supports-color@10.2.2)':
     dependencies:
-      '@milkdown/exception': 7.27.0
-      '@milkdown/prose': 7.27.0
+      '@milkdown/exception': 7.28.0
+      '@milkdown/prose': 7.28.0
       mdast-util-phrasing: 4.1.0
       mdast-util-to-markdown: 2.2.6
       remark: 15.0.1(supports-color@10.2.2)
@@ -6749,13 +7389,13 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@milkdown/utils@7.27.0(supports-color@10.2.2)':
+  '@milkdown/utils@7.28.0(supports-color@10.2.2)':
     dependencies:
-      '@milkdown/core': 7.27.0(supports-color@10.2.2)
-      '@milkdown/ctx': 7.27.0
-      '@milkdown/exception': 7.27.0
-      '@milkdown/prose': 7.27.0
-      '@milkdown/transformer': 7.27.0(supports-color@10.2.2)
+      '@milkdown/core': 7.28.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.28.0
+      '@milkdown/exception': 7.28.0
+      '@milkdown/prose': 7.28.0
+      '@milkdown/transformer': 7.28.0(supports-color@10.2.2)
       nanoid: 6.0.1
     transitivePeerDependencies:
       - supports-color
@@ -8890,6 +9530,46 @@ snapshots:
   mdast-util-to-string@4.0.0:
     dependencies:
       '@types/mdast': 4.0.4
+
+  mermaid@13.0.0:
+    dependencies:
+      '@mermaid-js/core': 13.0.0
+      '@mermaid-js/diagram-agentflow': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-architecture': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-block': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-c4': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-class': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-cynefin': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-er': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-eventmodeling': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-flowchart': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-gantt': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-gitgraph': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-info': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-ishikawa': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-journey': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-json': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-kanban': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-mindmap': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-packet': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-pie': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-quadrant': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-radar': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-railroad': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-requirement': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-sankey': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-sequence': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-state': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-timeline': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-treemap': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-treeview': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-usecase': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-venn': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-wardley': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-xychart': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/diagram-zenuml': 13.0.0(@mermaid-js/core@13.0.0)(@mermaid-js/shared@13.0.0(@mermaid-js/core@13.0.0))
+      '@mermaid-js/mermaid-base': 13.0.0
+      '@mermaid-js/shared': 13.0.0(@mermaid-js/core@13.0.0)
 
   micromark-core-commonmark@2.0.3:
     dependencies:

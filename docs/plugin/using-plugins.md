@@ -69,6 +69,7 @@ Milkdown provides the following official plugins:
 | [@milkdown/kit/plugin/slash](/docs/api/plugin-slash)             | Add universal slash commands support.                         |
 | [@milkdown/kit/plugin/streaming](/docs/api/plugin-streaming)     | Stream markdown content into the editor, token by token.      |
 | [@milkdown/kit/plugin/diff](/docs/api/plugin-diff)               | Review changes between documents with accept/reject.          |
+| [@milkdown/kit/plugin/agent](/docs/api/plugin-agent)             | Give an AI agent tools that read and change the document.     |
 | [@milkdown/kit/plugin/mdx](/docs/api/plugin-mdx)                 | Read and write MDX: JSX elements, imports and expressions.    |
 | [@milkdown/kit/plugin/frontmatter](/docs/api/plugin-frontmatter) | Keep the YAML or TOML frontmatter at the start of a document. |
 

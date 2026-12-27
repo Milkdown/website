@@ -11,8 +11,8 @@ Crepe is a collection of themes for Milkdown that provides both light and dark v
 ```
 theme/
 ├── common/         # Shared styles and utilities
-├── crepe/          # Light theme variant
-├── crepe-dark/     # Dark theme variant
+├── crepe/          # Classic theme (light), exported as classic.css
+├── crepe-dark/     # Classic theme (dark), exported as classic-dark.css
 ├── frame/          # Frame theme (light)
 ├── frame-dark/     # Frame theme (dark)
 ├── nord/           # Nord theme (light)
@@ -27,8 +27,10 @@ To use the Crepe theme in your project:
 // Import base styles first
 import '@milkdown/crepe/theme/common/style.css'
 // Choose the theme you want to use
-import '@milkdown/crepe/theme/crepe.css'
+import '@milkdown/crepe/theme/classic.css'
 ```
+
+The themes are `classic`, `classic-dark`, `frame`, `frame-dark`, `nord` and `nord-dark`. When you import one theme, it applies to every editor. When you import more than one, set the `theme` option of Crepe to select the theme of each editor. You can also switch the theme at runtime with `crepe.setTheme`. See [Switching Themes](/docs/guide/using-crepe#switching-themes).
 
 ## Theme Variables
 
@@ -143,6 +145,19 @@ You can customize the Crepe theme by overriding its variables:
   /* Override shadows */
   --crepe-shadow-1: your-shadow-value;
 }
+```
+
+To add a theme of your own, write a rule for its name that sets every variable. Then give the name to the `theme` option or to `crepe.setTheme`. You do not need to register it:
+
+```css
+.milkdown[data-crepe-theme='mine'] {
+  --crepe-color-background: #ffffff;
+  /* ... every other variable of a theme */
+}
+```
+
+```typescript
+crepe.setTheme('mine')
 ```
 
 # Styling Milkdown

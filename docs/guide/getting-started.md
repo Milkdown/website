@@ -135,8 +135,8 @@ import { Crepe } from '@milkdown/crepe'
 import '@milkdown/crepe/theme/common/style.css'
 /**
  * Available themes:
- * frame, crepe, nord
- * frame-dark, crepe-dark, nord-dark
+ * frame, classic, nord
+ * frame-dark, classic-dark, nord-dark
  */
 import '@milkdown/crepe/theme/frame.css'
 

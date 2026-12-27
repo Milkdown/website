@@ -1,8 +1,8 @@
 ---
 title: Welcome to Milkdown
-version: 7.27
+version: 7.28
 stable: true
-released: 2026-12-24
+released: 2026-12-27
 tags:
   - markdown
   - editor
@@ -95,11 +95,24 @@ To add a footnote, type `[^3]` after a word, or press `Mod-Alt-f`. To refer to a
 
 ---
 
+## Diagrams
+
+A code block with the language `mermaid` shows a [Mermaid](https://mermaid.js.org/) diagram below its code. Edit the code, and the diagram changes. To add a diagram, type `/` and pick **Diagram**.
+
+```mermaid
+flowchart LR
+  Markdown -->|parse| Remark
+  Remark -->|transform| ProseMirror
+  ProseMirror -->|serialize| Markdown
+```
+
+---
+
 ## MDX
 
 This editor can also edit [MDX](https://mdxjs.com/): markdown with JSX components, `import` and `export` statements, and JavaScript expressions in braces.
 
-export const version = '7.27'
+export const version = '7.28'
 
 <Callout type="info" title="Components">
 
