@@ -1,9 +1,11 @@
 import type { AgentSession, AgentToolResult } from '@milkdown/kit/plugin/agent'
 
 import { Crepe } from '@milkdown/crepe'
+import { editorViewCtx } from '@milkdown/kit/core'
 import {
   createAgentSession,
   formatReviewResult,
+  getBlockRefs,
 } from '@milkdown/kit/plugin/agent'
 import clsx from 'clsx'
 import {
@@ -50,13 +52,10 @@ type Status = 'idle' | 'running' | 'pending' | 'done'
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
-const firstRef = (result: AgentToolResult) =>
-  result.ok ? result.content.match(/\[(b\d+)\]/)?.[1] : undefined
-
-const lastRef = (result: AgentToolResult) =>
-  result.ok
-    ? [...result.content.matchAll(/\[(b\d+)\]/g)].at(-1)?.[1]
-    : undefined
+// Each line of a search result starts with the marker of a block, such as
+// `[b7] match "…"`. The match and its context are JSON strings, thus text of
+// the document cannot start a line.
+const hitRef = (content: string) => content.match(/^\[(b\d+)\] match /m)?.[1]
 
 const summary = (result: AgentToolResult) =>
   result.ok
@@ -136,6 +135,12 @@ const HomeAgentDemo: FC = () => {
         [Crepe.Feature.BlockEdit]: false,
         [Crepe.Feature.AI]: true,
       },
+      featureConfigs: {
+        // The script commits the changes itself when it is done. The Review
+        // button of the indicator can start a review earlier, and then the
+        // review locks the next tool calls.
+        [Crepe.Feature.AI]: { agentPending: false },
+      },
     })
     crepeRef.current = crepe
     let alive = true
@@ -175,43 +180,52 @@ const HomeAgentDemo: FC = () => {
       setStatus('done')
     })
 
+    // Runs one tool call and shows it. Throws when the script stops, or when
+    // the call fails, so that the script does not continue with a bad result.
     const call = async (name: string, input: Record<string, unknown>) => {
       await wait(700)
-      if (stopped()) return undefined
+      if (stopped()) throw new Error('stopped')
       const result = await session.call(name, input)
-      if (stopped()) return undefined
+      if (stopped()) throw new Error('stopped')
       add({ kind: 'tool', name, input, result })
-      return result
+      if (!result.ok) throw new Error(result.error.code)
+      return result.content
+    }
+
+    // Finds the block of a typo, then fixes it.
+    const fix = async (old_text: string, new_text: string) => {
+      const block = hitRef(await call('search_document', { query: old_text }))
+      if (block) await call('edit_block', { block, old_text, new_text })
     }
 
     setStatus('running')
     setEntries([toEntry({ kind: 'user', text: request })])
-    await wait(500)
-    if (stopped()) return
-    add({ kind: 'agent', text: 'I will read the document first.' })
-
-    if (!(await call('get_outline', {}))) return
-    const doc = await call('read_document', {})
-    if (!doc) return
-
-    // Find the block of a typo, then fix it. Returns false when the script stops.
-    const fix = async (old_text: string, new_text: string) => {
-      const found = await call('search_document', { query: old_text })
-      if (!found) return false
-      const block = firstRef(found)
-      if (!block) return true
-      return Boolean(await call('edit_block', { block, old_text, new_text }))
+    try {
+      await wait(500)
+      if (stopped()) return
+      add({ kind: 'agent', text: 'I will read the document first.' })
+      await call('get_outline', {})
+      await call('read_document', {})
+      await fix('can now reads and changes', 'can now read and change')
+      await fix('change wait', 'change waits')
+      // The ref of the last block, from the block refs of the editor.
+      const after = crepe.editor.action(
+        (ctx) => getBlockRefs(ctx.get(editorViewCtx).state).at(-1)?.ref
+      )
+      if (after) await call('insert_blocks', { after, markdown: checklist })
+      await wait(500)
+    } catch {
+      if (stopped()) return
+      session.discard()
+      add({
+        kind: 'agent',
+        text: 'A tool call failed, so I stopped and dropped my changes.',
+      })
+      setStatus('done')
+      return
     }
-    if (!(await fix('can now reads and changes', 'can now read and change')))
-      return
-    if (!(await fix('change wait', 'change waits'))) return
-
-    const after = lastRef(doc)
-    if (after && !(await call('insert_blocks', { after, markdown: checklist })))
-      return
-
-    await wait(500)
     if (stopped()) return
+
     const commit = session.commit()
     if (commit.status === 'review') {
       add({
@@ -219,10 +233,17 @@ const HomeAgentDemo: FC = () => {
         text: 'Done. Review my changes in the editor: accept or reject each one.',
       })
       setStatus('pending')
-    } else {
-      add({ kind: 'agent', text: 'I did not find a change to make.' })
-      setStatus('done')
+      return
     }
+    session.discard()
+    add({
+      kind: 'agent',
+      text:
+        commit.status === 'empty'
+          ? 'I did not find a change to make.'
+          : 'The editor cannot show a review now. Start again to retry.',
+    })
+    setStatus('done')
   }, [status])
 
   const reset = useCallback(() => {
@@ -239,7 +260,7 @@ const HomeAgentDemo: FC = () => {
         <div className="relative min-w-0 transform-gpu">
           <div
             ref={editorRef}
-            className="crepe h-80! overflow-auto md:h-[480px]!"
+            className="crepe crepe-demo h-80! overflow-auto md:h-[480px]!"
           />
         </div>
         <div className="border-nord-outline dark:border-nord-outline-dark bg-nord-foreground dark:bg-nord-foreground-dark text-nord-neutral dark:text-nord-neutral-dark flex h-80 flex-col border-t md:h-[480px] md:border-t-0 md:border-l">
