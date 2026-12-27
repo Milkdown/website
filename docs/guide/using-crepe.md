@@ -62,13 +62,13 @@ Crepe comes with several beautiful themes out of the box:
 ### Light Themes
 
 - `frame` - Modern frame-based design
-- `crepe` - Traditional editor look
+- `classic` - Traditional editor look
 - `nord` - Clean, minimal Nord color scheme
 
 ### Dark Themes
 
 - `frame-dark` - Dark version of frame theme
-- `crepe-dark` - Dark version of crepe theme
+- `classic-dark` - Dark version of classic theme
 - `nord-dark` - Dark version of nord theme
 
 To use a theme:
@@ -80,9 +80,49 @@ import '@milkdown/crepe/theme/common/style.css'
 import '@milkdown/crepe/theme/frame.css'
 ```
 
+When you import one theme, it applies to every editor. When you import more than one and set no `theme`, the theme that was loaded last applies.
+
+### Switching Themes
+
+To switch themes at runtime, import each theme that the editor can use. Then give the name of the theme with the `theme` option. The name is the name of the file: `classic`, `classic-dark`, `nord`, `nord-dark`, `frame` or `frame-dark`.
+
+```typescript
+import '@milkdown/crepe/theme/common/style.css'
+import '@milkdown/crepe/theme/nord.css'
+import '@milkdown/crepe/theme/nord-dark.css'
+
+const crepe = new Crepe({ root: '#editor', theme: 'nord' })
+await crepe.create()
+
+crepe.setTheme('nord-dark')
+crepe.theme // 'nord-dark'
+```
+
+Crepe sets the name as the `data-crepe-theme` attribute of the `.milkdown` container. Only the theme with that name applies to the editor, so the order of the imports does not matter. Each editor has its own theme, so two editors on one page can have different themes. The menus and the tooltips are in the container, so they get the theme too.
+
+`setTheme` works at any time. The editor shows the new theme at once and does not draw the document again. `setTheme(undefined)` removes the attribute, and the theme that was loaded last applies again. Crepe does not load the CSS of a theme. If the CSS of a theme is not loaded, the editor has no colors.
+
+To follow the light or dark mode of the system, set the theme from a media query:
+
+```typescript
+const dark = window.matchMedia('(prefers-color-scheme: dark)')
+const themeFor = (isDark: boolean) => (isDark ? 'nord-dark' : 'nord')
+
+const crepe = new Crepe({ root: '#editor', theme: themeFor(dark.matches) })
+dark.addEventListener('change', (event) => {
+  crepe.setTheme(themeFor(event.matches))
+})
+```
+
+The code blocks use a CodeMirror theme, which does not read the CSS variables. To make the code blocks follow the theme of the editor, give a function as the `theme` of the `CodeMirror` feature. See [Available Features](#available-features).
+
+A plugin reads the theme with `useCrepeTheme(ctx)` and gets each change with `onCrepeTheme(ctx, fn)`. See [Switching themes](/docs/api/crepe) in the API reference.
+
 ### Custom Themes
 
 You can create your own theme by extending the base styles. Check out the [existing themes](https://github.com/Milkdown/milkdown/tree/main/packages/crepe/src/theme) for reference.
+
+To use your theme with the `theme` option, write a rule for its name that sets every variable. See [Customizing Crepe Theme](/docs/guide/styling#customizing-crepe-theme).
 
 ## Features
 
@@ -125,6 +165,21 @@ import { oneDark } from '@codemirror/theme-one-dark'
 import { setCodeMirrorTheme } from '@milkdown/crepe/feature/code-mirror'
 
 crepe.editor.action(setCodeMirrorTheme(isDark ? oneDark : []))
+```
+
+To make the code blocks follow the [theme of the editor](#switching-themes), give a function as `theme`. Crepe calls it with the name of the theme when it creates the editor, and again each time `setTheme` changes the theme. It gets `undefined` when the editor has no theme:
+
+```typescript
+import { oneDark } from '@codemirror/theme-one-dark'
+
+const crepe = new Crepe({
+  theme: 'nord',
+  featureConfigs: {
+    [Crepe.Feature.CodeMirror]: {
+      theme: (name) => (name?.endsWith('-dark') ? oneDark : []),
+    },
+  },
+})
 ```
 
 #### 2. List Management (`ListItem`)
@@ -224,7 +279,7 @@ A fixed toolbar at the top of the editor with heading selector, formatting butto
 
 #### 12. AI (`AI`)
 
-AI-powered editing with streaming output and diff review. Provides a toolbar entry, an instruction palette with built-in suggestions (improve writing, fix grammar, change tone, translate, etc.), an inline streaming indicator, and a floating panel to accept or reject the AI's changes. Works with any provider you supply, and ships with built-in OpenAI and Anthropic providers. This feature is **disabled by default** — you must provide a `provider` to enable it. See the [AI feature guide](/docs/guide/ai-feature) for full configuration and examples. If you replace the toolbar with your own, `useAIProviderConfig` and `useAIInstructionTooltipAPI` from `@milkdown/crepe/feature/ai` let you reproduce its AI button.
+AI-powered editing with streaming output and diff review. Provides a toolbar entry, an instruction palette with built-in suggestions (improve writing, fix grammar, change tone, translate, etc.), an inline streaming indicator, and a floating panel to accept or reject the AI's changes. Works with any provider you supply, and ships with built-in OpenAI and Anthropic providers. It also shows the changes of an [agent session](/docs/guide/ai-feature#agent-sessions) and lets the user review them. This feature is **disabled by default** — you must provide a `provider` to enable it. See the [AI feature guide](/docs/guide/ai-feature) for full configuration and examples. If you replace the toolbar with your own, `useAIProviderConfig` and `useAIInstructionTooltipAPI` from `@milkdown/crepe/feature/ai` let you reproduce its AI button.
 
 #### 13. MDX (`Mdx`)
 
@@ -273,6 +328,37 @@ const crepe = new Crepe({
 ```
 
 To read the data of the frontmatter, use `getFrontmatter` from `@milkdown/kit/plugin/frontmatter`. See [@milkdown/plugin-frontmatter](/docs/api/plugin-frontmatter) for the node, the commands and the macro.
+
+#### 15. Mermaid (`Mermaid`)
+
+Draw a [Mermaid](https://mermaid.js.org/) diagram in a code block with the language `mermaid`. The diagram shows in the preview of the code block, below the code, and is drawn again when the code changes. When the code is not valid, the preview shows the error of Mermaid. This feature is **disabled by default**, and it needs the `CodeMirror` feature.
+
+```typescript
+const crepe = new Crepe({
+  features: { [Crepe.Feature.Mermaid]: true },
+  featureConfigs: {
+    [Crepe.Feature.Mermaid]: {
+      // The config of Mermaid for each diagram.
+      mermaidConfig: { securityLevel: 'strict' },
+    },
+  },
+})
+```
+
+To add a diagram, use the **Diagram** item of the slash menu or of the top bar, or pick `Mermaid` in the language picker of a code block.
+
+Mermaid is large, so Crepe loads it with a dynamic `import('mermaid')` when the first diagram shows. A document with no diagram does not load it. The code of a diagram is highlighted by the language service of Mermaid, which also loads at the first diagram.
+
+When `mermaidConfig` sets no `theme`, the diagram gets its colors from the `--crepe-color-*` variables. Thus a diagram follows the Crepe theme, also a dark one. To change only some colors, set the `--mermaid-*` variables:
+
+```css
+.milkdown .milkdown-mermaid-themed {
+  --mermaid-primaryColor: #e8f0fe;
+  --mermaid-lineColor: #5f6368;
+}
+```
+
+See [Mermaid Feature](/docs/api/crepe) in the API reference for all options.
 
 For detailed configuration options of each feature, please refer to the [API documentation](/docs/api/crepe).
 
@@ -338,7 +424,7 @@ const crepe = new Crepe({
 
 These formats can be excluded: `Heading`, `Blockquote`, `CodeBlock`, `Hr`, `Image`, `Html`, `Hardbreak`, `Strong`, `Emphasis`, `InlineCode`, `Link`, `Strikethrough`, `Table` and `Footnote`. The paragraph and the lists are in every editor.
 
-An excluded format has no node or mark in the schema, so it cannot be typed, pasted or set. Its items in the toolbar, the top bar and the slash menu go away. The features that work only on it are not added: `Table` for `Table`, `LinkTooltip` for `Link`, `ImageBlock` for `Image`, and `CodeMirror` and `Latex` for `CodeBlock`. Markdown with the syntax of an excluded format is kept as text, so nothing is lost.
+An excluded format has no node or mark in the schema, so it cannot be typed, pasted or set. Its items in the toolbar, the top bar and the slash menu go away. The features that work only on it are not added: `Table` for `Table`, `LinkTooltip` for `Link`, `ImageBlock` for `Image`, and `CodeMirror`, `Latex` and `Mermaid` for `CodeBlock`. Markdown with the syntax of an excluded format is kept as text, so nothing is lost.
 
 ## Accessibility
 
@@ -395,6 +481,14 @@ Toggle readonly mode.
 ```typescript
 crepe.setReadonly(true) // Make editor read-only
 crepe.setReadonly(false) // Make editor editable
+```
+
+#### `crepe.setTheme(name: CrepeThemeName | undefined)`
+
+Switch the theme of the editor. `crepe.theme` gives the name of the current theme. See [Switching Themes](#switching-themes).
+
+```typescript
+crepe.setTheme('frame-dark')
 ```
 
 #### `crepe.setMarkdown(markdown: string, options?)`

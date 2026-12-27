@@ -11,9 +11,10 @@ Crepe 7.21 ships a first-class AI editing experience as an opt-in feature of the
 - ✨ **Instruction palette**: search box, free-text prompts, and pre-populated suggestions (Improve writing, Fix grammar, Make shorter / longer, Change tone, Translate).
 - 🌊 **Live streaming**: output is committed in real time with an inline status pill.
 - 🔍 **Diff review**: when streaming ends, users can accept, reject, or retry each changed block.
+- 🧑‍💻 **Agent sessions**: give a model tools that read and change the document, and let the user review the changes. See [Agent Sessions](#agent-sessions).
 - 🚫 **Disabled by default**: the AI feature is opt-in — you must enable `CrepeFeature.AI` and provide a `provider`.
 
-The feature lives in `@milkdown/crepe/feature/ai`. Under the hood it composes the lower-level `@milkdown/plugin-streaming` and `@milkdown/plugin-diff` plugins, so manual streaming or diff-only setups remain possible without enabling AI.
+The feature lives in `@milkdown/crepe/feature/ai`. Under the hood it composes the lower-level `@milkdown/plugin-streaming`, `@milkdown/plugin-diff` and `@milkdown/plugin-agent` plugins, so manual streaming or diff-only setups remain possible without enabling AI.
 
 ## Quick Start with a Built-in Provider
 
@@ -279,7 +280,7 @@ crepe.editor.action(
 crepe.editor.action(callCommand(abortAICmd.key, { keep: true }))
 ```
 
-`runAICmd` returns `false` if there is no provider, an AI session is already running, or streaming/diff review is already active. `abortAICmd`'s `keep` option mirrors the streaming plugin: `true` leaves the already-streamed text in place, `false` rolls it back.
+`runAICmd` returns `false` if there is no provider, an AI session is already running, streaming/diff review is already active, or the editor is read-only. `abortAICmd`'s `keep` option mirrors the streaming plugin: `true` leaves the already-streamed text in place, `false` rolls it back.
 
 ## Error Handling
 
@@ -307,6 +308,93 @@ const config = {
 ```
 
 When the provider throws, the streaming indicator is cleared and any partial output rolled back, so the document is left in a consistent state.
+
+Provide an `onAbort` callback to know when a running session stops before its normal end. It gets one of these reasons:
+
+- `'user'` — `abortAICmd` stopped the session, for example when the user pressed <kbd>Esc</kbd>.
+- `'readonly'` — the editor became read-only while the session ran.
+- `'stream'` — your code ended the stream of the session, for example with `endStreamingCmd`, while the provider still ran.
+
+```typescript
+const config = {
+  provider: /* … */,
+  onAbort: (reason: 'user' | 'readonly' | 'stream') => {
+    // Called after the abort is complete.
+  },
+}
+```
+
+`onAbort` is not called at the normal end of a run, for a provider error, or when the editor is destroyed.
+
+## Read-Only Editors
+
+---
+
+The AI flow does not change a read-only editor, for example after `crepe.setReadonly(true)`:
+
+- The toolbar does not show the AI button, and the instruction palette does not open.
+- `runAICmd` returns `false` and does not call the provider.
+- A session that runs when the editor becomes read-only stops. The document goes back to its state before the session, and `onAbort` gets `'readonly'`.
+- In an open diff review, **Accept all** and the **Accept** button of each change are disabled. **Reject** stays enabled, because a reject does not change the document.
+
+When the editor is editable again, the AI flow works again.
+
+## Agent Sessions
+
+---
+
+The AI feature above rewrites one selection with one prompt. An agent session lets a model work on the whole document: it gives the model tools that read and change the document, such as `read_document`, `search_document`, `edit_block` and `replace_blocks`. The tools come from [`@milkdown/plugin-agent`](/docs/api/plugin-agent), which the AI feature loads.
+
+Your app owns the model call, the agent loop and the chat UI. Crepe shows the changes of the agent and lets the user accept or reject them.
+
+Create the session after `crepe.create()`. Use the `'review'` mode, so that the user reviews the changes of the agent:
+
+```typescript
+import { Crepe } from '@milkdown/crepe'
+import { createAgentSession } from '@milkdown/kit/plugin/agent'
+
+const crepe = new Crepe({
+  root: '#editor',
+  features: { [Crepe.Feature.AI]: true },
+  featureConfigs: {
+    [Crepe.Feature.AI]: {
+      agentPending: { reviewLabel: 'Show changes' },
+    },
+  },
+})
+await crepe.create()
+
+const session = crepe.editor.action(createAgentSession({ mode: 'review' }))
+```
+
+Then run the agent loop:
+
+1. Map `session.tools` to the tool format of your model provider. `@milkdown/kit/plugin/agent` has helpers for the Anthropic Messages API, the OpenAI Responses and Chat Completions APIs, and the Model Context Protocol, such as `toAnthropicTools` and `toAnthropicToolResult`.
+2. For each tool call of the model, call `await session.call(name, input)`, and send the result back to the model. Run the tool calls of one response one after the other.
+3. When the model stops calling tools, call `session.commit()` to show the changes to the user. It returns a status. `review` starts the review, and `empty` tells that there is no pending change. With `locked` or `busy`, the pending changes stay: the editor is read-only, a stream is active, or another review is active. Call `commit` again later, for example when the editor is editable again.
+4. Call `session.dispose()` at the end of the conversation, after the review ends. `dispose` drops the pending changes. During a review, it sends no `review` event.
+
+Keep the API key on your backend. The agent loop and the tools run in the browser, and the model call goes through your backend. See [Connect a Model](/docs/api/plugin-agent) for a full example with the Anthropic API.
+
+What the user sees:
+
+1. **While the agent works**, the document does not change. A floating indicator at the bottom of the editor shows the number of pending changes, such as _2 pending changes_. **Review** calls `session.commit()`, and **Discard** calls `session.discard()`.
+2. **During the review**, the editor shows the diff of the changes, and the diff actions panel shows **Reject all** and **Accept all**. **Retry** does not show, because your app owns the agent loop. While the review is active, each tool call returns an `editor_locked` error.
+3. **When the review ends**, the session emits `review`. Use `formatReviewResult` to tell the model which changes the user accepted:
+
+```typescript
+import { formatReviewResult } from '@milkdown/kit/plugin/agent'
+
+const notes: string[] = []
+session.on('review', (result) => {
+  // Add this text to the next message to the model.
+  notes.push(formatReviewResult(result))
+})
+```
+
+Set `agentPending` to `false` when your app shows the pending changes in its own UI. The default texts of the indicator come from the `locale` of the editor: `ai.pendingChange`, `ai.pendingChanges`, `ai.pendingChangesGroup`, `ai.review` and `ai.discard`.
+
+To use the tools without Crepe, add `agent` from `@milkdown/kit/plugin/agent` to your editor. See [@milkdown/plugin-agent](/docs/api/plugin-agent) for the tools, the block refs, the direct mode and custom tools.
 
 ## Browser Safety
 
@@ -342,3 +430,4 @@ Setting `dangerouslyAllowBrowser: true` is an explicit acknowledgement that the 
 - [Crepe API reference](/docs/api/crepe) — the full `AIFeatureConfig` interface, all label and icon options, and provider config shapes.
 - [`@milkdown/plugin-streaming`](/docs/api/plugin-streaming) — lower-level streaming commands (`startStreamingCmd`, `pushChunkCmd`, `endStreamingCmd`, `abortStreamingCmd`) used by `CrepeFeature.AI` under the hood.
 - [`@milkdown/plugin-diff`](/docs/api/plugin-diff) — lower-level diff commands (`startDiffReviewCmd`, `acceptDiffChunkCmd`, `rejectDiffChunkCmd`) used by the diff review step.
+- [`@milkdown/plugin-agent`](/docs/api/plugin-agent) — the agent session, its tools and the helpers for each model provider.
