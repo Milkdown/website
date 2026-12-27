@@ -13,61 +13,74 @@ const playground = '/playground'
 const aiGuide = '/docs/guide/ai-feature'
 const agentBlog = '/blog/agent-sessions-in-milkdown'
 
+const doc = `
+# Like this one
+
+> 足がすくんでしまっても
+>
+> 声が震えても
+>
+> お構いなし
+>
+> 心は置き去りのままで
+>
+> 加速していくビート
+>
+> まだ準備も出来ていないのに
+
+Try it out by typing in here, or visiting the [online playground](/playground).
+`
+
 export const meta = () => seo()
+
+const HomeEditor = clientOnly(
+  () => import('@/components/home-editor'),
+  <Loading />
+)
 
 const HomeAgentDemo = clientOnly(
   () => import('@/components/home-agent-demo'),
   <Loading />
 )
 
-const steps = [
-  {
-    icon: 'edit_note',
-    title: 'You write',
-    desc: 'Edit rich text as in a normal editor. Milkdown keeps the document as clean Markdown, a format that people and models both read and write well.',
-  },
-  {
-    icon: 'auto_awesome',
-    title: 'AI proposes',
-    desc: 'Stream the output of a model into the document, or give an agent tools that read, search and change the blocks of the document.',
-  },
-  {
-    icon: 'rule',
-    title: 'You decide',
-    desc: 'Each AI change shows as a diff. Accept it, reject it, or edit it. The agent gets your decision in its next turn.',
-  },
-]
-
 const InfoCardData = [
   {
-    emoji: '📝',
-    title: 'Markdown In, Markdown Out',
-    desc: 'Markdown is the shared format of people and AI. People see rich text. Models read and write plain Markdown. Nothing gets lost between them.',
-  },
-  {
-    emoji: '🧰',
-    title: 'Tools for Agents',
-    desc: 'Give a model tools such as get_outline, read_document and edit_block. Adapters for the Anthropic API, the OpenAI APIs and MCP are included.',
-  },
-  {
-    emoji: '🔍',
-    title: 'Review First',
-    desc: 'In the review mode, the changes of the agent stay pending until the user accepts them. A write of the agent never replaces an edit of the user.',
-  },
-  {
-    emoji: '🔌',
-    title: 'Bring Your Own Model',
-    desc: 'Milkdown does not call a model. Your app owns the model, the API key and the agent loop. Any stream of Markdown text works.',
+    emoji: '🔩',
+    title: 'Plugin Driven',
+    desc: 'Everything in Milkdown are plugins. Extend your editor with different types of plugins: syntax, theme, UI, etc.',
   },
   {
     emoji: '🤝',
     title: 'Collaborative',
-    desc: 'With Y.js, many people can edit one document in real time. The pending changes of an agent stay local until the user accepts them.',
+    desc: 'With the support of Y.js, Milkdown can be used in real-time collaborative editing which can support multiple users editing on the same documentation.',
   },
   {
-    emoji: '🔩',
-    title: 'Plugin Driven & Headless',
-    desc: 'Every feature is a plugin, and the core has no CSS. Use the Crepe editor as it is, or build your own editor on ProseMirror and Remark.',
+    emoji: '🤯',
+    title: 'Headless',
+    desc: 'Milkdown is headless and comes without any CSS. You can easily customize the editor to fit the style of your application.',
+  },
+  {
+    emoji: '💡',
+    title: 'Reliable',
+    desc: 'Milkdown is built on top of some great libraries, such as ProseMirror, Y.js, and Remark, which means you can use their community and eco system to get help.',
+  },
+]
+
+const aiPoints = [
+  {
+    icon: 'description',
+    title: 'Markdown in, Markdown out',
+    desc: 'People edit rich text. Models read and write the same Markdown. Nothing gets lost between them.',
+  },
+  {
+    icon: 'build',
+    title: 'Tools for agents',
+    desc: 'An agent reads, searches and changes blocks of the document. It does not write the full document again.',
+  },
+  {
+    icon: 'rule',
+    title: 'You decide',
+    desc: 'Each AI change shows as a diff. Accept it or reject it. Your app owns the model and the API key.',
   },
 ]
 
@@ -93,7 +106,8 @@ export default function Home() {
               'liquid-content liquid-delay-500 opacity-0'
             )}
           >
-            The Markdown editor where humans and AI write together.
+            A plugin driven framework to build WYSIWYG Markdown editor,
+            <br className="hidden sm:inline" /> for humans and AI alike.
           </p>
           <div
             className={clsx(
@@ -111,44 +125,8 @@ export default function Home() {
         </div>
       </Liquid>
       <div className="mx-8 mb-10 md:mx-24 md:mb-24 lg:mx-40 xl:mx-60 2xl:mx-auto 2xl:max-w-5xl">
-        <section className="mt-10 text-center md:mt-24">
-          <h2 className="text-nord-neutral dark:text-nord-neutral-dark text-2xl font-bold md:text-4xl">
-            One document, two authors
-          </h2>
-          <p className="text-nord-neutral/[.87] dark:text-nord-neutral-dark/[.87] mx-auto mt-4 max-w-2xl md:text-lg">
-            Milkdown is more than a WYSIWYG editor. It is a place where people
-            and AI work on the same Markdown document. The AI suggests, and the
-            person stays in control.
-          </p>
-        </section>
-        <div className="mt-8 md:mt-12">
-          <HomeAgentDemo />
-        </div>
-        <p className="text-nord-neutral/[.7] dark:text-nord-neutral-dark/[.7] mt-3 text-center text-sm">
-          You can also edit the note while the agent works. Learn how in{' '}
-          <Link className="text-nord-primary underline" to={agentBlog}>
-            Agent Sessions in Milkdown
-          </Link>
-          .
-        </p>
-        <div className="mt-10 grid grid-cols-1 gap-6 md:mt-20 md:grid-cols-3">
-          {steps.map((step, i) => (
-            <div
-              key={step.title}
-              className="text-nord-neutral/[.87] dark:text-nord-neutral-dark/[.87] text-center md:text-left"
-            >
-              <div className="text-nord-primary flex items-center justify-center gap-2 md:justify-start">
-                <span className="material-symbols-outlined">{step.icon}</span>
-                <span className="text-sm font-semibold">Step {i + 1}</span>
-              </div>
-              <div className="mt-2 text-lg font-bold md:text-xl">
-                {step.title}
-              </div>
-              <p className="mt-2 text-sm font-light md:text-base">
-                {step.desc}
-              </p>
-            </div>
-          ))}
+        <div className="mt-10 md:mt-24">
+          <HomeEditor value={doc.trim()} />
         </div>
         <div className="mt-10 grid grid-cols-1 gap-6 md:mt-20 md:grid-cols-2">
           {InfoCardData.map((data) => (
@@ -160,14 +138,50 @@ export default function Home() {
             />
           ))}
         </div>
-        <div className="mt-10 flex flex-col items-center gap-4 md:mt-20 sm:flex-row sm:justify-center sm:gap-10">
-          <Link to={aiGuide}>
-            <Button primary icon="auto_awesome" text="Read the AI Guide" />
-          </Link>
-          <Link to={gettingStarted}>
-            <Button text="Get Started" />
-          </Link>
-        </div>
+        <section className="mt-16 md:mt-32">
+          <div className="text-center">
+            <h2 className="text-nord-neutral dark:text-nord-neutral-dark text-2xl font-bold md:text-4xl">
+              Write with AI
+            </h2>
+            <p className="text-nord-neutral/[.87] dark:text-nord-neutral-dark/[.87] mx-auto mt-4 max-w-2xl md:text-lg">
+              The Markdown that people edit is also the Markdown that models
+              read and write. Let an AI suggest changes in the same editor, and
+              keep the last word.
+            </p>
+          </div>
+          <div className="mt-8 md:mt-12">
+            <HomeAgentDemo />
+          </div>
+          <div className="mt-8 grid grid-cols-1 gap-6 md:mt-12 md:grid-cols-3">
+            {aiPoints.map((point) => (
+              <div
+                key={point.title}
+                className="text-nord-neutral/[.87] dark:text-nord-neutral-dark/[.87] text-center md:text-left"
+              >
+                <div className="flex items-center justify-center gap-2 font-bold md:justify-start">
+                  <span className="material-symbols-outlined text-nord-primary">
+                    {point.icon}
+                  </span>
+                  {point.title}
+                </div>
+                <p className="mt-2 text-sm font-light md:text-base">
+                  {point.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="text-nord-neutral/[.7] dark:text-nord-neutral-dark/[.7] mt-8 text-center text-sm">
+            Learn more in the{' '}
+            <Link className="text-nord-primary underline" to={aiGuide}>
+              AI Feature guide
+            </Link>{' '}
+            and{' '}
+            <Link className="text-nord-primary underline" to={agentBlog}>
+              Agent Sessions in Milkdown
+            </Link>
+            .
+          </p>
+        </section>
       </div>
     </div>
   )

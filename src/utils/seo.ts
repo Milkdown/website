@@ -2,7 +2,7 @@ import type { MetaDescriptor } from 'react-router'
 
 const SITE_URL = 'https://milkdown.dev'
 const DEFAULT_DESCRIPTION =
-  'The plugin driven Markdown editor framework where humans and AI write together.'
+  'The plugin driven WYSIWYG Markdown editor framework, for humans and AI alike.'
 const BANNER = `${SITE_URL}/banner.svg`
 
 type SeoOptions = {

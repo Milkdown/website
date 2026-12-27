@@ -107,7 +107,7 @@ const loadBlogs = () =>
 
 const INTRO = `# Milkdown
 
-> Milkdown is a plugin-driven Markdown editor framework where humans and AI write together, built on top of ProseMirror and Remark. People edit rich text, models read and write Markdown, and AI agents change the document with tools while the user reviews each change. Use \`@milkdown/crepe\` for a ready-to-use editor, or \`@milkdown/kit\` to build a headless editor from plugins.
+> Milkdown is a plugin-driven WYSIWYG markdown editor framework, built on top of ProseMirror and Remark. People edit rich text, and models read and write the same Markdown: AI output streams into the document, and AI agents change it with tools while the user reviews each change. Use \`@milkdown/crepe\` for a ready-to-use editor, or \`@milkdown/kit\` to build a headless editor from plugins.
 
 - Website: ${SITE_URL}
 - Repository: https://github.com/Milkdown/milkdown

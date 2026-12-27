@@ -1,8 +1,8 @@
 # Getting Started with Milkdown
 
-Milkdown is a Markdown editor framework where humans and AI write together. People edit rich text, and the document stays as clean Markdown. Models read and write the same Markdown, and AI agents change the document with tools. The user reviews each AI change before it applies.
+Milkdown is a powerful WYSIWYG markdown editor that combines the simplicity of markdown with the flexibility of a modern editor. It's designed to be lightweight yet extensible, making it perfect for both simple and complex editing needs.
 
-Milkdown is lightweight and extensible. Use it for a simple note editor, or for an app where people and agents work on the same document.
+Because the document is always Markdown, Milkdown also works well with AI. Models read and write the same Markdown that people edit, and the user reviews each AI change before it applies.
 
 ## Quick Start
 
