@@ -11,6 +11,12 @@ The agent must find the right blocks, read them, and change them, in many steps.
 From Milkdown@7.28, there is a new package for this: `@milkdown/plugin-agent`.
 It gives an AI agent a set of tools that read and change the document of one editor.
 
+![Review the changes of an agent](/blogs/agent-sessions-in-milkdown/review-agent-changes.gif)
+
+In the example above, the agent reads the outline and the Usage section, edits one block and inserts a list.
+The document does not change until the user reviews the changes.
+The agent in the example is a script that calls the tools, with no model.
+
 In this article, I will show you how it works.
 
 ## TL;DR
