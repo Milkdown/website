@@ -7,6 +7,18 @@ Milkdown aims to provide an **open source solution** for developers to make thei
 
 ---
 
+## Built for Humans and AI
+
+Today, people do not write alone. An AI model suggests text, fixes mistakes and changes the document in many steps.
+Milkdown makes the editor the place where this work happens:
+
+- **Markdown is the shared format.** People see rich text. Models read and write plain Markdown. Nothing gets lost between them.
+- **Agents get real tools.** [`@milkdown/plugin-agent`](/docs/api/plugin-agent) lets a model read, search and change blocks of the document. It does not need to write the full document again.
+- **The user stays in control.** AI changes show as a diff. The user accepts or rejects each change, and the agent gets the decision.
+- **You choose the model.** Milkdown does not call a model. Your app owns the model call, the API key and the agent loop.
+
+See [AI Feature](/docs/guide/ai-feature) to get started.
+
 ## Open Source & Easy to Integrate
 
 Different from industrial apps such as [Notion](https://notion.so) and [Typora](https://typora.io/),
