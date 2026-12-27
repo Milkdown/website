@@ -29,7 +29,7 @@ And you'll also need to provide the UI of the dropdown menu.
 So, you'll need to create a `SlashProvider` instance.
 
 ```ts
-import { slashPlugin, SlashProvider } from '@milkdown/plugin-slash'
+import { SlashProvider } from '@milkdown/plugin-slash'
 
 const slashProvider = new SlashProvider({
   content: YourDropdownUI,
@@ -53,8 +53,8 @@ const slashProvider = new SlashProvider({
 Then, you can use the slash provider in your plugin view.
 
 ```ts
-import { EditorState } from '@milkdown/prose/state'
-import { EditorView, PluginView } from '@milkdown/prose/view'
+import { EditorState, PluginView } from '@milkdown/prose/state'
+import { EditorView } from '@milkdown/prose/view'
 
 function yourSlashView(): PluginView {
   return {
@@ -79,7 +79,7 @@ const slash = slashFactory('my-slash')
 Editor.make()
   .config((ctx) => {
     ctx.set(slash.key, {
-      view: slashPluginView,
+      view: yourSlashView,
     })
   })
   .use(slash)
@@ -147,7 +147,7 @@ export const YourEditor = () => {
       .config((ctx) => {
         ctx.set(slash.key, {
           view: pluginViewFactory({
-            component: DopdownMenu,
+            component: DropdownMenu,
           }),
         })
       })
