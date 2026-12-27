@@ -55,9 +55,9 @@ Based on [highlight.js](https://highlightjs.org/), supports many languages:
 
 ```typescript
 import { createParser } from '@milkdown/plugin-highlight/lowlight'
-import { common } from 'lowlight'
+import { common, createLowlight } from 'lowlight'
 
-const parser = createParser({ common })
+const parser = createParser(createLowlight(common))
 ctx.set(highlightPluginConfig.key, { parser })
 ```
 
@@ -71,7 +71,7 @@ Based on [Prism.js](https://prismjs.com/):
 import { createParser } from '@milkdown/plugin-highlight/refractor'
 import { refractor } from 'refractor'
 
-const parser = createParser({ refractor })
+const parser = createParser(refractor)
 ctx.set(highlightPluginConfig.key, { parser })
 ```
 
