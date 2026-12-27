@@ -41,8 +41,9 @@ Key APIs:
 Below we build a small **drag handle** that appears on hover and lets you drag-n-drop any block.
 
 ```ts
-import { Editor } from '@milkdown/kit/core'
 import type { Ctx } from '@milkdown/kit/ctx'
+
+import { Editor } from '@milkdown/kit/core'
 import { commonmark } from '@milkdown/kit/preset/commonmark'
 import { block, BlockProvider, blockSpec } from '@milkdown/plugin-block'
 
