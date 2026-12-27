@@ -17,6 +17,12 @@ const getDate = (year: number, month: number, day: number) => {
 /// Put the latest blogs on the top please.
 export const blogConfig: BlogConfigItem[] = [
   {
+    id: 'agent-sessions-in-milkdown',
+    author: ['Mirone'],
+    desc: 'Give an AI agent the tools to read and change the document, and let the user review each change.',
+    date: getDate(2026, 12, 27),
+  },
+  {
     id: 'localization-in-crepe',
     author: ['Mirone'],
     desc: 'Put the UI of Crepe in the language of your users, and change the language at any time.',
