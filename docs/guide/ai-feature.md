@@ -371,8 +371,8 @@ Then run the agent loop:
 
 1. Map `session.tools` to the tool format of your model provider. `@milkdown/kit/plugin/agent` has helpers for the Anthropic Messages API, the OpenAI Responses and Chat Completions APIs, and the Model Context Protocol, such as `toAnthropicTools` and `toAnthropicToolResult`.
 2. For each tool call of the model, call `await session.call(name, input)`, and send the result back to the model. Run the tool calls of one response one after the other.
-3. When the model stops calling tools, call `session.commit()` to show the changes to the user.
-4. Call `session.dispose()` at the end of the conversation.
+3. When the model stops calling tools, call `session.commit()` to show the changes to the user. It returns a status. `review` starts the review, and `empty` tells that there is no pending change. With `locked` or `busy`, the pending changes stay: the editor is read-only, a stream is active, or another review is active. Call `commit` again later, for example when the editor is editable again.
+4. Call `session.dispose()` at the end of the conversation, after the review ends. `dispose` drops the pending changes. During a review, it sends no `review` event.
 
 Keep the API key on your backend. The agent loop and the tools run in the browser, and the model call goes through your backend. See [Connect a Model](/docs/api/plugin-agent) for a full example with the Anthropic API.
 
