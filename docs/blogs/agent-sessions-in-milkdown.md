@@ -31,7 +31,7 @@ In this article, I will show you how it works.
 
 - In the review mode, the changes of the agent stay pending. The user accepts or rejects them in a diff review.
 
-- The agent cannot write over a change of the user. If a block changed after the agent read it, the write does not run.
+- `replace_blocks` and `delete_blocks` do not write over a change of the user. If a block changed after the agent read it, the write does not run.
 
 - `canUse` asks the user before a call. `checkWrite` refuses a change and tells the model why.
 
@@ -122,9 +122,13 @@ import type Anthropic from '@anthropic-ai/sdk'
 import { toAnthropicToolResult } from '@milkdown/kit/plugin/agent'
 
 const messages: Anthropic.MessageParam[] = []
+// The results of the reviews, for the next message. See "Review Mode" below.
+let notes: string[] = []
 
 async function send(text: string) {
-  messages.push({ role: 'user', content: text })
+  const content = [...notes, text].join('\n\n')
+  notes = []
+  messages.push({ role: 'user', content })
 
   while (true) {
     // Your backend sends the request to the Messages API, with the tools.
@@ -148,7 +152,9 @@ async function send(text: string) {
   }
 
   // Show the pending changes to the user in a diff review.
-  session.commit()
+  // `busy` or `locked`: the changes stay pending. Call `commit` again later.
+  const status = session.commit()
+  if (status === 'busy' || status === 'locked') retryCommitLater()
 }
 ```
 
@@ -225,9 +231,10 @@ Create an editor with `Editor.make()`.
 ```
 
 The model checks its change against the new content, and calls again.
-Thus the agent never writes over a change of the user.
+Thus `replace_blocks` and `delete_blocks` never write over a change of the user.
 
-`edit_block` does not need an earlier read. It finds `old_text` in the current content of the block.
+`edit_block` does not need an earlier read, and it does not use this check. It finds `old_text` in the current content of the block.
+If the user changed other text in the block, `edit_block` still applies to the current content, and the change of the user stays.
 If the user removed this text, the result is a `no_match` error with the current Markdown.
 
 ## Review Mode
@@ -243,12 +250,16 @@ Thus the agent sees its own changes, and the user and the remote peers do not.
 When the agent is done, `session.commit()` starts a diff review.
 The user accepts or rejects each change, as with the AI feature of Crepe.
 
-The model does not see the review. Tell it the result in the next message:
+`commit` returns `busy` when another diff review is active, and `locked` when the editor is read-only or a stream is active.
+Then the changes stay pending, and you can call `commit` again later.
+`retryCommitLater` in the example above is a function of your app for this case.
+In Crepe, the user can also click _Review_ in the indicator.
+
+The model does not see the review. Tell it the result in the next message.
+The `send` function above puts `notes` before the text of the user:
 
 ```ts
 import { formatReviewResult } from '@milkdown/kit/plugin/agent'
-
-let notes: string[] = []
 
 session.on('review', (result) => {
   notes.push(formatReviewResult(result))
