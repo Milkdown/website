@@ -35,11 +35,16 @@ const checklist = `- [ ] Publish the release on npm
 - [ ] Post the blog
 - [ ] Update the docs`
 
-type Entry =
+type EntryData =
   | { kind: 'user'; text: string }
   | { kind: 'agent'; text: string }
   | { kind: 'tool'; name: string; input: unknown; result: AgentToolResult }
   | { kind: 'review'; text: string }
+
+type Entry = EntryData & { id: number }
+
+let nextId = 0
+const toEntry = (data: EntryData): Entry => ({ ...data, id: nextId++ })
 
 type Status = 'idle' | 'running' | 'pending' | 'done'
 
@@ -162,16 +167,14 @@ const HomeAgentDemo: FC = () => {
 
     const session = crepe.editor.action(createAgentSession({ mode: 'review' }))
     sessionRef.current = session
+    const add = (data: EntryData) =>
+      setEntries((prev) => [...prev, toEntry(data)])
     session.on('review', (result) => {
       if (stopped()) return
-      setEntries((prev) => [
-        ...prev,
-        { kind: 'review', text: formatReviewResult(result) },
-      ])
+      add({ kind: 'review', text: formatReviewResult(result) })
       setStatus('done')
     })
 
-    const add = (entry: Entry) => setEntries((prev) => [...prev, entry])
     const call = async (name: string, input: Record<string, unknown>) => {
       await wait(700)
       if (stopped()) return undefined
@@ -182,7 +185,7 @@ const HomeAgentDemo: FC = () => {
     }
 
     setStatus('running')
-    setEntries([{ kind: 'user', text: request }])
+    setEntries([toEntry({ kind: 'user', text: request })])
     await wait(500)
     if (stopped()) return
     add({ kind: 'agent', text: 'I will read the document first.' })
@@ -191,20 +194,17 @@ const HomeAgentDemo: FC = () => {
     const doc = await call('read_document', {})
     if (!doc) return
 
-    const fixes = [
-      {
-        old_text: 'can now reads and changes',
-        new_text: 'can now read and change',
-      },
-      { old_text: 'change wait', new_text: 'change waits' },
-    ]
-    for (const fix of fixes) {
-      const found = await call('search_document', { query: fix.old_text })
-      if (!found) return
+    // Find the block of a typo, then fix it. Returns false when the script stops.
+    const fix = async (old_text: string, new_text: string) => {
+      const found = await call('search_document', { query: old_text })
+      if (!found) return false
       const block = firstRef(found)
-      if (!block) continue
-      if (!(await call('edit_block', { block, ...fix }))) return
+      if (!block) return true
+      return Boolean(await call('edit_block', { block, old_text, new_text }))
     }
+    if (!(await fix('can now reads and changes', 'can now read and change')))
+      return
+    if (!(await fix('change wait', 'change waits'))) return
 
     const after = lastRef(doc)
     if (after && !(await call('insert_blocks', { after, markdown: checklist })))
@@ -262,7 +262,7 @@ const HomeAgentDemo: FC = () => {
                 you give to a real model.
               </p>
             ) : (
-              entries.map((entry, i) => <EntryView key={i} entry={entry} />)
+              entries.map((item) => <EntryView key={item.id} entry={item} />)
             )}
           </div>
           <div className="border-nord-outline dark:border-nord-outline-dark border-t px-4 py-3">
