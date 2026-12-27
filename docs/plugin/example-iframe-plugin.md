@@ -119,14 +119,14 @@ import { InputRule } from '@milkdown/kit/prose/inputrules'
 import { $inputRule } from '@milkdown/kit/utils'
 
 const iframeInputRule = $inputRule(
-  () =>
+  (ctx) =>
     new InputRule(
       /::iframe\{src\="(?<src>[^"]+)?"?\}/,
       (state, match, start, end) => {
         const [okay, src = ''] = match
         const { tr } = state
         if (okay) {
-          tr.replaceWith(start - 1, end, iframeNode.type().create({ src }))
+          tr.replaceWith(start - 1, end, iframeNode.type(ctx).create({ src }))
         }
         return tr
       }
@@ -145,8 +145,8 @@ import { Editor } from '@milkdown/kit/core'
 import { commonmark } from '@milkdown/kit/preset/commonmark'
 
 Editor.make()
-  .use([remarkDirective, iframeNode, iframeInputRule])
   .use(commonmark)
+  .use([...remarkDirective, iframeNode, iframeInputRule])
   .create()
 ```
 
