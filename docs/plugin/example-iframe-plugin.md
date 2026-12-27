@@ -70,7 +70,6 @@ const iframeNode = $node('iframe', () => ({
   toDOM: (node: Node) => [
     'iframe',
     { ...node.attrs, contenteditable: false }, // Prevent editing iframe content
-    0,
   ],
 }))
 ```
@@ -79,7 +78,7 @@ const iframeNode = $node('iframe', () => ({
 
 ---
 
-The parser converts our markdown syntax into ProseMirror nodes. It looks for the `leafDirective` type with the name "iframe".
+The parser converts our markdown syntax into ProseMirror nodes. It looks for the `leafDirective` type with the name "iframe". Add this `parseMarkdown` property to the `$node` schema from step 2.
 
 ```typescript
 parseMarkdown: {
@@ -94,7 +93,7 @@ parseMarkdown: {
 
 ---
 
-The serializer converts ProseMirror nodes back to markdown format.
+The serializer converts ProseMirror nodes back to markdown format. Add this `toMarkdown` property to the same schema.
 
 ```typescript
 toMarkdown: {
@@ -121,7 +120,7 @@ import { $inputRule } from '@milkdown/kit/utils'
 const iframeInputRule = $inputRule(
   (ctx) =>
     new InputRule(
-      /::iframe\{src\="(?<src>[^"]+)?"?\}/,
+      /^::iframe\{src\="(?<src>[^"]+)?"?\}/,
       (state, match, start, end) => {
         const [okay, src = ''] = match
         const { tr } = state
