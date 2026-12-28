@@ -3,6 +3,7 @@ import { Container } from '@enorim/di'
 import { JotaiStoreProvider } from '@/di'
 
 import { DocSearchConfig } from './doc-search'
+import { PlaygroundScope, PlaygroundService } from './playground'
 import { ThemeService } from './theme'
 import { ToastService } from './toast'
 
@@ -14,7 +15,7 @@ const docSearch: DocSearchConfig = {
   indexName: import.meta.env.DOCSEARCH_INDEX_NAME || '',
 }
 
-/// The services of the root scope. All registrations are done here, once.
+/// The services of all scopes. All registrations are done here, once.
 /// The container holds only definitions. Each `useSetupDIProvider` call makes
 /// its own instances, so prerendered pages do not share state.
 export const rootContainer = new Container()
@@ -24,3 +25,7 @@ rootContainer
   .addImpl(DocSearchConfig, docSearch)
   .add(ThemeService, [JotaiStoreProvider])
   .add(ToastService, [JotaiStoreProvider])
+  // The Playground page has its own store, so its state goes away with it.
+  .scope(PlaygroundScope)
+  .add(JotaiStoreProvider)
+  .add(PlaygroundService, [JotaiStoreProvider, ToastService])

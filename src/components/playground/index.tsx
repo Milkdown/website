@@ -1,13 +1,10 @@
 import clsx from 'clsx'
-import { useAtomCallback } from 'jotai/utils'
-import { FC, useCallback, useState } from 'react'
+import { FC, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 
 import { clientOnly } from '@/components/client-only'
 import Loading from '@/components/loading'
 import { useHydrated } from '@/hooks'
-
-import { cmAPI, crepeAPI, focus } from './atom'
 
 const PlaygroundMilkdown = clientOnly(() => import('./Crepe'), <Loading />)
 
@@ -26,24 +23,6 @@ export const Dual: FC = () => {
     setExpand(hasExpand)
   }
 
-  const onMilkdownChange = useAtomCallback(
-    useCallback((get, _set, markdown: string) => {
-      const cmAPIValue = get(cmAPI)
-      const lock = get(focus) === 'cm'
-      if (lock) return
-
-      cmAPIValue.update(markdown)
-    }, [])
-  )
-
-  const onCodemirrorChange = useAtomCallback(
-    useCallback((get, _set, getCode: () => string) => {
-      const value = getCode()
-      const crepeAPIValue = get(crepeAPI)
-      crepeAPIValue.update(value)
-    }, [])
-  )
-
   return (
     <>
       <div
@@ -54,7 +33,7 @@ export const Dual: FC = () => {
             : 'fixed left-0 w-full md:bottom-0 md:w-1/2'
         )}
       >
-        <PlaygroundMilkdown onChange={onMilkdownChange} />
+        <PlaygroundMilkdown />
       </div>
       <div
         className={clsx(
@@ -72,7 +51,6 @@ export const Dual: FC = () => {
               navigate('/playground')
             }
           }}
-          onChange={onCodemirrorChange}
         />
       </div>
     </>

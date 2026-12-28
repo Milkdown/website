@@ -1,22 +1,17 @@
 import { EditorView } from '@codemirror/view'
-import { useAtomValue, useSetAtom } from 'jotai'
 import { FC, useLayoutEffect, useRef } from 'react'
 
 import { useService, useServiceAtomValue } from '@/di'
+import { PlaygroundService } from '@/services/playground'
 import { ThemeService } from '@/services/theme'
 
-import { cmAPI, markdown, focus } from '../atom'
 import { createCodeMirrorView, setCodeMirrorTheme } from './setup'
 
-export interface CodemirrorProps {
-  onChange: (getString: () => string) => void
-}
-export const Codemirror: FC<CodemirrorProps> = ({ onChange }) => {
+export const Codemirror: FC = () => {
   const divRef = useRef<HTMLDivElement>(null)
   const dark = useServiceAtomValue(useService(ThemeService), 'darkMode')
-  const content = useAtomValue(markdown)
-  const setCmAPI = useSetAtom(cmAPI)
-  const setFocus = useSetAtom(focus)
+  const playground = useService(PlaygroundService)
+  const content = useServiceAtomValue(playground, 'markdown')
   const viewRef = useRef<EditorView | null>(null)
   // A theme change must not recreate the editor, so the creation effect reads
   // the theme from this ref and does not depend on it.
@@ -34,27 +29,21 @@ export const Codemirror: FC<CodemirrorProps> = ({ onChange }) => {
 
     const editor = createCodeMirrorView({
       root: divRef.current,
-      onChange,
-      setFocus,
+      onChange: (getCode) => playground.onCodemirrorChange(getCode),
+      setFocus: (focus) => playground.setFocus(focus),
       content,
       dark: darkRef.current,
     })
     viewRef.current = editor.view
-    setCmAPI({
-      loaded: true,
-      update: editor.setText,
-    })
+    const disconnect = playground.connectCodemirror({ update: editor.setText })
 
     return () => {
       editor.cancelPendingChange()
       viewRef.current = null
       editor.view.destroy()
-      setCmAPI({
-        loaded: false,
-        update: () => {},
-      })
+      disconnect()
     }
-  }, [onChange, content, setCmAPI, setFocus])
+  }, [content, playground])
 
   return (
     <div

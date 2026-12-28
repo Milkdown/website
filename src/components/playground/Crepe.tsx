@@ -6,18 +6,16 @@ import { listener, listenerCtx } from '@milkdown/kit/plugin/listener'
 import { EditorState } from '@milkdown/kit/prose/state'
 import { getMarkdown } from '@milkdown/kit/utils'
 import { eclipse } from '@uiw/codemirror-theme-eclipse'
-import { useAtomValue, useSetAtom } from 'jotai'
 import throttle from 'lodash.throttle'
 import { FC, useEffect, useLayoutEffect, useRef } from 'react'
 
+import type { CrepeConnection, EditorSignal } from '@/services/playground'
+
 import { useService, useServiceAtomValue } from '@/di'
+import { PlaygroundService } from '@/services/playground'
 import { ThemeService } from '@/services/theme'
 import { ToastService } from '@/services/toast'
-import { encode } from '@/utils/share'
 
-import type { EditorSignal } from './atom'
-
-import { crepeAPI, editorSignal, inspectorSource, markdown } from './atom'
 import { mdxComponents } from './mdx'
 
 let editorCount = 0
@@ -54,11 +52,7 @@ const replaceChangedRange = (state: EditorState, doc: Node) => {
     .setMeta('addToHistory', false)
 }
 
-interface MilkdownProps {
-  onChange: (markdown: string) => void
-}
-
-const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
+const CrepeEditor: FC = () => {
   const darkMode = useServiceAtomValue(useService(ThemeService), 'darkMode')
   const divRef = useRef<HTMLDivElement>(null)
   const loading = useRef(false)
@@ -67,10 +61,8 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
   // finds an editor still loading returns without a cleanup of its own.
   const dispose = useRef<(() => void) | null>(null)
   const toast = useService(ToastService)
-  const content = useAtomValue(markdown)
-  const setCrepeAPI = useSetAtom(crepeAPI)
-  const setInspectorSource = useSetAtom(inspectorSource)
-  const setEditorSignal = useSetAtom(editorSignal)
+  const playground = useService(PlaygroundService)
+  const content = useServiceAtomValue(playground, 'markdown')
   // The text to open the next editor with. A theme change recreates the
   // editor, and it must keep the user's text. A new `content` value replaces
   // the text.
@@ -125,7 +117,7 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
         if (!latestState) return
         if (docChanged) docTick++
         docChanged = false
-        setEditorSignal({
+        playground.setEditorSignal({
           editorId,
           docTick,
           ...readCursor(latestState),
@@ -153,7 +145,7 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
       () => {
         if (!unsent || destroyed) return
         unsent = false
-        onChange(crepe.getMarkdown())
+        playground.onCrepeChange(crepe.getMarkdown())
       },
       200,
       { leading: false }
@@ -222,28 +214,23 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
       }
 
       const schema = crepe.editor.action((ctx) => ctx.get(schemaCtx))
-      setInspectorSource({
+      playground.setInspectorSource({
         id: editorId,
         read: () => (destroyed ? [] : crepe.editor.inspect()),
         nodeTypes: Object.keys(schema.nodes),
         markTypes: Object.keys(schema.marks),
       })
       const view = crepe.editor.action((ctx) => ctx.get(editorViewCtx))
-      setEditorSignal({ editorId, docTick, ...readCursor(view.state), edit })
+      playground.setEditorSignal({
+        editorId,
+        docTick,
+        ...readCursor(view.state),
+        edit,
+      })
     })
 
-    const api = {
-      loaded: true,
-      onShare: () => {
-        const base64 = encode(crepe.editor.action(getMarkdown()))
-
-        const url = new URL(location.href)
-        url.searchParams.set('text', base64)
-        navigator.clipboard.writeText(url.toString()).then(() => {
-          toast.show('Share link copied.', 'success')
-        })
-        window.history.pushState({}, '', url.toString())
-      },
+    const connection: CrepeConnection = {
+      getMarkdown: () => crepe.editor.action(getMarkdown()),
       update: (remote: string) => {
         if (destroyed) return
         // Keep it until the editor is ready, then apply it.
@@ -254,7 +241,7 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
         applyRemote(remote)
       },
     }
-    setCrepeAPI(api)
+    const disconnect = playground.connectCrepe(connection)
 
     const disposeEditor = () => {
       if (destroyed) return
@@ -268,14 +255,11 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
       publishSignal.cancel()
       latestState = null
       if (ready) text.current.value = crepe.getMarkdown()
-      setInspectorSource((source) => (source?.id === editorId ? null : source))
-      crepe.destroy()
-      // A later editor may already have published its own API.
-      setCrepeAPI((current) =>
-        current === api
-          ? { loaded: false, onShare: () => {}, update: () => {} }
-          : current
+      playground.setInspectorSource((source) =>
+        source?.id === editorId ? null : source
       )
+      crepe.destroy()
+      disconnect()
     }
     dispose.current = disposeEditor
 
@@ -283,15 +267,7 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
       if (loading.current) return
       disposeEditor()
     }
-  }, [
-    content,
-    darkMode,
-    onChange,
-    setCrepeAPI,
-    setEditorSignal,
-    setInspectorSource,
-    toast,
-  ])
+  }, [content, darkMode, playground, toast])
 
   return <div className="crepe flex h-full flex-1 flex-col" ref={divRef} />
 }
