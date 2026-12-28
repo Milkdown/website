@@ -10,8 +10,9 @@ import { useAtomValue, useSetAtom } from 'jotai'
 import throttle from 'lodash.throttle'
 import { FC, useEffect, useLayoutEffect, useRef } from 'react'
 
-import { useToast } from '@/components/toast'
-import { useDarkMode } from '@/providers'
+import { useService, useServiceAtomValue } from '@/di'
+import { ThemeService } from '@/services/theme'
+import { ToastService } from '@/services/toast'
 import { encode } from '@/utils/share'
 
 import type { EditorSignal } from './atom'
@@ -58,14 +59,14 @@ interface MilkdownProps {
 }
 
 const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
-  const darkMode = useDarkMode()
+  const darkMode = useServiceAtomValue(useService(ThemeService), 'darkMode')
   const divRef = useRef<HTMLDivElement>(null)
   const loading = useRef(false)
   const mounted = useRef(true)
   // Destroys the current editor. Kept in a ref because an effect run that
   // finds an editor still loading returns without a cleanup of its own.
   const dispose = useRef<(() => void) | null>(null)
-  const toast = useToast()
+  const toast = useService(ToastService)
   const content = useAtomValue(markdown)
   const setCrepeAPI = useSetAtom(crepeAPI)
   const setInspectorSource = useSetAtom(inspectorSource)
@@ -106,7 +107,7 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
         },
         [Crepe.Feature.LinkTooltip]: {
           onCopyLink: () => {
-            toast('Link copied', 'success')
+            toast.show('Link copied', 'success')
           },
         },
       },
@@ -239,7 +240,7 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
         const url = new URL(location.href)
         url.searchParams.set('text', base64)
         navigator.clipboard.writeText(url.toString()).then(() => {
-          toast('Share link copied.', 'success')
+          toast.show('Share link copied.', 'success')
         })
         window.history.pushState({}, '', url.toString())
       },

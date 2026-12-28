@@ -215,6 +215,9 @@ importers:
       '@docsearch/js':
         specifier: ^5.2.0
         version: 5.2.0
+      '@enorim/di':
+        specifier: 0.0.3
+        version: 0.0.3
       '@floating-ui/dom':
         specifier: ^1.6.5
         version: 1.7.6
@@ -1037,6 +1040,9 @@ packages:
 
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
+
+  '@enorim/di@0.0.3':
+    resolution: {integrity: sha512-uuw0FXMlt62ARI6+F7trky1fZ+I6S6rETpQ9n7UVXCidMwfeLKbIZNqJDu6WKmqFuYtjQMSqoxu4WPFEzozm5w==}
 
   '@esbuild/aix-ppc64@0.27.7':
     resolution: {integrity: sha512-EKX3Qwmhz1eMdEJokhALr0YiD0lhQNwDqkPYyPhiSwKrh7/4KRjQc04sZ8db+5DVVnZ1LmbNDI1uAMPEUBnQPg==}
@@ -6371,6 +6377,8 @@ snapshots:
     dependencies:
       tslib: 2.8.1
     optional: true
+
+  '@enorim/di@0.0.3': {}
 
   '@esbuild/aix-ppc64@0.27.7':
     optional: true

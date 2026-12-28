@@ -2,7 +2,8 @@ import { EditorView } from '@codemirror/view'
 import { useAtomValue, useSetAtom } from 'jotai'
 import { FC, useLayoutEffect, useRef } from 'react'
 
-import { useDarkMode } from '@/providers'
+import { useService, useServiceAtomValue } from '@/di'
+import { ThemeService } from '@/services/theme'
 
 import { cmAPI, markdown, focus } from '../atom'
 import { createCodeMirrorView, setCodeMirrorTheme } from './setup'
@@ -12,7 +13,7 @@ export interface CodemirrorProps {
 }
 export const Codemirror: FC<CodemirrorProps> = ({ onChange }) => {
   const divRef = useRef<HTMLDivElement>(null)
-  const dark = useDarkMode()
+  const dark = useServiceAtomValue(useService(ThemeService), 'darkMode')
   const content = useAtomValue(markdown)
   const setCmAPI = useSetAtom(cmAPI)
   const setFocus = useSetAtom(focus)

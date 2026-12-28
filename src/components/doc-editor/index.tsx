@@ -6,9 +6,10 @@ import { eclipse } from '@uiw/codemirror-theme-eclipse'
 import { FC, useEffect, useRef, useState } from 'react'
 
 import Outline from '@/components/outline'
-import { useDarkMode } from '@/providers'
+import { useService, useServiceAtomValue } from '@/di'
+import { ThemeService } from '@/services/theme'
+import { ToastService } from '@/services/toast'
 
-import { useToast } from '../toast'
 import { Button } from './Button'
 import { iframePlugin } from './iframePlugin'
 
@@ -16,9 +17,9 @@ const Doc: FC<{ content: string; url: string }> = ({ content, url }) => {
   const [outlines, setOutlines] = useState<
     { text: string; level: number; id: string }[]
   >([])
-  const darkMode = useDarkMode()
+  const darkMode = useServiceAtomValue(useService(ThemeService), 'darkMode')
   const divRef = useRef<HTMLDivElement>(null)
-  const toast = useToast()
+  const toast = useService(ToastService)
   const loading = useRef(false)
 
   useEffect(() => {
@@ -37,7 +38,7 @@ const Doc: FC<{ content: string; url: string }> = ({ content, url }) => {
         },
         [Crepe.Feature.LinkTooltip]: {
           onCopyLink: () => {
-            toast('Link copied', 'success')
+            toast.show('Link copied', 'success')
           },
         },
       },

@@ -20,7 +20,9 @@ export default defineConfig({
   envPrefix: ['VITE_', 'DOCSEARCH_'],
   ssr: {
     // The prerender runs in Node.js. Bundle these CommonJS packages, so that Vite converts their exports for ESM imports.
-    noExternal: ['lz-string', 'react-spinners'],
+    // `@enorim/di` 0.0.3 has relative imports without file extensions in its
+    // ESM output, which Node cannot load. Vite resolves them when it bundles.
+    noExternal: ['lz-string', 'react-spinners', '@enorim/di'],
   },
   plugins: [
     reactRouter(),

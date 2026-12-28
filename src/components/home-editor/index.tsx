@@ -1,12 +1,13 @@
 import { Crepe } from '@milkdown/crepe'
 import { FC, useLayoutEffect, useRef } from 'react'
 
-import { useToast } from '../toast'
+import { useService } from '@/di'
+import { ToastService } from '@/services/toast'
 
 const HomeEditor: FC<{ value: string }> = ({ value }) => {
   const divRef = useRef<HTMLDivElement>(null)
   const loading = useRef(false)
-  const toast = useToast()
+  const toast = useService(ToastService)
 
   useLayoutEffect(() => {
     if (!divRef.current) return
@@ -22,7 +23,7 @@ const HomeEditor: FC<{ value: string }> = ({ value }) => {
       featureConfigs: {
         [Crepe.Feature.LinkTooltip]: {
           onCopyLink: () => {
-            toast('Link copied', 'success')
+            toast.show('Link copied', 'success')
           },
         },
       },
