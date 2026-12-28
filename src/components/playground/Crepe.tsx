@@ -6,7 +6,6 @@ import { listener, listenerCtx } from '@milkdown/kit/plugin/listener'
 import { EditorState } from '@milkdown/kit/prose/state'
 import { getMarkdown } from '@milkdown/kit/utils'
 import { eclipse } from '@uiw/codemirror-theme-eclipse'
-import { nord } from '@uiw/codemirror-theme-nord'
 import throttle from 'lodash.throttle'
 import { FC, useEffect, useLayoutEffect, useRef } from 'react'
 
@@ -16,6 +15,7 @@ import { useService, useServiceAtomValue } from '@/di'
 import { PlaygroundService } from '@/services/playground'
 import { ThemeService } from '@/services/theme'
 import { ToastService } from '@/services/toast'
+import { nord } from '@/utils/codemirror-theme'
 
 import { mdxComponents } from './mdx'
 
