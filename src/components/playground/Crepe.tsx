@@ -6,6 +6,7 @@ import { listener, listenerCtx } from '@milkdown/kit/plugin/listener'
 import { EditorState } from '@milkdown/kit/prose/state'
 import { getMarkdown } from '@milkdown/kit/utils'
 import { eclipse } from '@uiw/codemirror-theme-eclipse'
+import { nord } from '@uiw/codemirror-theme-nord'
 import throttle from 'lodash.throttle'
 import { FC, useEffect, useLayoutEffect, useRef } from 'react'
 
@@ -95,7 +96,7 @@ const CrepeEditor: FC = () => {
           components: mdxComponents,
         },
         [Crepe.Feature.CodeMirror]: {
-          theme: darkMode ? undefined : eclipse,
+          theme: darkMode ? nord : eclipse,
         },
         [Crepe.Feature.LinkTooltip]: {
           onCopyLink: () => {

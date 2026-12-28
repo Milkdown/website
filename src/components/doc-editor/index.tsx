@@ -3,6 +3,7 @@ import { editorViewCtx, editorViewOptionsCtx } from '@milkdown/kit/core'
 import { listener, listenerCtx } from '@milkdown/kit/plugin/listener'
 import { outline } from '@milkdown/kit/utils'
 import { eclipse } from '@uiw/codemirror-theme-eclipse'
+import { nord } from '@uiw/codemirror-theme-nord'
 import { FC, useEffect, useRef, useState } from 'react'
 
 import Outline from '@/components/outline'
@@ -34,7 +35,7 @@ const Doc: FC<{ content: string; url: string }> = ({ content, url }) => {
       },
       featureConfigs: {
         [Crepe.Feature.CodeMirror]: {
-          theme: darkMode ? undefined : eclipse,
+          theme: darkMode ? nord : eclipse,
         },
         [Crepe.Feature.LinkTooltip]: {
           onCopyLink: () => {
