@@ -6,9 +6,23 @@ import { disposeSymbol } from '@/di/polyfill'
 
 const STORAGE_KEY = 'darkMode'
 
+// The storage can throw, for example when the browser blocks site data.
+// The theme then works for the page session only.
 const readStoredDarkMode = (): boolean | null => {
-  const stored = localStorage.getItem(STORAGE_KEY)
-  return stored ? stored === 'true' : null
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY)
+    return stored ? stored === 'true' : null
+  } catch {
+    return null
+  }
+}
+
+const writeStoredDarkMode = (darkMode: boolean) => {
+  try {
+    localStorage.setItem(STORAGE_KEY, String(darkMode))
+  } catch {
+    // Keep the in-memory value.
+  }
 }
 
 const readInitialDarkMode = () => {
@@ -34,8 +48,8 @@ export class ThemeService {
   }
 
   setDarkMode(darkMode: boolean) {
-    localStorage.setItem(STORAGE_KEY, String(darkMode))
     this.store.set(this.darkModeAtom, darkMode)
+    writeStoredDarkMode(darkMode)
   }
 
   toggleDarkMode() {
