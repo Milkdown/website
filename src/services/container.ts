@@ -1,4 +1,3 @@
-import '@/di/polyfill'
 import { Container } from '@enorim/di'
 
 import { JotaiStoreProvider } from '@/di'

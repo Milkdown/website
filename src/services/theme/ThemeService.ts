@@ -1,4 +1,3 @@
-import '@/di/polyfill'
 import { atom } from 'jotai'
 
 import type { JotaiStoreProvider } from '@/di'
