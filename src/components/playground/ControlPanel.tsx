@@ -2,14 +2,12 @@ import type { FC } from 'react'
 
 import * as Tabs from '@radix-ui/react-tabs'
 import clsx from 'clsx'
-import { useAtomValue } from 'jotai'
 import { useState } from 'react'
 
 import { clientOnly } from '@/components/client-only'
-import { crepeAPI } from '@/components/playground/atom'
+import { useService } from '@/di'
 import { useLinkClass } from '@/hooks'
-
-import type { CodemirrorProps } from './codemirror'
+import { PlaygroundService } from '@/services/playground'
 
 import pkgJson from '../../../package.json'
 import { Codemirror } from './codemirror'
@@ -30,14 +28,14 @@ const tabClass = clsx(
   'dark:data-[state=active]:bg-gray-900 dark:data-[state=active]:text-gray-50'
 )
 
-interface ControlPanelProps extends CodemirrorProps {
+interface ControlPanelProps {
   hide: boolean
   setHide: (hide: boolean) => void
 }
 
-const ControlPanel: FC<ControlPanelProps> = ({ hide, onChange, setHide }) => {
+const ControlPanel: FC<ControlPanelProps> = ({ hide, setHide }) => {
   const linkClass = useLinkClass()
-  const { onShare } = useAtomValue(crepeAPI)
+  const playground = useService(PlaygroundService)
   const [tab, setTab] = useState<PanelTab>('markdown')
 
   // When the editor is expanded, the panel is hidden, not removed.
@@ -64,7 +62,7 @@ const ControlPanel: FC<ControlPanelProps> = ({ hide, onChange, setHide }) => {
           </button>
 
           <button
-            onClick={() => onShare()}
+            onClick={() => playground.share()}
             className={clsx(
               linkClass(false),
               'flex h-12 w-12 items-center justify-center rounded-sm',
@@ -114,7 +112,7 @@ const ControlPanel: FC<ControlPanelProps> = ({ hide, onChange, setHide }) => {
           </Tabs.List>
           <div className="flex">
             <button
-              onClick={() => onShare()}
+              onClick={() => playground.share()}
               className={clsx(
                 linkClass(false),
                 'flex h-8 w-8 items-center justify-center rounded-full',
@@ -133,7 +131,7 @@ const ControlPanel: FC<ControlPanelProps> = ({ hide, onChange, setHide }) => {
           forceMount
           className="flex min-h-0 flex-1 flex-col data-[state=inactive]:hidden"
         >
-          <Codemirror onChange={onChange} />
+          <Codemirror />
         </Tabs.Content>
         <Tabs.Content value="inspector" className="min-h-0 flex-1">
           <Inspector />

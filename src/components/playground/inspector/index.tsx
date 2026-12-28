@@ -1,7 +1,6 @@
 import type { FC, ReactNode } from 'react'
 
 import clsx from 'clsx'
-import { useAtomValue } from 'jotai'
 import {
   useCallback,
   useEffect,
@@ -11,10 +10,12 @@ import {
   useState,
 } from 'react'
 
+import { useService, useServiceAtomValue } from '@/di'
+import { PlaygroundService } from '@/services/playground'
+
 import type { Target } from './focus'
 import type { Family, Model } from './model'
 
-import { editorSignal, inspectorSource } from '../atom'
 import { DetailSheet, sheetSize } from './DetailSheet'
 import { Diagram } from './Diagram'
 import { matchPlugins, sameTarget } from './focus'
@@ -74,8 +75,9 @@ const useSize = () => {
 }
 
 const Inspector: FC = () => {
-  const source = useAtomValue(inspectorSource)
-  const signal = useAtomValue(editorSignal)
+  const playground = useService(PlaygroundService)
+  const source = useServiceAtomValue(playground, 'inspectorSource')
+  const signal = useServiceAtomValue(playground, 'editorSignal')
   const wide = useMedia('(min-width: 768px)', true)
   const reducedMotion = useMedia('(prefers-reduced-motion: reduce)', false)
 

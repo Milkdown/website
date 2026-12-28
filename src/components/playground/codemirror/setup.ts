@@ -38,7 +38,7 @@ import { nord } from '@uiw/codemirror-theme-nord'
 import fastDiff from 'fast-diff'
 import debounce from 'lodash.debounce'
 
-import { FocusType } from '@/components/playground/atom'
+import type { FocusType } from '@/services/playground'
 
 const basicSetup: Extension = [
   highlightActiveLineGutter(),
