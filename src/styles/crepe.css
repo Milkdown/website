@@ -109,6 +109,11 @@ div:not(.expanded) .crepe > .milkdown > .ProseMirror {
   @apply md:px-[120px]! md:py-[60px]!;
 }
 
+/* The editor of the home agent demo is in a narrow column. */
+.crepe.crepe-demo > .milkdown > .ProseMirror {
+  @apply px-4! md:px-8! md:py-10! lg:px-12!;
+}
+
 .crepe-doc > .milkdown > .ProseMirror {
   @apply px-3! py-0!;
 }

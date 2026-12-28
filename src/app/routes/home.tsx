@@ -10,6 +10,8 @@ import { seo } from '@/utils/seo'
 
 const gettingStarted = '/docs/guide/getting-started'
 const playground = '/playground'
+const aiGuide = '/docs/guide/ai-feature'
+const agentBlog = '/blog/agent-sessions-in-milkdown'
 
 const doc = `
 # Like this one
@@ -36,6 +38,11 @@ const HomeEditor = clientOnly(
   <Loading />
 )
 
+const HomeAgentDemo = clientOnly(
+  () => import('@/components/home-agent-demo'),
+  <Loading />
+)
+
 const InfoCardData = [
   {
     emoji: '🔩',
@@ -56,6 +63,24 @@ const InfoCardData = [
     emoji: '💡',
     title: 'Reliable',
     desc: 'Milkdown is built on top of some great libraries, such as ProseMirror, Y.js, and Remark, which means you can use their community and eco system to get help.',
+  },
+]
+
+const aiPoints = [
+  {
+    icon: 'description',
+    title: 'Markdown in, Markdown out',
+    desc: 'People edit rich text. Models read and write the same Markdown. Nothing gets lost between them.',
+  },
+  {
+    icon: 'build',
+    title: 'Tools for agents',
+    desc: 'An agent reads, searches and changes blocks of the document. It does not write the full document again.',
+  },
+  {
+    icon: 'rule',
+    title: 'You decide',
+    desc: 'Each AI change shows as a diff. Accept it or reject it. Your app owns the model and the API key.',
   },
 ]
 
@@ -81,7 +106,8 @@ export default function Home() {
               'liquid-content liquid-delay-500 opacity-0'
             )}
           >
-            A plugin driven framework to build WYSIWYG Markdown editor.
+            A plugin driven framework to build WYSIWYG Markdown editor,
+            <br className="hidden sm:inline" /> for humans and AI alike.
           </p>
           <div
             className={clsx(
@@ -98,7 +124,7 @@ export default function Home() {
           </div>
         </div>
       </Liquid>
-      <div className="mx-8 mb-10 md:mx-24 md:mb-24 lg:mx-40 xl:mx-80 2xl:mx-auto 2xl:max-w-4xl">
+      <div className="mx-8 mb-10 md:mx-24 md:mb-24 lg:mx-40 xl:mx-60 2xl:mx-auto 2xl:max-w-5xl">
         <div className="mt-10 md:mt-24">
           <HomeEditor value={doc.trim()} />
         </div>
@@ -112,6 +138,50 @@ export default function Home() {
             />
           ))}
         </div>
+        <section className="mt-16 md:mt-32">
+          <div className="text-center">
+            <h2 className="text-nord-neutral dark:text-nord-neutral-dark text-2xl font-bold md:text-4xl">
+              Write with AI
+            </h2>
+            <p className="text-nord-neutral/[.87] dark:text-nord-neutral-dark/[.87] mx-auto mt-4 max-w-2xl md:text-lg">
+              The Markdown that people edit is also the Markdown that models
+              read and write. Let an AI suggest changes in the same editor, and
+              keep the last word.
+            </p>
+          </div>
+          <div className="mt-8 md:mt-12">
+            <HomeAgentDemo />
+          </div>
+          <div className="mt-8 grid grid-cols-1 gap-6 md:mt-12 md:grid-cols-3">
+            {aiPoints.map((point) => (
+              <div
+                key={point.title}
+                className="text-nord-neutral/[.87] dark:text-nord-neutral-dark/[.87] text-center md:text-left"
+              >
+                <div className="flex items-center justify-center gap-2 font-bold md:justify-start">
+                  <span className="material-symbols-outlined text-nord-primary">
+                    {point.icon}
+                  </span>
+                  {point.title}
+                </div>
+                <p className="mt-2 text-sm font-light md:text-base">
+                  {point.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="text-nord-neutral/[.7] dark:text-nord-neutral-dark/[.7] mt-8 text-center text-sm">
+            Learn more in the{' '}
+            <Link className="text-nord-primary underline" to={aiGuide}>
+              AI Feature guide
+            </Link>{' '}
+            and{' '}
+            <Link className="text-nord-primary underline" to={agentBlog}>
+              Agent Sessions in Milkdown
+            </Link>
+            .
+          </p>
+        </section>
       </div>
     </div>
   )

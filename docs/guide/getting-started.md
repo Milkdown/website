@@ -2,6 +2,8 @@
 
 Milkdown is a powerful WYSIWYG markdown editor that combines the simplicity of markdown with the flexibility of a modern editor. It's designed to be lightweight yet extensible, making it perfect for both simple and complex editing needs.
 
+Because the document is always Markdown, Milkdown also works well with AI. Models read and write the same Markdown that people edit, and the user reviews each AI change before it applies.
+
 ## Quick Start
 
 The fastest way to get started is using `@milkdown/crepe`:
@@ -44,6 +46,7 @@ This modular architecture allows you to enable or disable features as needed, fr
 ## Key Features
 
 - 📝 **WYSIWYG Markdown** - Write markdown in an elegant way
+- 🤖 **AI Collaboration** - Stream AI output into the document, give agents tools to change it, and review each change. See [AI Feature](/docs/guide/ai-feature)
 - 🎨 **Themable** - Create your own theme and publish it as an npm package
 - 🎮 **Hackable** - Create your own plugin to support your awesome idea
 - 🦾 **Reliable** - Built on top of [prosemirror](https://prosemirror.net/) and [remark](https://github.com/remarkjs/remark)
