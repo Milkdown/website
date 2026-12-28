@@ -7,14 +7,11 @@ import {
   type ServiceScope,
 } from '@enorim/di'
 import { useAtomValue } from 'jotai'
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
 
 export const DIContext = createContext<ServiceProvider | null>(null)
 
 const useParentProvider = () => useContext(DIContext)
-
-const isDisposed = (provider: ServiceProvider) =>
-  (provider as { disposed?: boolean }).disposed === true
 
 /// Makes one provider for each mount of the calling component, and disposes it
 /// on unmount. Give the result to the children with `<DIContext value={...}>`.
@@ -24,8 +21,11 @@ const isDisposed = (provider: ServiceProvider) =>
 /// that parent changes, it makes a new provider, so the services of the scope
 /// never resolve from a disposed parent.
 ///
-/// React StrictMode runs an effect, its cleanup, and the effect again. The
-/// cleanup disposes the first provider, so the second run makes a new one.
+/// The provider and its services stay the same for the whole mount. React
+/// StrictMode runs an effect, its cleanup, and the effect again. Thus the
+/// cleanup does not dispose at once: it waits one task, and the second effect
+/// run cancels it. A component that captured a service in an effect, such as
+/// an editor callback, then keeps writing to the service that React reads.
 ///
 /// On the server, effects do not run and the provider is not disposed. Thus a
 /// service must not hold a resource that needs a cleanup until a client-only
@@ -43,6 +43,10 @@ export function useSetupDIProvider(
     return container.provider(scope, parent)
   }
   const [state, setState] = useState(() => ({ parent, provider: create() }))
+  const pendingDispose = useRef<{
+    provider: ServiceProvider
+    timer: ReturnType<typeof setTimeout>
+  } | null>(null)
 
   let current = state
   if (scope && state.parent !== parent) {
@@ -54,14 +58,21 @@ export function useSetupDIProvider(
   const { provider } = current
 
   useEffect(() => {
-    if (isDisposed(provider)) {
-      setState({ parent, provider: create() })
-      return
+    const pending = pendingDispose.current
+    if (pending?.provider === provider) {
+      // StrictMode ran the effect again: keep the provider.
+      clearTimeout(pending.timer)
+      pendingDispose.current = null
     }
-    return () => provider.dispose()
-    // The container and the scope are static. The parent is part of the
-    // provider: a new parent gives a new provider.
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
+    return () => {
+      const timer = setTimeout(() => {
+        if (pendingDispose.current?.timer === timer) {
+          pendingDispose.current = null
+        }
+        provider.dispose()
+      })
+      pendingDispose.current = { provider, timer }
+    }
   }, [provider])
 
   return provider

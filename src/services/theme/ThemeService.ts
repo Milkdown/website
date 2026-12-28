@@ -22,7 +22,7 @@ const readInitialDarkMode = () => {
 }
 
 /// Owns the dark mode. The user choice is kept in `localStorage`. Until the
-/// user makes a choice, the dark mode follows the system theme.
+/// user makes a choice, each page load uses the system theme.
 export class ThemeService {
   readonly store: JotaiStoreProvider['store']
   readonly darkModeAtom = atom(readInitialDarkMode())
@@ -42,8 +42,12 @@ export class ThemeService {
     this.setDarkMode(!this.store.get(this.darkModeAtom))
   }
 
-  /// Client only. Applies the theme to the document and follows the system
-  /// theme. Call it from an effect, and call the result in the cleanup.
+  /// Client only. Applies the theme to the document and keeps it applied.
+  /// Call it from an effect, and call the result in the cleanup.
+  ///
+  /// It does not follow a system theme change while the page is open: a
+  /// theme change recreates the editors, and the Playground editor then
+  /// loses its undo history. The next page load reads the system theme again.
   connect(): () => void {
     this.teardown?.()
 
@@ -60,16 +64,8 @@ export class ThemeService {
     apply()
     const unsubscribe = this.store.sub(this.darkModeAtom, apply)
 
-    const media = window.matchMedia('(prefers-color-scheme: dark)')
-    const onSystemChange = (event: MediaQueryListEvent) => {
-      if (readStoredDarkMode() !== null) return
-      this.store.set(this.darkModeAtom, event.matches)
-    }
-    media.addEventListener('change', onSystemChange)
-
     const teardown = () => {
       unsubscribe()
-      media.removeEventListener('change', onSystemChange)
       if (this.teardown === teardown) this.teardown = null
     }
     this.teardown = teardown
