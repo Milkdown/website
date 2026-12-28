@@ -20,7 +20,9 @@ const isDisposed = (provider: ServiceProvider) =>
 /// on unmount. Give the result to the children with `<DIContext value={...}>`.
 ///
 /// Without `scope`, it makes a root provider. With `scope`, it makes a scoped
-/// provider whose parent is the provider from the nearest `DIContext`.
+/// provider whose parent is the provider from the nearest `DIContext`. When
+/// that parent changes, it makes a new provider, so the services of the scope
+/// never resolve from a disposed parent.
 ///
 /// React StrictMode runs an effect, its cleanup, and the effect again. The
 /// cleanup disposes the first provider, so the second run makes a new one.
@@ -33,22 +35,34 @@ export function useSetupDIProvider(
   scope?: ServiceScope
 ): ServiceProvider {
   const parent = useParentProvider()
-  const create = () => {
+  const create = (): ServiceProvider => {
     if (!scope) return container.provider()
     if (!parent) {
       throw new Error('A scoped DI provider needs a parent DIContext.')
     }
     return container.provider(scope, parent)
   }
-  const [provider, setProvider] = useState(create)
+  const [state, setState] = useState(() => ({ parent, provider: create() }))
+
+  let current = state
+  if (scope && state.parent !== parent) {
+    // Update during render: React renders this component again at once,
+    // before the children see the old provider.
+    current = { parent, provider: create() }
+    setState(current)
+  }
+  const { provider } = current
 
   useEffect(() => {
-    const current = isDisposed(provider) ? create() : provider
-    if (current !== provider) setProvider(current)
-    return () => current.dispose()
-    // The container and the scope are static, so the effect runs only on mount.
+    if (isDisposed(provider)) {
+      setState({ parent, provider: create() })
+      return
+    }
+    return () => provider.dispose()
+    // The container and the scope are static. The parent is part of the
+    // provider: a new parent gives a new provider.
     // oxlint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [provider])
 
   return provider
 }
