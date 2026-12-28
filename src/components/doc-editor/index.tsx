@@ -54,12 +54,12 @@ const Doc: FC<{ content: string; url: string }> = ({ content, url }) => {
 
         ctx
           .get(listenerCtx)
-          .mounted((ctx) => {
-            setOutlines(outline()(ctx))
+          .mounted((mountedCtx) => {
+            setOutlines(outline()(mountedCtx))
           })
-          .markdownUpdated((ctx) => {
-            const view = ctx.get(editorViewCtx)
-            if (view.state?.doc) setOutlines(outline()(ctx))
+          .markdownUpdated((updatedCtx) => {
+            const view = updatedCtx.get(editorViewCtx)
+            if (view.state?.doc) setOutlines(outline()(updatedCtx))
           })
       })
       .use(iframePlugin)

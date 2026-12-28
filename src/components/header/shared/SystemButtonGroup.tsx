@@ -5,25 +5,34 @@ import { FC, ReactNode, useEffect, useRef } from 'react'
 import { Github } from '@/components/svg-icon'
 import { useDocSearch, useSetDarkMode } from '@/providers'
 
-const SystemButtonItem: FC<{ children: ReactNode; onClick?: () => void }> = ({
-  children,
-  onClick,
-}) => {
-  return (
-    <div
-      onClick={onClick}
-      className={clsx(
-        'flex h-8 w-8 items-center justify-center',
-        'fill-nord-neutral cursor-pointer rounded-sm',
-        'text-nord-neutral dark:text-nord-neutral-dark',
-        'fill-nord-neutral dark:fill-nord-neutral-dark',
-        'hover:bg-nord-outline/80 dark:hover:bg-nord-outline-dark/80',
-        'hover:bg-nord-secondary-deep/[0.12] active:bg-nord-secondary-deep/20 dark:hover:bg-nord-secondary-deep/[0.12] dark:active:bg-nord-secondary-deep/20 transition'
-      )}
-    >
-      {children}
-    </div>
-  )
+const systemButtonItemClass = clsx(
+  'flex h-8 w-8 items-center justify-center',
+  'fill-nord-neutral cursor-pointer rounded-sm',
+  'text-nord-neutral dark:text-nord-neutral-dark',
+  'fill-nord-neutral dark:fill-nord-neutral-dark',
+  'hover:bg-nord-outline/80 dark:hover:bg-nord-outline-dark/80',
+  'hover:bg-nord-secondary-deep/[0.12] active:bg-nord-secondary-deep/20 dark:hover:bg-nord-secondary-deep/[0.12] dark:active:bg-nord-secondary-deep/20 transition'
+)
+
+const SystemButtonItem: FC<{
+  children: ReactNode
+  onClick?: () => void
+  ariaLabel?: string
+}> = ({ children, onClick, ariaLabel }) => {
+  // Render a real button when the item is clickable, so keyboard users can use it.
+  if (onClick) {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        aria-label={ariaLabel}
+        className={systemButtonItemClass}
+      >
+        {children}
+      </button>
+    )
+  }
+  return <div className={systemButtonItemClass}>{children}</div>
 }
 
 export const SystemButtonGroup = () => {
@@ -62,7 +71,10 @@ export const SystemButtonGroup = () => {
           <Github />
         </SystemButtonItem>
       </a>
-      <SystemButtonItem onClick={() => setDarkMode((x) => !x)}>
+      <SystemButtonItem
+        onClick={() => setDarkMode((x) => !x)}
+        ariaLabel="Toggle dark mode"
+      >
         <div className="material-symbols-outlined">dark_mode</div>
       </SystemButtonItem>
     </div>

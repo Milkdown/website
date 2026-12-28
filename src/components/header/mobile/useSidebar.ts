@@ -18,8 +18,7 @@ export function useSidebar() {
   const closeCallback = useAtomCallback(
     useCallback((get, set, event: Event) => {
       const target = event.target as HTMLElement
-      const open = get(mobileSidebarOpen)
-      if (open) {
+      if (get(mobileSidebarOpen)) {
         if (
           sidebarRef.current?.contains(target) ||
           buttonRef.current?.contains(target)

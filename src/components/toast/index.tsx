@@ -30,11 +30,11 @@ export const ToastProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const [type, setType] = useState<ToastType>('success')
   const linkClassName = useLinkClass()
 
-  const show: Show = useCallback((desc, type, onConfirm) => {
-    setDesc(desc)
-    setType(type)
+  const show: Show = useCallback((nextDesc, nextType, nextOnConfirm) => {
+    setDesc(nextDesc)
+    setType(nextType)
     setOpen(true)
-    setOnConfirm(() => onConfirm)
+    setOnConfirm(() => nextOnConfirm)
   }, [])
 
   const icon = useMemo(() => {
