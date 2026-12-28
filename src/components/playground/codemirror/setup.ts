@@ -34,11 +34,12 @@ import {
   rectangularSelection,
 } from '@codemirror/view'
 import { eclipse } from '@uiw/codemirror-theme-eclipse'
-import { nord } from '@uiw/codemirror-theme-nord'
 import fastDiff from 'fast-diff'
 import debounce from 'lodash.debounce'
 
 import type { FocusType } from '@/services/playground'
+
+import { nord } from '@/utils/codemirror-theme'
 
 const basicSetup: Extension = [
   highlightActiveLineGutter(),

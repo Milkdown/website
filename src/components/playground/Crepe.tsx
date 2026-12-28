@@ -15,6 +15,7 @@ import { useService, useServiceAtomValue } from '@/di'
 import { PlaygroundService } from '@/services/playground'
 import { ThemeService } from '@/services/theme'
 import { ToastService } from '@/services/toast'
+import { nord } from '@/utils/codemirror-theme'
 
 import { mdxComponents } from './mdx'
 
@@ -95,7 +96,7 @@ const CrepeEditor: FC = () => {
           components: mdxComponents,
         },
         [Crepe.Feature.CodeMirror]: {
-          theme: darkMode ? undefined : eclipse,
+          theme: darkMode ? nord : eclipse,
         },
         [Crepe.Feature.LinkTooltip]: {
           onCopyLink: () => {

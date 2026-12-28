@@ -9,6 +9,7 @@ import Outline from '@/components/outline'
 import { useService, useServiceAtomValue } from '@/di'
 import { ThemeService } from '@/services/theme'
 import { ToastService } from '@/services/toast'
+import { nord } from '@/utils/codemirror-theme'
 
 import { Button } from './Button'
 import { iframePlugin } from './iframePlugin'
@@ -34,7 +35,7 @@ const Doc: FC<{ content: string; url: string }> = ({ content, url }) => {
       },
       featureConfigs: {
         [Crepe.Feature.CodeMirror]: {
-          theme: darkMode ? undefined : eclipse,
+          theme: darkMode ? nord : eclipse,
         },
         [Crepe.Feature.LinkTooltip]: {
           onCopyLink: () => {
