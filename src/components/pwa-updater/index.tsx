@@ -1,9 +1,10 @@
 import { useEffect } from 'react'
 
-import { useToast } from '@/components/toast'
+import { useService } from '@/di'
+import { ToastService } from '@/services/toast'
 
 export default function PwaUpdater() {
-  const toast = useToast()
+  const toast = useService(ToastService)
   useEffect(() => {
     // vite-plugin-pwa writes `sw.js` only in the production build.
     if (import.meta.env.DEV) return
@@ -15,7 +16,7 @@ export default function PwaUpdater() {
 
       const wb = new Workbox('/sw.js')
       const promptNewVersionAvailable = () => {
-        toast('New version available, reload to update', 'info', () => {
+        toast.show('New version available, reload to update', 'info', () => {
           wb.addEventListener('controlling', () => {
             window.location.reload()
           })

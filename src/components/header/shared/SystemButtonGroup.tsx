@@ -3,7 +3,9 @@ import clsx from 'clsx'
 import { FC, ReactNode, useEffect, useRef } from 'react'
 
 import { Github } from '@/components/svg-icon'
-import { useDocSearch, useSetDarkMode } from '@/providers'
+import { useService } from '@/di'
+import { DocSearchConfig } from '@/services/doc-search'
+import { ThemeService } from '@/services/theme'
 
 const systemButtonItemClass = clsx(
   'flex h-8 w-8 items-center justify-center',
@@ -36,9 +38,9 @@ const SystemButtonItem: FC<{
 }
 
 export const SystemButtonGroup = () => {
-  const setDarkMode = useSetDarkMode()
+  const theme = useService(ThemeService)
   const container = useRef<HTMLDivElement>(null)
-  const docSearchConfig = useDocSearch()
+  const docSearchConfig = useService(DocSearchConfig)
 
   useEffect(() => {
     if (!container.current) return
@@ -72,7 +74,7 @@ export const SystemButtonGroup = () => {
         </SystemButtonItem>
       </a>
       <SystemButtonItem
-        onClick={() => setDarkMode((x) => !x)}
+        onClick={() => theme.toggleDarkMode()}
         ariaLabel="Toggle dark mode"
       >
         <div className="material-symbols-outlined">dark_mode</div>

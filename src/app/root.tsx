@@ -3,6 +3,7 @@ import '@milkdown/crepe/theme/common/style.css'
 import type { ReactNode } from 'react'
 
 import clsx from 'clsx'
+import { useEffect } from 'react'
 import {
   isRouteErrorResponse,
   Links,
@@ -15,8 +16,11 @@ import {
 import Footer from '@/components/footer'
 import { Header } from '@/components/header'
 import PwaUpdater from '@/components/pwa-updater'
+import { Toaster } from '@/components/toast'
+import { DIContext, useService, useSetupDIProvider } from '@/di'
 import { usePathname } from '@/hooks'
-import { DocSearchProvider, LayoutProvider } from '@/providers'
+import { rootContainer } from '@/services/container'
+import { ThemeService } from '@/services/theme'
 import '@/styles/crepe.css'
 import '@/styles/docsearch.css'
 import '@/styles/globals.css'
@@ -24,7 +28,6 @@ import '@/styles/liquid.css'
 import '@/styles/playground.css'
 import '@/styles/prosemirror.css'
 import '@/styles/toast.css'
-import { DocSearch } from '@/utils/types'
 
 import type { Route } from './+types/root'
 
@@ -56,14 +59,6 @@ export const links: Route.LinksFunction = () => [
   { rel: 'manifest', href: '/site.webmanifest' },
 ]
 
-// Vite puts these values into the client bundle at build time. See `envPrefix` in `vite.config.ts`.
-// The API key is the public search-only key of DocSearch.
-const docSearch: DocSearch = {
-  appId: import.meta.env.DOCSEARCH_APP_ID || '',
-  apiKey: import.meta.env.DOCSEARCH_API_KEY || '',
-  indexName: import.meta.env.DOCSEARCH_INDEX_NAME || '',
-}
-
 export function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
@@ -87,23 +82,34 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
-  const pathname = usePathname()
+  const provider = useSetupDIProvider(rootContainer)
   return (
-    <DocSearchProvider docSearch={docSearch}>
-      <LayoutProvider>
-        <Header />
-        <main
-          className={clsx(
-            'grow',
-            pathname !== '/' ? 'mt-[72px]' : 'dark:bg-nord0 bg-white'
-          )}
-        >
-          <Outlet />
-        </main>
-        <Footer />
-        <PwaUpdater />
-      </LayoutProvider>
-    </DocSearchProvider>
+    <DIContext value={provider}>
+      <Shell />
+    </DIContext>
+  )
+}
+
+function Shell() {
+  const pathname = usePathname()
+  const theme = useService(ThemeService)
+  useEffect(() => theme.connect(), [theme])
+
+  return (
+    <>
+      <Header />
+      <main
+        className={clsx(
+          'grow',
+          pathname !== '/' ? 'mt-[72px]' : 'dark:bg-nord0 bg-white'
+        )}
+      >
+        <Outlet />
+      </main>
+      <Footer />
+      <PwaUpdater />
+      <Toaster />
+    </>
   )
 }
 
