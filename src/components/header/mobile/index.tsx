@@ -100,14 +100,16 @@ export const MobileNav: FC = () => {
         )}
       >
         <div className="border-nord-neutral/10 dark:border-nord-neutral-dark/10 flex h-16 items-center justify-between border-b px-2">
-          <div className="flex items-center gap-2" onClick={() => setScope('')}>
+          <button
+            type="button"
+            className="flex items-center gap-2"
+            onClick={() => setScope('')}
+          >
             {scope && (
-              <button className="material-symbols-outlined">
-                chevron_left
-              </button>
+              <span className="material-symbols-outlined">chevron_left</span>
             )}
             <span>{title}</span>
-          </div>
+          </button>
           <button
             className="material-symbols-outlined"
             onClick={() => setOpen(false)}

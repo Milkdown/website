@@ -3,10 +3,10 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync } from 'fs'
 import { join } from 'path'
 import { fileURLToPath } from 'url'
 
-const __dirname = fileURLToPath(new URL('.', import.meta.url))
+const SCRIPT_DIR = fileURLToPath(new URL('.', import.meta.url))
 
-const MILKDOWN_DIR = join(__dirname, '..', 'milkdown')
-const API_DIR = join(__dirname, '..', 'docs', 'api')
+const MILKDOWN_DIR = join(SCRIPT_DIR, '..', 'milkdown')
+const API_DIR = join(SCRIPT_DIR, '..', 'docs', 'api')
 
 async function main() {
   try {

@@ -13,9 +13,9 @@ const LinkGroups: FC<LinkGroupsProps> = ({ title, items }) => {
   return (
     <div className="flex-1">
       <div className="mb-4 text-lg font-semibold md:text-xl">{title}</div>
-      {items.map((item, i) => (
+      {items.map((item) => (
         <div
-          key={i.toString()}
+          key={item.link}
           className={clsx(
             'mb-2 text-sm md:text-base',
             'text-nord-neutral/[.80] dark:text-nord-neutral-dark/[.80]',

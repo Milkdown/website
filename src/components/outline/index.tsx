@@ -30,8 +30,8 @@ function Outline(props: { items: OutlineItem[] }) {
   useEffect(() => {
     const onHashChange = () => {
       const url = window.location.hash
-      const [_, hash = ''] = url.split('#')
-      setHash(hash)
+      const [_, nextHash = ''] = url.split('#')
+      setHash(nextHash)
     }
 
     onHashChange()

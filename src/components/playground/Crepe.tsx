@@ -234,8 +234,7 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
     const api = {
       loaded: true,
       onShare: () => {
-        const content = crepe.editor.action(getMarkdown())
-        const base64 = encode(content)
+        const base64 = encode(crepe.editor.action(getMarkdown()))
 
         const url = new URL(location.href)
         url.searchParams.set('text', base64)
@@ -244,14 +243,14 @@ const CrepeEditor: FC<MilkdownProps> = ({ onChange }) => {
         })
         window.history.pushState({}, '', url.toString())
       },
-      update: (markdown: string) => {
+      update: (remote: string) => {
         if (destroyed) return
         // Keep it until the editor is ready, then apply it.
         if (!ready) {
-          pendingRemote = markdown
+          pendingRemote = remote
           return
         }
-        applyRemote(markdown)
+        applyRemote(remote)
       },
     }
     setCrepeAPI(api)

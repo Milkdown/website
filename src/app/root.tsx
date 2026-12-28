@@ -1,4 +1,4 @@
-import '@docsearch/css'
+import '@docsearch/css/dist/style.css'
 import '@milkdown/crepe/theme/common/style.css'
 import type { ReactNode } from 'react'
 
