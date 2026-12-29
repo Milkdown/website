@@ -68,6 +68,8 @@ export class PlaygroundService {
   })
 
   private hydrated = false
+  /// The last id from `nextEditorId`.
+  private editorCount = 0
   private crepe: CrepeConnection | null = null
   private codemirror: CodemirrorConnection | null = null
 
@@ -84,6 +86,12 @@ export class PlaygroundService {
     if (this.hydrated) return
     this.hydrated = true
     this.store.set(this.markdownAtom, markdown)
+  }
+
+  /// A new id for each Crepe instance of this page. It goes into the
+  /// `InspectorSource` and the `EditorSignal` of the editor.
+  nextEditorId() {
+    return ++this.editorCount
   }
 
   connectCrepe(connection: CrepeConnection): () => void {

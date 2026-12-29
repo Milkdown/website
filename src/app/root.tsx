@@ -15,11 +15,11 @@ import {
 
 import Footer from '@/components/footer'
 import { Header } from '@/components/header'
-import PwaUpdater from '@/components/pwa-updater'
 import { Toaster } from '@/components/toast'
 import { DIContext, useService, useSetupDIProvider } from '@/di'
 import { usePathname } from '@/hooks'
 import { rootContainer } from '@/services/container'
+import { PwaService } from '@/services/pwa'
 import { ThemeService } from '@/services/theme'
 import '@/styles/crepe.css'
 import '@/styles/docsearch.css'
@@ -94,6 +94,8 @@ function Shell() {
   const pathname = usePathname()
   const theme = useService(ThemeService)
   useEffect(() => theme.connect(), [theme])
+  const pwa = useService(PwaService)
+  useEffect(() => pwa.connect(), [pwa])
 
   return (
     <>
@@ -107,7 +109,6 @@ function Shell() {
         <Outlet />
       </main>
       <Footer />
-      <PwaUpdater />
       <Toaster />
     </>
   )

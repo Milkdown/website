@@ -7,6 +7,7 @@ import { DocScope, DocService } from './doc'
 import { DocSearchConfig } from './doc-search'
 import { HeaderService } from './header'
 import { PlaygroundScope, PlaygroundService } from './playground'
+import { PwaService } from './pwa'
 import { ThemeService } from './theme'
 import { ToastService } from './toast'
 
@@ -29,6 +30,7 @@ rootContainer
   .add(ThemeService, [JotaiStoreProvider])
   .add(ToastService, [JotaiStoreProvider])
   .add(HeaderService, [JotaiStoreProvider])
+  .add(PwaService, [ToastService])
   // The Playground page has its own store, so its state goes away with it.
   .scope(PlaygroundScope)
   .add(JotaiStoreProvider)

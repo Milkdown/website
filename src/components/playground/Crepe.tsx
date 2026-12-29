@@ -19,8 +19,6 @@ import { nord } from '@/utils/codemirror-theme'
 
 import { mdxComponents } from './mdx'
 
-let editorCount = 0
-
 const readCursor = (state: EditorState) => {
   const { $from } = state.selection
   const path: string[] = []
@@ -106,7 +104,7 @@ const CrepeEditor: FC = () => {
       },
     })
 
-    const editorId = ++editorCount
+    const editorId = playground.nextEditorId()
     let destroyed = false
     let ready = false
     let docTick = 0
