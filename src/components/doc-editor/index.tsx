@@ -32,61 +32,71 @@ const DocPage: FC<DocProps> = ({ content, url }) => {
   const darkMode = useServiceAtomValue(useService(ThemeService), 'darkMode')
   const divRef = useRef<HTMLDivElement>(null)
   const toast = useService(ToastService)
-  const loading = useRef(false)
+  /// Settles when the last editor is created and, if it was cleaned up,
+  /// destroyed. Each editor waits for it, so only one editor is in the root.
+  const queue = useRef<Promise<unknown>>(Promise.resolve())
 
   useEffect(() => doc.connectHash(), [doc, location])
 
   useEffect(() => {
-    if (!divRef.current || loading.current) return
-    loading.current = true
-    const crepe = new Crepe({
-      root: divRef.current,
-      defaultValue: content,
-      features: {
-        [Crepe.Feature.BlockEdit]: false,
-        [Crepe.Feature.Latex]: false,
-      },
-      featureConfigs: {
-        [Crepe.Feature.CodeMirror]: {
-          theme: darkMode ? nord : eclipse,
-        },
-        [Crepe.Feature.LinkTooltip]: {
-          onCopyLink: () => {
-            toast.show('Link copied', 'success')
-          },
-        },
-      },
-    })
-    const editor = crepe.editor
-    editor
-      .config((ctx) => {
-        ctx.set(editorViewOptionsCtx, {
-          attributes: {
-            class: 'w-full max-w-full box-border p-4',
-            spellcheck: 'false',
-          },
-        })
+    const root = divRef.current
+    if (!root) return
+    let disposed = false
+    let crepe: Crepe | null = null
 
-        ctx
-          .get(listenerCtx)
-          .mounted((mountedCtx) => {
-            doc.setOutline(outline()(mountedCtx))
-          })
-          .markdownUpdated((updatedCtx) => {
-            const view = updatedCtx.get(editorViewCtx)
-            if (view.state?.doc) doc.setOutline(outline()(updatedCtx))
-          })
+    // A change of `content` or `darkMode` can come while the last editor is
+    // created. The new editor waits until the last one is destroyed, so no
+    // change is skipped.
+    const created = queue.current.then(() => {
+      if (disposed) return
+      const next = new Crepe({
+        root,
+        defaultValue: content,
+        features: {
+          [Crepe.Feature.BlockEdit]: false,
+          [Crepe.Feature.Latex]: false,
+        },
+        featureConfigs: {
+          [Crepe.Feature.CodeMirror]: {
+            theme: darkMode ? nord : eclipse,
+          },
+          [Crepe.Feature.LinkTooltip]: {
+            onCopyLink: () => {
+              toast.show('Link copied', 'success')
+            },
+          },
+        },
       })
-      .use(iframePlugin)
-      .use(listener)
+      next.editor
+        .config((ctx) => {
+          ctx.set(editorViewOptionsCtx, {
+            attributes: {
+              class: 'w-full max-w-full box-border p-4',
+              spellcheck: 'false',
+            },
+          })
 
-    crepe.create().then(() => {
-      loading.current = false
+          ctx
+            .get(listenerCtx)
+            .mounted((mountedCtx) => {
+              if (!disposed) doc.setOutline(outline()(mountedCtx))
+            })
+            .markdownUpdated((updatedCtx) => {
+              const view = updatedCtx.get(editorViewCtx)
+              if (!disposed && view.state?.doc)
+                doc.setOutline(outline()(updatedCtx))
+            })
+        })
+        .use(iframePlugin)
+        .use(listener)
+      crepe = next
+      return next.create()
     })
+    queue.current = created.catch(console.error)
 
     return () => {
-      if (loading.current) return
-      crepe.destroy()
+      disposed = true
+      queue.current = created.then(() => crepe?.destroy()).catch(console.error)
     }
   }, [content, darkMode, toast, doc])
 
