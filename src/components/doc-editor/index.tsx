@@ -92,7 +92,11 @@ const DocPage: FC<DocProps> = ({ content, url }) => {
       crepe = next
       return next.create()
     })
-    queue.current = created.catch(console.error)
+    queue.current = created.catch((error) => {
+      console.error(error)
+      // The root has no editor now, so the last outline is wrong.
+      if (!disposed) doc.setOutline([])
+    })
 
     return () => {
       disposed = true
