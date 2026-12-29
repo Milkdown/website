@@ -3,10 +3,18 @@ import { editorViewCtx, editorViewOptionsCtx } from '@milkdown/kit/core'
 import { listener, listenerCtx } from '@milkdown/kit/plugin/listener'
 import { outline } from '@milkdown/kit/utils'
 import { eclipse } from '@uiw/codemirror-theme-eclipse'
-import { FC, useEffect, useRef, useState } from 'react'
+import { FC, useEffect, useRef } from 'react'
+import { useLocation } from 'react-router'
 
 import Outline from '@/components/outline'
-import { useService, useServiceAtomValue } from '@/di'
+import {
+  DIContext,
+  useService,
+  useServiceAtomValue,
+  useSetupDIProvider,
+} from '@/di'
+import { rootContainer } from '@/services/container'
+import { DocScope, DocService } from '@/services/doc'
 import { ThemeService } from '@/services/theme'
 import { ToastService } from '@/services/toast'
 import { nord } from '@/utils/codemirror-theme'
@@ -14,14 +22,19 @@ import { nord } from '@/utils/codemirror-theme'
 import { Button } from './Button'
 import { iframePlugin } from './iframePlugin'
 
-const Doc: FC<{ content: string; url: string }> = ({ content, url }) => {
-  const [outlines, setOutlines] = useState<
-    { text: string; level: number; id: string }[]
-  >([])
+type DocProps = { content: string; url: string }
+
+const DocPage: FC<DocProps> = ({ content, url }) => {
+  const doc = useService(DocService)
+  const outlines = useServiceAtomValue(doc, 'outline')
+  const activeId = useServiceAtomValue(doc, 'activeId')
+  const location = useLocation()
   const darkMode = useServiceAtomValue(useService(ThemeService), 'darkMode')
   const divRef = useRef<HTMLDivElement>(null)
   const toast = useService(ToastService)
   const loading = useRef(false)
+
+  useEffect(() => doc.connectHash(), [doc, location])
 
   useEffect(() => {
     if (!divRef.current || loading.current) return
@@ -57,11 +70,11 @@ const Doc: FC<{ content: string; url: string }> = ({ content, url }) => {
         ctx
           .get(listenerCtx)
           .mounted((mountedCtx) => {
-            setOutlines(outline()(mountedCtx))
+            doc.setOutline(outline()(mountedCtx))
           })
           .markdownUpdated((updatedCtx) => {
             const view = updatedCtx.get(editorViewCtx)
-            if (view.state?.doc) setOutlines(outline()(updatedCtx))
+            if (view.state?.doc) doc.setOutline(outline()(updatedCtx))
           })
       })
       .use(iframePlugin)
@@ -75,7 +88,7 @@ const Doc: FC<{ content: string; url: string }> = ({ content, url }) => {
       if (loading.current) return
       crepe.destroy()
     }
-  }, [content, darkMode, toast])
+  }, [content, darkMode, toast, doc])
 
   return (
     <>
@@ -84,9 +97,18 @@ const Doc: FC<{ content: string; url: string }> = ({ content, url }) => {
         <a className="float-right" href={url} target="_blank">
           <Button primary text="Edit on github" icon="edit" />
         </a>
-        <Outline items={outlines} />
+        <Outline items={outlines} activeId={activeId} />
       </div>
     </>
+  )
+}
+
+const Doc: FC<DocProps> = (props) => {
+  const provider = useSetupDIProvider(rootContainer, DocScope)
+  return (
+    <DIContext value={provider}>
+      <DocPage {...props} />
+    </DIContext>
   )
 }
 
