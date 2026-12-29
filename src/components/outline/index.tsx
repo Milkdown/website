@@ -1,12 +1,11 @@
 import type { FC, ReactNode } from 'react'
 
 import clsx from 'clsx'
-import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router'
+import { Link } from 'react-router'
+
+import type { OutlineItem } from '@/services/doc'
 
 import { useLinkClass } from '@/hooks'
-
-type OutlineItem = { text: string; level: number; id: string }
 
 const NestedDiv: FC<{ level: number; children: ReactNode }> = ({
   level,
@@ -21,27 +20,10 @@ const NestedDiv: FC<{ level: number; children: ReactNode }> = ({
   )
 }
 
-function Outline(props: { items: OutlineItem[] }) {
-  const { items } = props
-  const location = useLocation()
-  const [hash, setHash] = useState('')
+/// The outline of a page. `activeId` is the id of the heading to mark.
+function Outline(props: { items: OutlineItem[]; activeId: string }) {
+  const { items, activeId } = props
   const linkClass = useLinkClass()
-
-  useEffect(() => {
-    const onHashChange = () => {
-      const url = window.location.hash
-      const [_, nextHash = ''] = url.split('#')
-      setHash(nextHash)
-    }
-
-    onHashChange()
-
-    window.addEventListener('hashchange', onHashChange)
-
-    return () => {
-      window.removeEventListener('hashchange', onHashChange)
-    }
-  }, [location])
 
   return (
     <ul className="flex-1 pr-1">
@@ -58,7 +40,7 @@ function Outline(props: { items: OutlineItem[] }) {
                 <div
                   className={clsx(
                     'cursor-pointer rounded-3xl p-2 text-sm font-light',
-                    linkClass(hash === item.id)
+                    linkClass(activeId === item.id)
                   )}
                 >
                   <NestedDiv level={item.level}>{item.text}</NestedDiv>

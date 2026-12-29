@@ -3,6 +3,7 @@ import { Container } from '@enorim/di'
 import { JotaiStoreProvider } from '@/di'
 
 import { AgentDemoScope, AgentDemoService } from './agent-demo'
+import { DocScope, DocService } from './doc'
 import { DocSearchConfig } from './doc-search'
 import { HeaderService } from './header'
 import { PlaygroundScope, PlaygroundService } from './playground'
@@ -36,3 +37,7 @@ rootContainer
   .scope(AgentDemoScope)
   .add(JotaiStoreProvider)
   .add(AgentDemoService, [JotaiStoreProvider])
+  // Each doc or blog page has its own store.
+  .scope(DocScope)
+  .add(JotaiStoreProvider)
+  .add(DocService, [JotaiStoreProvider])
