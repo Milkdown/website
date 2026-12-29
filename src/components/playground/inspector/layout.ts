@@ -192,18 +192,23 @@ export function buildLayout(model: Model, size: number): Layout {
 
   // Bands on the outer ring. Packages that only hold plugins without a
   // group (plugin-history, plugin-cursor, ...) share one band, "plugins",
-  // so ten one-dot packages do not take ten package gaps.
+  // so ten one-dot packages do not take ten package gaps. The band takes the
+  // place of the first such package. A package with groups can sort between
+  // two of them, so the band is not always the last one.
   const bands: { name: string; label: string; groups: string[] }[] = []
+  let looseBand: (typeof bands)[number] | null = null
   for (const pkg of model.packages) {
     const loose =
       pkg.short.startsWith('plugin-') &&
       pkg.groups.every((key) => model.groupByKey.get(key)?.ungrouped)
-    const last = bands.at(-1)
-    if (loose && last?.name === 'plugins') last.groups.push(...pkg.groups)
-    else if (loose)
-      bands.push({ name: 'plugins', label: 'plugins', groups: [...pkg.groups] })
-    else
+    if (!loose) {
       bands.push({ name: pkg.name, label: pkg.short, groups: [...pkg.groups] })
+    } else if (looseBand) {
+      looseBand.groups.push(...pkg.groups)
+    } else {
+      looseBand = { name: 'plugins', label: 'plugins', groups: [...pkg.groups] }
+      bands.push(looseBand)
+    }
   }
 
   // Columns per group. Every group stacks the same number of rows (up to
