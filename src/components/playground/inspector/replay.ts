@@ -2,13 +2,14 @@ import type { RefObject } from 'react'
 
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 
+import { useService } from '@/di'
+import { PlaygroundService } from '@/services/playground'
+
 /// Drives the boot replay. The diagram's CSS animations carry their own
 /// delays; this hook only sets their shared clock through getAnimations(), so
 /// React never renders per frame.
 
 export type ReplayMode = 'idle' | 'playing' | 'paused'
-
-const played = new Set<number>()
 
 export function useReplay({
   svgRef,
@@ -25,6 +26,7 @@ export function useReplay({
   reducedMotion: boolean
   onTime: (time: number) => void
 }) {
+  const playground = useService(PlaygroundService)
   const [mode, setMode] = useState<ReplayMode>('idle')
   const modeRef = useRef(mode)
   modeRef.current = mode
@@ -60,12 +62,12 @@ export function useReplay({
 
   // Autoplay once per editor instance, before the first paint.
   useLayoutEffect(() => {
-    if (!ready || editorId === null || played.has(editorId)) return
-    played.add(editorId)
+    if (!ready || editorId === null) return
+    if (!playground.claimBootReplay(editorId)) return
     if (reducedMotion) return
     startAt.current = 0
     setMode('playing')
-  }, [ready, editorId, reducedMotion])
+  }, [ready, editorId, reducedMotion, playground])
 
   useLayoutEffect(() => {
     cancelAnimationFrame(raf.current)

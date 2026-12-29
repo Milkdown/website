@@ -68,6 +68,11 @@ export class PlaygroundService {
   })
 
   private hydrated = false
+  /// The last id from `nextEditorId`.
+  private editorCount = 0
+  /// The editor ids whose boot replay played. It uses the same scope as the
+  /// ids, so a new Playground page plays the replay again.
+  private readonly bootReplayed = new Set<number>()
   private crepe: CrepeConnection | null = null
   private codemirror: CodemirrorConnection | null = null
 
@@ -84,6 +89,20 @@ export class PlaygroundService {
     if (this.hydrated) return
     this.hydrated = true
     this.store.set(this.markdownAtom, markdown)
+  }
+
+  /// A new id for each Crepe instance of this page. It goes into the
+  /// `InspectorSource` and the `EditorSignal` of the editor.
+  nextEditorId() {
+    return ++this.editorCount
+  }
+
+  /// Returns `true` once for each editor id: the inspector then autoplays
+  /// the boot replay of that editor.
+  claimBootReplay(editorId: number) {
+    if (this.bootReplayed.has(editorId)) return false
+    this.bootReplayed.add(editorId)
+    return true
   }
 
   connectCrepe(connection: CrepeConnection): () => void {
