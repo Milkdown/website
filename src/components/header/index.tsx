@@ -1,23 +1,22 @@
 import clsx from 'clsx'
-import { atom, useAtom } from 'jotai'
-import { useAtomCallback } from 'jotai/utils'
-import { FC, useCallback, useEffect } from 'react'
+import { FC, useEffect } from 'react'
 import { Link } from 'react-router'
 
+import { useService, useServiceAtomValue } from '@/di'
 import { useAsPath } from '@/hooks'
+import { HeaderService } from '@/services/header'
 
 import { DesktopNav } from './desktop'
 import { MobileNav } from './mobile'
 
-const displayAtom = atom(false)
-
 export const Header: FC = () => {
   const path = useAsPath()
-  const [display, setDisplay] = useAtom(displayAtom)
+  const header = useService(HeaderService)
+  const display = useServiceAtomValue(header, 'display')
 
   useEffect(() => {
-    setDisplay(path !== '/')
-  }, [path, setDisplay])
+    header.setDisplay(path !== '/')
+  }, [path, header])
 
   useScroll(path)
 
@@ -51,29 +50,16 @@ export const Header: FC = () => {
 }
 
 function useScroll(path: string) {
-  const onScroll = useAtomCallback(
-    useCallback(
-      (get, set) => {
-        if (path !== '/') {
-          return
-        }
-        const currentDisplay = get(displayAtom)
-        if (currentDisplay) {
-          if (document.documentElement.scrollTop === 0) {
-            set(displayAtom, false)
-          }
-          return
-        }
-        set(displayAtom, true)
-      },
-      [path]
-    )
-  )
+  const header = useService(HeaderService)
 
   useEffect(() => {
+    if (path !== '/') return
+    const onScroll = () => {
+      header.onHomeScroll(document.documentElement.scrollTop)
+    }
     document.addEventListener('scroll', onScroll)
     return () => {
       document.removeEventListener('scroll', onScroll)
     }
-  }, [onScroll])
+  }, [path, header])
 }

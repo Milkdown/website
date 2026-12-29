@@ -2,7 +2,9 @@ import { Container } from '@enorim/di'
 
 import { JotaiStoreProvider } from '@/di'
 
+import { AgentDemoScope, AgentDemoService } from './agent-demo'
 import { DocSearchConfig } from './doc-search'
+import { HeaderService } from './header'
 import { PlaygroundScope, PlaygroundService } from './playground'
 import { ThemeService } from './theme'
 import { ToastService } from './toast'
@@ -25,7 +27,12 @@ rootContainer
   .addImpl(DocSearchConfig, docSearch)
   .add(ThemeService, [JotaiStoreProvider])
   .add(ToastService, [JotaiStoreProvider])
+  .add(HeaderService, [JotaiStoreProvider])
   // The Playground page has its own store, so its state goes away with it.
   .scope(PlaygroundScope)
   .add(JotaiStoreProvider)
   .add(PlaygroundService, [JotaiStoreProvider, ToastService])
+  // Each agent demo has its own store, so its chat goes away with it.
+  .scope(AgentDemoScope)
+  .add(JotaiStoreProvider)
+  .add(AgentDemoService, [JotaiStoreProvider])

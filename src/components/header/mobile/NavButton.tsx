@@ -1,22 +1,21 @@
 import clsx from 'clsx'
-import { useSetAtom } from 'jotai'
 import { FC } from 'react'
 import { Link, useParams } from 'react-router'
 
+import { useService } from '@/di'
 import { usePathname } from '@/hooks'
-
-import { mobileSidebarScope } from './atom'
+import { HeaderService } from '@/services/header'
 
 type NavButtonProps = {
   text: string
 }
 
 export const NavButton: FC<NavButtonProps> = ({ text }) => {
-  const setScope = useSetAtom(mobileSidebarScope)
+  const header = useService(HeaderService)
   const { scope } = useParams()
   return (
     <button
-      onClick={() => setScope(text.toLowerCase())}
+      onClick={() => header.setSidebarScope(text.toLowerCase())}
       className={clsx(
         'flex items-center justify-between gap-6',
         scope === text.toLowerCase() && 'text-nord-primary font-bold'
