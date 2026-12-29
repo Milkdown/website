@@ -1,18 +1,18 @@
 import clsx from 'clsx'
-import { useAtom, useAtomValue } from 'jotai'
 import { FC } from 'react'
 import { createPortal } from 'react-dom'
 
+import { useService, useServiceAtomValue } from '@/di'
 import { apiConfigByCategory, docConfig, scopeTitleMap } from '@/routes'
+import { HeaderService } from '@/services/header'
 import { toTitle } from '@/utils/title'
 
 import { SystemButtonGroup } from '../shared/SystemButtonGroup'
-import { mobileSidebarOpen, mobileSidebarScope } from './atom'
 import { LinkButton, NavButton } from './NavButton'
 import { useSidebar } from './useSidebar'
 
 const ScopeList: FC = () => {
-  const scope = useAtomValue(mobileSidebarScope)
+  const scope = useServiceAtomValue(useService(HeaderService), 'sidebarScope')
 
   if (!scope) {
     return (
@@ -74,8 +74,9 @@ const ScopeList: FC = () => {
 }
 
 export const MobileNav: FC = () => {
-  const [scope, setScope] = useAtom(mobileSidebarScope)
-  const [open, setOpen] = useAtom(mobileSidebarOpen)
+  const header = useService(HeaderService)
+  const scope = useServiceAtomValue(header, 'sidebarScope')
+  const open = useServiceAtomValue(header, 'sidebarOpen')
 
   const { buttonRef, sidebarRef } = useSidebar()
 
@@ -103,7 +104,7 @@ export const MobileNav: FC = () => {
           <button
             type="button"
             className="flex items-center gap-2"
-            onClick={() => setScope('')}
+            onClick={() => header.setSidebarScope('')}
           >
             {scope && (
               <span className="material-symbols-outlined">chevron_left</span>
@@ -112,7 +113,7 @@ export const MobileNav: FC = () => {
           </button>
           <button
             className="material-symbols-outlined"
-            onClick={() => setOpen(false)}
+            onClick={() => header.setSidebarOpen(false)}
           >
             close
           </button>
@@ -134,7 +135,7 @@ export const MobileNav: FC = () => {
       <button
         ref={buttonRef}
         className="text-nord-neutral dark:text-nord-neutral-dark flex items-center"
-        onClick={() => setOpen(true)}
+        onClick={() => header.setSidebarOpen(true)}
       >
         <div className="material-symbols-outlined">Menu</div>
       </button>
