@@ -13,6 +13,7 @@
     "start": "wrangler dev",
     "deploy": "wrangler deploy",
     "lint": "oxlint -c .oxlintrc.json . && react-router typegen && tsc --noEmit",
+    "test": "vitest run",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
     "sync": "git submodule update --remote",
@@ -80,6 +81,7 @@
     "tsx": "^4.18.0",
     "vite": "8.4.6",
     "vite-plugin-pwa": "2.0.0",
+    "vitest": "^5.1.2",
     "wrangler": "^4.177.0"
   },
   "engines": {
