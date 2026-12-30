@@ -83,9 +83,13 @@ describe('PwaService', () => {
     expect(state.open).toBe(true)
     expect(state.desc).toBe('New version available, reload to update')
 
+    expect(reload).not.toHaveBeenCalled()
+
     state.onConfirm!()
     expect(wb.messageSkipWaiting).toHaveBeenCalled()
+    // The page reloads only when the new worker takes control.
+    expect(reload).not.toHaveBeenCalled()
     wb.listeners.get('controlling')!()
-    expect(reload).toHaveBeenCalled()
+    expect(reload).toHaveBeenCalledTimes(1)
   })
 })

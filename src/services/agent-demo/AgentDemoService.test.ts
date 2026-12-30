@@ -83,11 +83,16 @@ describe('AgentDemoService', () => {
 
   it('is not ready when the teardown comes before the create', async () => {
     const agent = new AgentDemoService(new JotaiStoreProvider())
+    let created!: () => void
     const teardown = agent.connect(
       makeCrepe(makeSession()),
-      new Promise(() => {})
+      new Promise<void>((resolve) => (created = resolve))
     )
     teardown()
+    // The create finishes after the teardown. It must not set `ready`.
+    created()
+    await Promise.resolve()
+    await Promise.resolve()
     expect(agent.store.get(agent.readyAtom)).toBe(false)
   })
 

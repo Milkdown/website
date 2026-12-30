@@ -27,12 +27,18 @@ describe('rootContainer', () => {
 
   it('gives each scope its own store, and the root services from the parent', () => {
     const root = rootContainer.provider()
-    const check = <T>(scope: ServiceScope, service: Type<T>) => {
+    const check = <T extends { store: unknown }>(
+      scope: ServiceScope,
+      service: Type<T>
+    ) => {
       const provider = rootContainer.provider(scope, root)
-      expect(provider.get(service)).toBeInstanceOf(service)
+      const instance = provider.get(service)
+      expect(instance).toBeInstanceOf(service)
       expect(provider.get(JotaiStoreProvider)).not.toBe(
         root.get(JotaiStoreProvider)
       )
+      // A service registered in the root by mistake would use the root store.
+      expect(instance.store).toBe(provider.get(JotaiStoreProvider).store)
       expect(provider.get(ToastService)).toBe(root.get(ToastService))
     }
     check(PlaygroundScope, PlaygroundService)
