@@ -7,12 +7,7 @@ import { FC, useEffect, useRef } from 'react'
 import { useLocation } from 'react-router'
 
 import Outline from '@/components/outline'
-import {
-  DIContext,
-  useService,
-  useServiceAtomValue,
-  useSetupDIProvider,
-} from '@/di'
+import { DIScope, useService, useServiceAtomValue } from '@/di'
 import { rootContainer } from '@/services/container'
 import { DocScope, DocService } from '@/services/doc'
 import { ThemeService } from '@/services/theme'
@@ -117,13 +112,10 @@ const DocPage: FC<DocProps> = ({ content, url }) => {
   )
 }
 
-const Doc: FC<DocProps> = (props) => {
-  const provider = useSetupDIProvider(rootContainer, DocScope)
-  return (
-    <DIContext value={provider}>
-      <DocPage {...props} />
-    </DIContext>
-  )
-}
+const Doc: FC<DocProps> = (props) => (
+  <DIScope container={rootContainer} scope={DocScope}>
+    <DocPage {...props} />
+  </DIScope>
+)
 
 export default Doc
