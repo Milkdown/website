@@ -7,7 +7,8 @@ import { PwaService } from './PwaService'
 
 const workbox = vi.hoisted(() => ({
   instances: [] as {
-    listeners: Map<string, () => void>
+    listeners: Map<string, (() => void)[]>
+    emit: (name: string) => void
     register: ReturnType<typeof vi.fn>
     messageSkipWaiting: ReturnType<typeof vi.fn>
   }[],
@@ -15,14 +16,19 @@ const workbox = vi.hoisted(() => ({
 
 vi.mock('workbox-window', () => ({
   Workbox: class {
-    listeners = new Map<string, () => void>()
+    // Keeps every listener, as an event target does, so a second listener
+    // for the same event shows in the test.
+    listeners = new Map<string, (() => void)[]>()
     register = vi.fn()
     messageSkipWaiting = vi.fn()
     constructor() {
       workbox.instances.push(this)
     }
     addEventListener(name: string, listener: () => void) {
-      this.listeners.set(name, listener)
+      this.listeners.set(name, [...(this.listeners.get(name) ?? []), listener])
+    }
+    emit(name: string) {
+      for (const listener of this.listeners.get(name) ?? []) listener()
     }
   },
 }))
@@ -78,7 +84,7 @@ describe('PwaService', () => {
     await flush()
     const wb = workbox.instances[0]
 
-    wb.listeners.get('waiting')!()
+    wb.emit('waiting')
     const state = toast.store.get(toast.toastAtom)
     expect(state.open).toBe(true)
     expect(state.desc).toBe('New version available, reload to update')
@@ -89,7 +95,7 @@ describe('PwaService', () => {
     expect(wb.messageSkipWaiting).toHaveBeenCalled()
     // The page reloads only when the new worker takes control.
     expect(reload).not.toHaveBeenCalled()
-    wb.listeners.get('controlling')!()
+    wb.emit('controlling')
     expect(reload).toHaveBeenCalledTimes(1)
   })
 })
