@@ -25,9 +25,10 @@ describe('HeaderService', () => {
 
   it('keeps the sidebar state', () => {
     const header = setup()
+    expect(header.isSidebarOpen()).toBe(false)
     header.setSidebarOpen(true)
     header.setSidebarScope('guide')
-    expect(header.store.get(header.sidebarOpenAtom)).toBe(true)
+    expect(header.isSidebarOpen()).toBe(true)
     expect(header.store.get(header.sidebarScopeAtom)).toBe('guide')
   })
 })

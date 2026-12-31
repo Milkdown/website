@@ -7,7 +7,15 @@ import {
   type ServiceScope,
 } from '@enorim/di'
 import { useAtomValue } from 'jotai'
-import { createContext, useContext, useEffect, useRef, useState } from 'react'
+import {
+  createContext,
+  createElement,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
 
 export const DIContext = createContext<ServiceProvider | null>(null)
 
@@ -76,6 +84,26 @@ export function useSetupDIProvider(
   }, [provider])
 
   return provider
+}
+
+/// Gives its children a provider for `scope`, made with
+/// `useSetupDIProvider`. Without `scope`, it gives a root provider.
+///
+/// @example
+/// <DIScope container={rootContainer} scope={DocScope}>
+///   <DocPage />
+/// </DIScope>
+export function DIScope({
+  container,
+  scope,
+  children,
+}: {
+  container: Container
+  scope?: ServiceScope
+  children: ReactNode
+}) {
+  const provider = useSetupDIProvider(container, scope)
+  return createElement(DIContext, { value: provider }, children)
 }
 
 export function useService<T>(identifier: GeneralServiceIdentifier<T>): T {

@@ -4,12 +4,7 @@ import { Crepe } from '@milkdown/crepe'
 import clsx from 'clsx'
 import { FC, useEffect, useLayoutEffect, useRef } from 'react'
 
-import {
-  DIContext,
-  useService,
-  useServiceAtomValue,
-  useSetupDIProvider,
-} from '@/di'
+import { DIScope, useService, useServiceAtomValue } from '@/di'
 import {
   type AgentDemoEntry,
   agentDemoDoc,
@@ -183,13 +178,10 @@ const AgentDemo: FC = () => {
   )
 }
 
-const HomeAgentDemo: FC = () => {
-  const provider = useSetupDIProvider(rootContainer, AgentDemoScope)
-  return (
-    <DIContext value={provider}>
-      <AgentDemo />
-    </DIContext>
-  )
-}
+const HomeAgentDemo: FC = () => (
+  <DIScope container={rootContainer} scope={AgentDemoScope}>
+    <AgentDemo />
+  </DIScope>
+)
 
 export default HomeAgentDemo

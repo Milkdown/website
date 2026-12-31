@@ -3,7 +3,7 @@ import type { ReactElement } from 'react'
 import { useSearchParams } from 'react-router'
 
 import { Dual } from '@/components/playground'
-import { DIContext, useService, useSetupDIProvider } from '@/di'
+import { DIScope, useService } from '@/di'
 import { getPlaygroundTemplate } from '@/lib/playground.server'
 import { rootContainer } from '@/services/container'
 import { PlaygroundScope, PlaygroundService } from '@/services/playground'
@@ -38,15 +38,13 @@ const Hydrate = ({
 }
 
 export default function Playground({ loaderData }: Route.ComponentProps) {
-  const provider = useSetupDIProvider(rootContainer, PlaygroundScope)
-
   return (
-    <DIContext value={provider}>
+    <DIScope container={rootContainer} scope={PlaygroundScope}>
       <div className="m-0 grid grid-rows-1 border-b border-gray-300 md:mt-0 md:grid-cols-2 dark:border-gray-600">
         <Hydrate template={loaderData.template}>
           <Dual />
         </Hydrate>
       </div>
-    </DIContext>
+    </DIScope>
   )
 }

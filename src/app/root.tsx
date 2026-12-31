@@ -16,7 +16,7 @@ import {
 import Footer from '@/components/footer'
 import { Header } from '@/components/header'
 import { Toaster } from '@/components/toast'
-import { DIContext, useService, useSetupDIProvider } from '@/di'
+import { DIScope, useService } from '@/di'
 import { usePathname } from '@/hooks'
 import { rootContainer } from '@/services/container'
 import { PwaService } from '@/services/pwa'
@@ -82,11 +82,10 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
-  const provider = useSetupDIProvider(rootContainer)
   return (
-    <DIContext value={provider}>
+    <DIScope container={rootContainer}>
       <Shell />
-    </DIContext>
+    </DIScope>
   )
 }
 

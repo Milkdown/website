@@ -20,7 +20,7 @@ export function useSidebar() {
   // A click out of the sidebar closes it.
   useEffect(() => {
     const onClick = (event: Event) => {
-      if (!header.store.get(header.sidebarOpenAtom)) return
+      if (!header.isSidebarOpen()) return
       const target = event.target as HTMLElement
       if (
         sidebarRef.current?.contains(target) ||

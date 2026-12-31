@@ -32,6 +32,10 @@ export class HeaderService {
     if (scrollTop === 0) this.setDisplay(false)
   }
 
+  isSidebarOpen() {
+    return this.store.get(this.sidebarOpenAtom)
+  }
+
   setSidebarOpen(open: boolean) {
     this.store.set(this.sidebarOpenAtom, open)
   }
