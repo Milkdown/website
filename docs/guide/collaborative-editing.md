@@ -27,11 +27,13 @@ After the installation, you can configure your editor:
 ```typescript
 // ...import other plugins
 import { collab, collabServiceCtx } from '@milkdown/kit/plugin/collab'
+import { history } from '@milkdown/kit/plugin/history'
 
 async function setup() {
   const editor = await Editor.make()
     .config(nord)
     .use(commonmark)
+    .use(history)
     .use(collab)
     .create()
 
@@ -65,6 +67,11 @@ import { collab } from '@milkdown/crepe/feature/collab'
 import '@milkdown/crepe/theme/common/style.css'
 import '@milkdown/crepe/theme/common/collab.css'
 import '@milkdown/crepe/theme/frame.css'
+import { WebsocketProvider } from 'y-websocket'
+import { Doc } from 'yjs'
+
+const doc = new Doc()
+const wsProvider = new WebsocketProvider('<YOUR_WS_HOST>', 'milkdown', doc)
 
 const crepe = new Crepe({ root: '#editor' })
 crepe.addFeature(collab, {

@@ -375,7 +375,7 @@ ctx.get(listenerCtx).markdownUpdated((ctx, markdown, prevMarkdown, info) => {
 
 A transaction with `addToHistory` set to `false` is reported only when it names an origin.
 
-In a collaborative editor, the listeners also get the changes of the peers, with the origin `remoteOrigin` from `@milkdown/kit/core`. Skip the reports that have only this origin when you save the document. If you do not, each peer saves the same change. See [the listener plugin](/docs/api/plugin-listener) for the details.
+In a collaborative editor, the listeners also get the changes of the peers, with the origin `remoteOrigin` from `@milkdown/kit/core`. If each peer saves these reports, each peer saves the same change. The best solution is to save the shared document on the server. If the server keeps the shared document, a listener can skip the reports that have only this origin. Do not skip them if the listeners are the only thing that saves the document: a change that two peers made at the same time can then be missing from the saved document. See [the listener plugin](/docs/api/plugin-listener) for the details.
 
 ### Debounce and Flush
 
