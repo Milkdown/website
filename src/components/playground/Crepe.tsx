@@ -1,7 +1,7 @@
 import type { Node } from '@milkdown/kit/prose/model'
 
 import { Crepe } from '@milkdown/crepe'
-import { editorViewCtx, parserCtx, schemaCtx } from '@milkdown/kit/core'
+import { editorViewCtx, parserCtx } from '@milkdown/kit/core'
 import { listener, listenerCtx } from '@milkdown/kit/plugin/listener'
 import { EditorState } from '@milkdown/kit/prose/state'
 import { getMarkdown } from '@milkdown/kit/utils'
@@ -212,12 +212,11 @@ const CrepeEditor: FC = () => {
         applyRemote(remote)
       }
 
-      const schema = crepe.editor.action((ctx) => ctx.get(schemaCtx))
       playground.setInspectorSource({
         id: editorId,
-        read: () => (destroyed ? [] : crepe.editor.inspect()),
-        nodeTypes: Object.keys(schema.nodes),
-        markTypes: Object.keys(schema.marks),
+        read: () => (destroyed ? null : crepe.editor.inspect()),
+        readSlice: (name) =>
+          destroyed ? undefined : crepe.editor.inspectSlice(name),
       })
       const view = crepe.editor.action((ctx) => ctx.get(editorViewCtx))
       playground.setEditorSignal({

@@ -360,6 +360,27 @@ When `mermaidConfig` sets no `theme`, the diagram gets its colors from the `--cr
 
 See [Mermaid Feature](/docs/api/crepe) in the API reference for all options.
 
+#### 16. Emoji (`Emoji`)
+
+Replace emoji shortcodes, such as `:smile:`, with emoji characters. The names are the names that GitHub uses. When the user types a `:` and two more characters, a list of suggestions opens under the cursor. This feature is **disabled by default**, because it can change text that is not a shortcode: `a:b:c` becomes `a🅱️c`, and the editor writes the emoji character to the markdown.
+
+```typescript
+const crepe = new Crepe({
+  features: { [Crepe.Feature.Emoji]: true },
+  featureConfigs: {
+    // Replace only the shortcodes that the user types. The text of the
+    // document stays as it is.
+    [Crepe.Feature.Emoji]: { parse: false },
+  },
+})
+```
+
+See [Emoji Feature](/docs/api/crepe) in the API reference for all options.
+
+#### Collaborative Editing
+
+The collab feature is not in `Crepe.Feature`, because it needs the Yjs packages. Add it with `crepe.addFeature`. See [Collaborative Editing](/docs/guide/collaborative-editing#use-with-crepe).
+
 For detailed configuration options of each feature, please refer to the [API documentation](/docs/api/crepe).
 
 ## Footnotes

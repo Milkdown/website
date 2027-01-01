@@ -12,10 +12,10 @@ This plugin includes basic collaborative editing features like:
 
 ## Configure Plugin
 
-First you need to install the plugin and yjs through npm:
+The plugin is in `@milkdown/kit`. The Yjs packages are optional peer dependencies, so you must install them in your app:
 
 ```bash
-npm install @milkdown/plugin-collab
+npm install @milkdown/kit
 
 npm install yjs y-protocols y-prosemirror
 ```
@@ -26,7 +26,7 @@ After the installation, you can configure your editor:
 
 ```typescript
 // ...import other plugins
-import { collab, collabServiceCtx } from '@milkdown/plugin-collab'
+import { collab, collabServiceCtx } from '@milkdown/kit/plugin/collab'
 
 async function setup() {
   const editor = await Editor.make()
@@ -52,6 +52,30 @@ async function setup() {
 ```
 
 Now your editor can support collaborative editing. Isn't it easy?
+
+While the service is connected, undo and redo change only the edits of this editor. The keys and the commands of the history plugin need no configuration for this. For your own undo button, use `undoCommand` and `redoCommand`, not the functions of `y-prosemirror`.
+
+## Use with Crepe
+
+Crepe has a collab feature. It connects the editor in `create`, and shows the cursors and the selections of the peers in the theme of Crepe. It is not in `Crepe.Feature`, because it needs the Yjs packages. Add it before `create`:
+
+```typescript
+import { Crepe } from '@milkdown/crepe'
+import { collab } from '@milkdown/crepe/feature/collab'
+import '@milkdown/crepe/theme/common/style.css'
+import '@milkdown/crepe/theme/common/collab.css'
+import '@milkdown/crepe/theme/frame.css'
+
+const crepe = new Crepe({ root: '#editor' })
+crepe.addFeature(collab, {
+  fragment: doc.getXmlFragment('prosemirror'),
+  awareness: wsProvider.awareness,
+  user: { name: 'Mirone', color: '#5e81ac' },
+})
+await crepe.create()
+```
+
+See the [Collab feature](/docs/api/crepe) in the API reference for all options.
 
 ## Connect and Disconnect
 
