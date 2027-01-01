@@ -38,6 +38,7 @@ export const guideConfig: DocConfigItem = {
     'using-milkdown-kit',
     'collaborative-editing',
     'prosemirror-api',
+    'migrate-to-v8',
     'faq',
   ],
 }
