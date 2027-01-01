@@ -20,8 +20,10 @@ Thus, you don't need to install the common dependencies manually like `@milkdown
 | [@milkdown/preset-gfm](/docs/api/preset-gfm)                 | `@milkdown/kit/preset/gfm`                | Preset    |
 | [@milkdown/plugin-block](/docs/api/plugin-block)             | `@milkdown/kit/plugin/block`              | Plugin    |
 | [@milkdown/plugin-clipboard](/docs/api/plugin-clipboard)     | `@milkdown/kit/plugin/clipboard`          | Plugin    |
+| [@milkdown/plugin-collab](/docs/api/plugin-collab)           | `@milkdown/kit/plugin/collab`             | Plugin    |
 | [@milkdown/plugin-cursor](/docs/api/plugin-cursor)           | `@milkdown/kit/plugin/cursor`             | Plugin    |
 | [@milkdown/plugin-diff](/docs/api/plugin-diff)               | `@milkdown/kit/plugin/diff`               | Plugin    |
+| [@milkdown/plugin-emoji](/docs/api/plugin-emoji)             | `@milkdown/kit/plugin/emoji`              | Plugin    |
 | [@milkdown/plugin-frontmatter](/docs/api/plugin-frontmatter) | `@milkdown/kit/plugin/frontmatter`        | Plugin    |
 | [@milkdown/plugin-history](/docs/api/plugin-history)         | `@milkdown/kit/plugin/history`            | Plugin    |
 | [@milkdown/plugin-indent](/docs/api/plugin-indent)           | `@milkdown/kit/plugin/indent`             | Plugin    |

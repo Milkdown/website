@@ -1,8 +1,9 @@
-import type { Telemetry } from '@milkdown/kit/ctx'
 import type { FC, ReactNode } from 'react'
 
 import clsx from 'clsx'
 import { useMemo, useState } from 'react'
+
+import type { InspectorSource } from '@/services/playground'
 
 import type { Target } from './focus'
 import type { Model, PluginNode, TimerInfo } from './model'
@@ -14,7 +15,8 @@ import { preview } from './preview'
 interface DetailSheetProps {
   model: Model
   target: Target | null
-  read: () => Telemetry[]
+  read: InspectorSource['read']
+  readSlice: InspectorSource['readSlice']
   onSelect: (target: Target) => void
   onClose: () => void
   /// Narrow layouts show the sheet from the bottom. Keep the sizes in sync
@@ -30,6 +32,7 @@ export const DetailSheet: FC<DetailSheetProps> = ({
   model,
   target,
   read,
+  readSlice,
   onSelect,
   onClose,
   bottom,
@@ -59,6 +62,7 @@ export const DetailSheet: FC<DetailSheetProps> = ({
           model={model}
           target={target}
           read={read}
+          readSlice={readSlice}
           onSelect={onSelect}
           onClose={onClose}
         />
@@ -71,6 +75,7 @@ const Body: FC<Omit<DetailSheetProps, 'bottom'> & { target: Target }> = ({
   model,
   target,
   read,
+  readSlice,
   onSelect,
   onClose,
 }) => {
@@ -87,6 +92,7 @@ const Body: FC<Omit<DetailSheetProps, 'bottom'> & { target: Target }> = ({
           model={model}
           plugin={model.plugins[node.plugin]}
           read={read}
+          readSlice={readSlice}
           onSelect={onSelect}
         />
       )
@@ -99,6 +105,7 @@ const Body: FC<Omit<DetailSheetProps, 'bottom'> & { target: Target }> = ({
         model={model}
         plugin={model.plugins[target.id]}
         read={read}
+        readSlice={readSlice}
         onSelect={onSelect}
       />
     )
@@ -196,7 +203,7 @@ const TimerRows: FC<{
             {t.name}
           </LinkButton>
           <span className="text-gray-500 dark:text-gray-400">
-            {t.duration} ms
+            {t.duration === null ? '—' : `${t.duration} ms`}
           </span>
           <span
             className={clsx(
@@ -270,35 +277,28 @@ const SliceRows: FC<{
 const PluginBody: FC<{
   model: Model
   plugin: PluginNode
-  read: () => Telemetry[]
+  read: InspectorSource['read']
+  readSlice: InspectorSource['readSlice']
   onSelect: (t: Target) => void
-}> = ({ model, plugin, read, onSelect }) => {
+}> = ({ model, plugin, read, readSlice, onSelect }) => {
   const [version, setVersion] = useState(0)
   // Read slice values now, keep only their previews.
   const values = useMemo(() => {
     void version
-    let entry: Telemetry | undefined
-    try {
-      entry = read()[plugin.id]
-    } catch {
-      entry = undefined
-    }
-    if (!entry || entry.metadata.displayName !== plugin.displayName) return null
-    const map = (list: { name: string; value: unknown }[]) =>
-      list.map(({ name, value }) => ({ name, preview: preview(value) }))
+    const entry = read()?.plugins.find((p) => p.id === plugin.inspectId)
+    if (!entry) return null
+    const map = (names: string[]) =>
+      names.map((name) => ({ name, preview: preview(readSlice(name)) }))
     return {
-      injected: map(entry.injectedSlices),
-      consumed: map(entry.consumedSlices).filter(
-        (s) => !plugin.injected.includes(s.name)
+      injected: map(entry.injected),
+      consumed: map(
+        entry.consumed.filter((name) => !entry.injected.includes(name))
       ),
-      additional: entry.metadata.additional
-        ? Object.entries(entry.metadata.additional).map(([name, value]) => ({
-            name,
-            preview: preview(value),
-          }))
-        : [],
+      additional: Object.entries(entry.meta?.additional ?? {}).map(
+        ([name, value]) => ({ name, preview: preview(value) })
+      ),
     }
-  }, [read, plugin, version])
+  }, [read, readSlice, plugin, version])
 
   const group = model.groupByKey.get(plugin.groupKey)
   const cores = model.core.filter((n) => n.plugin === plugin.id)
@@ -353,7 +353,7 @@ const PluginBody: FC<{
           {cores
             .map(
               (n) =>
-                `${n.timer} resolved ${n.duration} ms after the core plugins were set up; ${n.dependants.length} plugins depend on it.`
+                `${n.timer} ${n.duration === null ? 'is not done' : `was done ${n.duration} ms after the create started`}; ${n.dependants.length} plugins depend on it.`
             )
             .join(' ')}
         </p>
@@ -511,11 +511,10 @@ const GhostBody: FC<{
         {node.timer}
       </h3>
       <p className="mt-2 text-xs text-gray-700 dark:text-gray-200">
-        Plugins wait on this timer, but the plugin that records it declares no{' '}
-        <code>meta</code>, so the inspector cannot see it. Its place in the boot
-        order is inferred from who waits on it.
+        The plugin that records this timer declares no <code>meta</code>, so the
+        inspector cannot show its name.
         {node.ghostSlices.length > 0 &&
-          ` The slice ${node.ghostSlices.map((s) => `“${s}”`).join(', ')} is attributed to it by name.`}
+          ` It also injects ${node.ghostSlices.map((s) => `“${s}”`).join(', ')}.`}
       </p>
       <Section title={`${node.dependants.length} dependants`}>
         <PluginList model={model} ids={node.dependants} onSelect={onSelect} />

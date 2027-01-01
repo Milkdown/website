@@ -9,7 +9,7 @@ Crepe 7.21 ships a first-class AI editing experience as an opt-in feature of the
 - 🤖 **Bring your own provider**: any `AsyncIterable<string>` of markdown chunks works.
 - 🔌 **Built-in providers**: factory functions for OpenAI Chat Completions and the Anthropic Messages API.
 - ✨ **Instruction palette**: search box, free-text prompts, and pre-populated suggestions (Improve writing, Fix grammar, Make shorter / longer, Change tone, Translate).
-- 🌊 **Live streaming**: output is committed in real time with an inline status pill.
+- 🌊 **Live streaming**: the output shows in real time with an inline status pill.
 - 🔍 **Diff review**: when streaming ends, users can accept, reject, or retry each changed block.
 - 🧑‍💻 **Agent sessions**: give a model tools that read and change the document, and let the user review the changes. See [Agent Sessions](#agent-sessions).
 - 🚫 **Disabled by default**: the AI feature is opt-in — you must enable `CrepeFeature.AI` and provide a `provider`.
@@ -113,7 +113,7 @@ While the provider is yielding chunks, an inline pill is rendered at the inserti
 
 ### Diff actions panel
 
-When streaming ends with `diffReviewOnEnd: true` (the default), the editor enters diff review and a floating panel pins to the bottom of the editor with three actions:
+With `mode: 'review'` (the default), the output shows as a diff review that grows while the provider streams. When the stream ends, the user can use the three actions of the floating panel at the bottom of the editor:
 
 - **Retry** — re-runs the same instruction on the original text range.
 - **Reject all** — discards every pending diff block.
@@ -256,11 +256,11 @@ The AI feature wires together the streaming and diff plugins so most users never
 
 1. **Trigger** — the user picks a suggestion or types a prompt. The toolbar dispatches `runAICmd({ instruction, label })`.
 2. **Insertion mode auto-selected** — if the selection is non-empty, streamed output replaces it; otherwise it is inserted at the cursor.
-3. **Stream** — each chunk yielded by the provider is committed live, with diff markers tracking what changed.
-4. **End** — when the generator returns, the streaming plugin hands off to diff review (controlled by `diffReviewOnEnd`, default `true`).
+3. **Stream** — the chunks of the provider show as a diff review that grows. The document does not change, so in a collaborative editor the peers do not see the output.
+4. **End** — when the generator returns, the buttons of the review become active.
 5. **Review** — the user accepts, rejects, or retries each block from the floating diff actions panel.
 
-Set `diffReviewOnEnd: false` if you want streamed output to be committed without an explicit review step — useful for high-trust workflows where the AI is acting as a typing aid rather than as an editor.
+Set `mode: 'direct'` if you want the output to go into the document while it streams, without a review step — useful for high-trust workflows where the AI is acting as a typing aid rather than as an editor.
 
 You can also drive the feature programmatically:
 
@@ -313,7 +313,7 @@ Provide an `onAbort` callback to know when a running session stops before its no
 
 - `'user'` — `abortAICmd` stopped the session, for example when the user pressed <kbd>Esc</kbd>.
 - `'readonly'` — the editor became read-only while the session ran.
-- `'stream'` — your code ended the stream of the session, for example with `endStreamingCmd`, while the provider still ran.
+- `'stream'` — your code ended the stream of the session, for example with `endStreamingCmd`, or a change of a peer conflicted with the output, while the provider still ran.
 
 ```typescript
 const config = {

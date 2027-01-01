@@ -1,4 +1,4 @@
-import type { Telemetry } from '@milkdown/kit/ctx'
+import type { Inspection } from '@milkdown/kit/core'
 import type { SetStateAction } from 'jotai'
 
 import { atom } from 'jotai'
@@ -16,11 +16,12 @@ export type FocusType = 'crepe' | 'cm' | null
 export interface InspectorSource {
   /// Increases for every editor instance. The boot replay plays once per id.
   id: number
-  /// Read `editor.inspect()` now. Returns `[]` after the editor is destroyed.
-  read: () => Telemetry[]
-  /// The ProseMirror node and mark type names of the editor schema.
-  nodeTypes: string[]
-  markTypes: string[]
+  /// Read `editor.inspect()` now. Returns `null` after the editor is
+  /// destroyed.
+  read: () => Inspection | null
+  /// Read the value of a slice now, by its name. Returns `undefined` after
+  /// the editor is destroyed. Do not keep the value.
+  readSlice: (name: string) => unknown
 }
 
 /// What the cursor is in, for the inspector's live highlight.

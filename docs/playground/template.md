@@ -1,8 +1,8 @@
 ---
 title: Welcome to Milkdown
-version: 7.28
+version: 8.0.0
 stable: true
-released: 2026-12-27
+released: 2027-01-01
 tags:
   - markdown
   - editor
@@ -112,7 +112,7 @@ flowchart LR
 
 This editor can also edit [MDX](https://mdxjs.com/): markdown with JSX components, `import` and `export` statements, and JavaScript expressions in braces.
 
-export const version = '7.28'
+export const version = '8.0.0'
 
 <Callout type="info" title="Components">
 

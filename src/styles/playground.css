@@ -78,7 +78,7 @@
   }
 }
 
-/* Playground inspector: radial diagram of editor.inspect() telemetry. */
+/* Playground inspector: radial diagram of editor.inspect(). */
 
 .insp {
   /* Kind colours. Nord hues, stepped so each passes 3:1 against the panel and

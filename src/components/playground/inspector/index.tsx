@@ -84,7 +84,8 @@ const Inspector: FC = () => {
   const model = useMemo<Model | null>(() => {
     if (!source) return null
     try {
-      return buildModel(source.read(), source.nodeTypes, source.markTypes)
+      const inspection = source.read()
+      return inspection && buildModel(inspection)
     } catch (error) {
       console.error(error)
       return null
@@ -319,6 +320,7 @@ const Inspector: FC = () => {
           model={model}
           target={pinned}
           read={source.read}
+          readSlice={source.readSlice}
           onSelect={(t) => setPinned(t)}
           onClose={() => setPinned(null)}
           bottom={!wide}
@@ -522,7 +524,7 @@ const Readout: FC<{
   } else if (focus.type === 'plugin') {
     const p = model.plugins[focus.id]
     const name = p.target
-      ? `${p.target}${p.suffix ? ` | ${p.suffix}` : ''}`
+      ? `${p.target}${p.label ? ` | ${p.label}` : ''}`
       : p.displayName
     body = (
       <>

@@ -118,7 +118,7 @@ editor.action(setMarkdown('# Hello', { origin: 'agent' }))
 Options:
 
 - `origin`: where the change comes from, such as `'agent'` or `'remote'`. Listeners receive it in `info.origins`.
-- `addToHistory`: whether the change can be undone. Default `true`. With `false`, listeners are not called for this change.
+- `addToHistory`: whether the change can be undone. Default `true`. With `false`, the `updated` and `markdownUpdated` listeners get this change only when you also set an `origin`.
 - `ignoreAttrs`: attributes to leave out when comparing the documents, as a map of node type names to attribute names.
 - `deferWhileComposing`: wait for an IME composition to end before changing the document. Default `true`.
 
