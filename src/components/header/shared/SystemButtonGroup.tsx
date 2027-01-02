@@ -2,10 +2,11 @@ import docsearch from '@docsearch/js/docsearch'
 import clsx from 'clsx'
 import { FC, ReactNode, useEffect, useRef } from 'react'
 
-import { Github } from '@/components/svg-icon'
+import { Github, Heart } from '@/components/svg-icon'
 import { useService } from '@/di'
 import { DocSearchConfig } from '@/services/doc-search'
 import { ThemeService } from '@/services/theme'
+import { sponsorUrl } from '@/utils/links'
 
 const systemButtonItemClass = clsx(
   'flex h-8 w-8 items-center justify-center',
@@ -60,7 +61,7 @@ export const SystemButtonGroup = () => {
   }, [docSearchConfig])
 
   return (
-    <div className="flex gap-6 pl-2 md:gap-2 lg:gap-4 lg:pl-6">
+    <div className="flex gap-4 pl-2 md:gap-2 lg:gap-4 lg:pl-6">
       <SystemButtonItem>
         <div id="docsearch" ref={container} />
       </SystemButtonItem>
@@ -71,6 +72,17 @@ export const SystemButtonGroup = () => {
       >
         <SystemButtonItem>
           <Github />
+        </SystemButtonItem>
+      </a>
+      {/* The header has no space for this link between the md and lg breakpoints. */}
+      <a
+        href={sponsorUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="md:hidden lg:block"
+      >
+        <SystemButtonItem>
+          <Heart />
         </SystemButtonItem>
       </a>
       <SystemButtonItem
