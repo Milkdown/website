@@ -3,6 +3,7 @@ import { FC } from 'react'
 import { Link } from 'react-router'
 
 import { Discord, Github, Twitter } from '@/components/svg-icon'
+import { sponsorUrl } from '@/utils/links'
 
 type LinkGroupsProps = {
   title: string
@@ -50,6 +51,10 @@ const linksGroup = {
 const moreGroup = {
   title: 'More',
   items: [
+    {
+      text: 'Sponsor',
+      link: sponsorUrl,
+    },
     {
       text: 'License',
       link: 'https://github.com/Milkdown/milkdown/blob/main/LICENSE',

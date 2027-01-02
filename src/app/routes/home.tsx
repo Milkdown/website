@@ -6,6 +6,7 @@ import { Button } from '@/components/home/Button'
 import { InfoCard } from '@/components/home/InfoCard'
 import { Liquid } from '@/components/liquid'
 import Loading from '@/components/loading'
+import { sponsorUrl } from '@/utils/links'
 import { seo } from '@/utils/seo'
 
 const gettingStarted = '/docs/guide/getting-started'
@@ -181,6 +182,18 @@ export default function Home() {
             </Link>
             .
           </p>
+        </section>
+        <section className="dark:bg-nord3 mt-16 flex flex-col items-center rounded-2xl bg-gray-50 px-6 py-8 text-center md:mt-32 md:px-10 md:py-12">
+          <h2 className="text-nord-neutral dark:text-nord-neutral-dark text-2xl font-bold md:text-4xl">
+            Support Milkdown
+          </h2>
+          <p className="text-nord-neutral/[.87] dark:text-nord-neutral-dark/[.87] mt-4 mb-8 max-w-2xl md:text-lg">
+            Milkdown is free and open source. Your sponsorship gives the
+            maintainer more time to fix bugs, add features and write docs.
+          </p>
+          <a href={sponsorUrl} target="_blank" rel="noreferrer">
+            <Button primary icon="favorite" text="Sponsor" />
+          </a>
         </section>
       </div>
     </div>
